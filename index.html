@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a complete algebra lesson packet for any file-size budget. Study offline with one self-contained HTML file.">
+  <meta name="theme-color" content="#173d32">
+  <title>Fieldpack — Offline Algebra</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#builder">Skip to packet builder</a>
+  <header class="masthead wrap">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">▰</span> fieldpack<span class="brand-period">.</span></a>
+    <nav aria-label="Page"><a href="#builder">Builder</a><a href="#method">Method</a></nav>
+    <span class="offline-tag"><span aria-hidden="true"></span> Offline-ready exports</span>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="eyebrow">Algebra I / Offline learning</p>
+        <h1 id="headline">Pack a lesson.<br><em>Take it offline.</em></h1>
+        <p class="intro">Build a pocket-sized algebra unit with worked examples and self-checks. Pick a goal and a file-size limit, and Fieldpack keeps every prerequisite you’ll need.</p>
+        <a class="hero-link" href="#builder">Build your packet <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="envelope">
+          <div class="art-sheet sheet-back"></div>
+          <div class="art-sheet sheet-middle"></div>
+          <div class="art-sheet sheet-front">
+            <div class="sheet-heading">FIELD NOTES <span>ALG / 01</span></div>
+            <div class="graph"><span class="axis axis-x"></span><span class="axis axis-y"></span><span class="line line-a"></span><span class="line line-b"></span><span class="meet"></span></div>
+            <div class="sheet-caption">Linear relationships</div>
+          </div>
+          <div class="envelope-front"><span>FIELD<br>PACK</span><span class="stamp">↗</span></div>
+        </div>
+        <span class="art-label">01 / THE ALGEBRA PACKET</span>
+      </div>
+    </section>
+
+    <section class="workspace" id="builder" aria-labelledby="builder-title">
+      <div class="section-head"><div><p class="eyebrow">Packet builder</p><h2 id="builder-title">Linear relationships</h2></div><span>14 lessons · Algebra I</span></div>
+      <div class="workspace-grid">
+        <section class="panel settings" aria-labelledby="settings-title">
+          <h3 id="settings-title">Packing settings</h3>
+          <label for="goal">Learning goal</label>
+          <select id="goal"></select>
+          <div class="budget-label"><label for="budget">File-size budget</label><span id="budget-display" aria-hidden="true"></span></div>
+          <input id="budget" type="range" aria-describedby="budget-help">
+          <div class="range-label" aria-hidden="true"><span id="min"></span><span id="max"></span></div>
+          <p class="hint" id="budget-help">The limit applies to the complete exported HTML file.</p>
+          <button class="download" id="download" type="button" disabled>Download HTML <span aria-hidden="true">↓</span></button>
+          <p class="hint export-help">Open the downloaded file in a browser, even with Wi-Fi turned off.</p>
+          <p class="download-status" id="download-status" role="status"></p>
+        </section>
+        <section class="panel contents" aria-labelledby="contents-title">
+          <div class="panel-heading"><h3 id="contents-title">Inside your packet</h3><span id="size-badge"></span></div>
+          <div class="metrics" role="status" aria-atomic="true" id="summary"></div>
+          <div id="lessons"></div>
+          <details class="omitted"><summary id="omitted-title">Lessons left out</summary><ul id="omitted-list"></ul></details>
+        </section>
+      </div>
+    </section>
+
+    <section class="method" id="method" aria-labelledby="method-title">
+      <div><p class="eyebrow">Under the hood</p><h2 id="method-title">Every lesson has a path in.</h2><p>Fieldpack checks every valid lesson combination. It counts the bytes of the real HTML and picks the highest-scoring combination within your budget. Goal lessons get triple their normal priority.</p><p class="hint">Priority points describe curriculum coverage. They do not measure learning gains.</p></div>
+      <div class="comparison panel"><h3>Same budget, three methods</h3><p class="hint">Higher priority coverage is better.</p><div id="comparison"></div></div>
+    </section>
+  </main>
+  <footer class="wrap foot"><span>Fieldpack · Ryze Hacks 2026</span><span>One file. No sign-in.</span></footer>
+</body>
+</html>
