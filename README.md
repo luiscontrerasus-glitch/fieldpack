@@ -34,6 +34,10 @@ This evaluates exact byte usage and author-assigned priority coverage for a sing
 
 Run `node scripts/portable.mjs` and `node scripts/browser-check.mjs` with Node 24 and Microsoft Edge. Set `FIELDPACK_BROWSER` to a Chromium browser executable if needed. The browser check exercises keyboard controls, accessibility-tree names, the download, desktop and mobile widths, and a keyboard self-check in the exported file under offline emulation. It refreshes the screenshots and sample packet in `submission/`.
 
+## Hackathon materials
+
+[Devpost draft and judging audit](submission/devpost.md) · [Demo MP4](submission/fieldpack-demo.mp4) · [Captions](submission/captions.srt) · [Research and concept scoring](submission/competition.md)
+
 ## Credits and privacy
 
 OpenAI Codex assisted with competition research, concept development, code, original lesson copy, evaluation, testing, visual design and submission materials. The app uses HTML, CSS, JavaScript and standard browser APIs. It has zero third-party runtime packages, API calls, analytics, or externally hosted assets. No prior hackathon project code or assets were used. Local media preparation uses Microsoft Windows speech synthesis, Pillow and FFmpeg. Windows Edge and Node were used for browser verification.

@@ -54,9 +54,9 @@ def frame(name, label, destination):
 def thumbnail():
     source = Image.open(SUBMISSION / "01-builder.png").convert("RGB")
     draw = ImageDraw.Draw(source)
-    draw.rectangle((0, 539, 1280, 720), fill="#f8f6ed")
-    draw.text((106, 572), "OFFLINE ALGEBRA", fill="#285c45", font=font("segoeuib.ttf", 19))
-    draw.text((103, 647), "One tiny file. A complete lesson.", fill="#173d32", font=font("georgia.ttf", 49), anchor="lm")
+    draw.rectangle((0, 590, 1280, 720), fill="#f8f6ed")
+    draw.text((106, 610), "OFFLINE ALGEBRA", fill="#285c45", font=font("segoeuib.ttf", 19))
+    draw.text((103, 666), "One tiny file. A complete lesson.", fill="#173d32", font=font("georgia.ttf", 49), anchor="lm")
     source.save(SUBMISSION / "thumbnail.png")
 
 
