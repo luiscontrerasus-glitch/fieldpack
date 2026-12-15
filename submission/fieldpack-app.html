@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a complete algebra lesson packet for any file-size budget. Study offline with one self-contained HTML file.">
+  <meta name="theme-color" content="#173d32">
+  <title>Fieldpack — Offline Algebra</title>
+  <style>:root{color-scheme:light;--ink:#173d32;--muted:#49635a;--paper:#f8f6ed;--border:#d8dfd1;--lime:#dcf58c;--white:#fffefa;font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}a{color:inherit}button,input,select{font:inherit}button,select,summary,input[type=range]{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #126451;outline-offset:4px}.skip{position:absolute;left:1rem;top:-10rem;z-index:2;background:white;padding:.55rem}.skip:focus{top:1rem}.wrap{width:min(1180px,calc(100% - 76px));margin-inline:auto}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:78px}.brand{text-decoration:none;font-size:1.5rem;letter-spacing:-.065em;font-weight:850;display:flex;align-items:center;gap:.45rem}.brand-period{color:#41825a;margin-left:-.42rem}.mark{display:grid;place-items:center;width:31px;height:31px;border-radius:9px;background:var(--ink);color:var(--lime);font-size:1rem;letter-spacing:0}.masthead nav{display:flex;gap:1.6rem;font-size:.86rem;font-weight:650}.masthead nav a{text-decoration:none}.masthead nav a:hover{text-decoration:underline}.offline-tag{display:flex;align-items:center;gap:.5rem;color:var(--muted);font-size:.78rem;font-weight:650}.offline-tag span{width:8px;height:8px;border-radius:50%;background:#498353}
+.hero{border-radius:25px;overflow:hidden;background:#173d32;color:#fffdf1;display:grid;grid-template-columns:1.13fr .87fr;min-height:395px}.hero-copy{padding:clamp(2rem,5vw,4.25rem);align-self:center}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;font-weight:800;margin:0 0 .65rem}.hero .eyebrow{color:var(--lime)}h1,h2,h3,p{margin-top:0}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.055em;line-height:1.02}h1{font-size:clamp(3rem,6.1vw,6rem);margin-bottom:1.05rem}h1 em{font-weight:inherit;color:var(--lime)}h2{font-size:clamp(2rem,4vw,3.25rem);margin-bottom:0}h3{font-size:1.02rem;letter-spacing:-.02em;margin-bottom:0}.intro{max-width:38ch;color:#edf0df;font-size:clamp(.95rem,1.35vw,1.1rem);margin-bottom:1.4rem}.hero-link{display:inline-flex;align-items:center;gap:.75rem;padding:.65rem 1rem;border-radius:7px;background:var(--lime);color:#173d32;text-decoration:none;font-weight:800;font-size:.9rem}.hero-link:focus-visible{outline-color:white}
+.hero-art{position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#426949,#244c3d 69%);isolation:isolate}.hero-art::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 31px,#fff1 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,#fff1 31px 32px);z-index:-1}.envelope{width:252px;height:259px;position:relative;transform:rotate(-8deg);margin-top:7px;filter:drop-shadow(0 17px 18px #091c1660)}.art-sheet{position:absolute;width:178px;height:189px;left:39px;top:2px;border-radius:7px;border:1px solid #254935}.sheet-back{background:#acbe93;transform:rotate(19deg) translate(10px,4px)}.sheet-middle{background:#e1e9a8;transform:rotate(6deg) translate(7px,-4px)}.sheet-front{background:#fff8dd;padding:13px;color:#214539;transform:rotate(-6deg)}.sheet-heading{display:flex;justify-content:space-between;font-size:.61rem;font-weight:850;border-bottom:1px solid #829a7c;padding-bottom:5px}.sheet-caption{font:italic .83rem Georgia,serif;margin-top:5px}.graph{height:93px;margin-top:8px;position:relative;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 14px,#9aaf9170 14px 15px),repeating-linear-gradient(90deg,transparent 0 14px,#9aaf9170 14px 15px)}.axis,.line,.meet{position:absolute;display:block}.axis-x{top:78px;width:100%;border-top:2px solid #456956}.axis-y{left:15px;height:100%;border-left:2px solid #456956}.line{width:145px;height:3px;left:10px;top:43px;background:#447353;transform:rotate(-27deg)}.line-b{background:#a14832;transform:rotate(18deg)}.meet{top:38px;left:76px;border:3px solid #fff8dd;background:#244b38;width:13px;height:13px;border-radius:50%}.envelope-front{position:absolute;bottom:0;inset-inline:0;height:109px;background:#deeea7;color:#1b4734;border-radius:5px 5px 13px 13px;border-top:2px solid #eef8c6;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;font-weight:950;font-size:1.6rem;letter-spacing:-.08em;line-height:.85}.stamp{border:1px dashed #598052;border-radius:5px;padding:10px;font-size:1.25rem}.art-label{position:absolute;right:1.3rem;bottom:1.1rem;font:650 .65rem system-ui;letter-spacing:.14em;color:#f2f4da}
+.workspace{padding-top:48px;scroll-margin-top:16px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.2rem}.section-head>span,.hint{color:var(--muted);font-size:.83rem}.workspace-grid{display:grid;grid-template-columns:minmax(235px,.72fr) minmax(0,1.55fr);gap:1.1rem;align-items:start}.panel{background:var(--white);border:1px solid var(--border);border-radius:15px;padding:1.25rem;box-shadow:0 3px 0 #203d1f07}.settings h3{margin-bottom:1.1rem}.settings label{display:block;font-size:.83rem;font-weight:730}.settings select{margin:.38rem 0 1.1rem;width:100%;padding:.57rem .65rem;border:1px solid #91a798;background:#f6f8ef;border-radius:7px;color:var(--ink)}.budget-label,.range-label,.panel-heading{display:flex;justify-content:space-between;gap:.7rem;align-items:center}.range-label{font-size:.73rem;color:var(--muted)}#budget-display{font:700 .84rem ui-monospace,monospace}input[type=range]{width:100%;margin:.62rem 0 .15rem;accent-color:#276849;min-height:24px}.settings .hint{margin:.55rem 0 1rem}.download{display:flex;justify-content:space-between;width:100%;border:0;border-radius:7px;background:var(--ink);color:#fff;padding:.73rem .9rem;font-weight:760}.download:disabled{background:#d9dfd3;color:#46594c;cursor:default}.download-status{font-size:.82rem;margin:0}.download-status:empty{display:none}.export-help{margin-bottom:0!important}#size-badge{background:#e4f0d3;border-radius:20px;padding:.26rem .6rem;font:750 .77rem ui-monospace,monospace;white-space:nowrap}.metrics{font-size:.84rem;color:var(--muted);margin:.6rem 0 1rem}.group-title{margin:.75rem 0 .15rem;font-weight:790;text-transform:uppercase;letter-spacing:.10em;font-size:.68rem;color:#426255}.lesson{border-top:1px solid #dfe5db}.lesson summary{padding:.52rem 0;font-size:.88rem;font-weight:680;min-height:36px}.lesson[open] summary{color:#1b6544}.lesson-body{padding:.15rem .8rem .8rem;font-size:.88rem}.lesson-body p{margin-bottom:.6rem}.answer{padding:.5rem .75rem;background:#eaf0df;border-radius:6px}.answer summary{padding:.22rem 0}.answer p{margin:.35rem 0}.omitted{margin-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);padding-top:.55rem}.omitted summary{min-height:28px}.omitted ul{padding-left:1.2rem}.method{scroll-margin-top:16px;padding:3.25rem 0;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}.method h2{font-size:clamp(2rem,3.5vw,3rem);margin-bottom:.9rem}.method p{max-width:54ch}.comparison>.hint{margin:.35rem 0 .9rem}.compare-row{margin-top:.68rem}.compare-label{display:flex;justify-content:space-between;gap:1rem;font-size:.83rem}.compare-track{display:block;background:#e6ede1;border-radius:4px;height:7px;margin-top:.28rem;overflow:hidden}.compare-track span{display:block;background:#739780;height:100%}.compare-row:first-child .compare-track span{background:#27754e}.foot{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0 1.5rem;border-top:1px solid var(--border);color:var(--muted);font-size:.76rem}
+@media(max-width:760px){.wrap{width:calc(100% - 32px)}.hero{grid-template-columns:1fr}.hero-art{min-height:235px}.envelope{transform:scale(.68) rotate(-8deg);margin-top:-14px}.workspace-grid,.method{grid-template-columns:1fr}.workspace{padding-top:32px}.method{padding:2.3rem 0;gap:1rem}.section-head{align-items:start;flex-direction:column;gap:.3rem}.masthead{min-height:65px}.offline-tag{display:none}.hero-copy{padding:2rem}.art-label{font-size:.58rem}}
+@media(max-width:365px){.wrap{width:calc(100% - 22px)}.hero-copy,.panel{padding:1rem}.masthead nav{gap:.8rem}}
+</style>
+  <script type="module">const goals = {
+  balanced: 'Whole unit',
+  equations: 'Solve equations',
+  graphs: 'Read graphs',
+  systems: 'Compare plans',
+};
+
+// Order is the syllabus order. Each tuple ends with an offline self-check.
+const syllabus = [
+  ['integers', 'Foundations', 'Signed numbers', [], 2, 'Add by moving along a number line. Positive numbers move right. Negative numbers move left.', 'Start at −3 and move 5 steps right. You land at 2. A negative number times a negative number is positive.', 'What is −4 + 11?', '7'],
+  ['combine', 'Foundations', 'Like terms', ['integers'], 3, 'Only add coefficients when terms have the same variable and exponent.', '3x + 2x − 4 = 5x − 4. The constant −4 stays separate from the x terms.', 'Simplify 7x − 2x + 1.', '5x + 1'],
+  ['distribute', 'Foundations', 'Distribute a factor', ['combine'], 3, 'Multiply every term inside the parentheses by the factor outside.', '−2(x − 3) = −2x + 6. The signs change because −2 multiplies both x and −3.', 'Expand 3(2x − 4).', '6x − 12'],
+  ['balance', 'Equations', 'Keep equations balanced', ['integers'], 4, 'An equation stays true when you apply the same reversible operation to both sides.', 'For x + 8 = 12, subtract 8 from both sides to get x = 4. Substitute 4 into the original to check.', 'Solve x − 5 = 9.', 'x = 14'],
+  ['multistep', 'Equations', 'Solve a multi-step equation', ['distribute', 'balance'], 6, 'Expand parentheses, collect like terms, and then isolate the variable using inverse operations.', '2(x + 3) = 14 becomes 2x + 6 = 14. Subtract 6, then divide by 2 to get x = 4.', 'Solve 3(x − 2) + 4 = 19.', 'x = 7'],
+  ['inequalities', 'Equations', 'Solve an inequality', ['balance'], 3, 'Apply the same operation to both sides. Reverse the inequality when you multiply or divide by a negative.', '−2x < 6 becomes x > −3. Try x = 0 in both inequalities to check the direction.', 'Solve −4x ≥ 20.', 'x ≤ −5'],
+  ['coordinates', 'Graphs', 'Read coordinate pairs', ['integers'], 3, 'Read a point as (x, y). Move horizontally by x, then vertically by y.', 'For (−2, 3), move two units left of the origin, then three units up. The point is in quadrant II.', 'Which quadrant contains (3, −2)?', 'Quadrant IV'],
+  ['rate', 'Graphs', 'Calculate slope', ['coordinates'], 5, 'Slope measures vertical change divided by horizontal change. Subtract coordinates in the same order.', 'From (1, 2) to (4, 8), vertical change is 6 and horizontal change is 3. The slope is 2. If horizontal change is zero, slope is undefined.', 'Find the slope from (1, 8) to (4, 2).', '−2'],
+  ['line', 'Graphs', 'Write an equation of a line', ['rate', 'balance'], 6, 'In y = mx + b, m is the slope and b is the y-intercept. Substitute a point to find b when you know m.', 'A line of slope 3 through (2, 9) gives 9 = 3(2) + b, so b = 3 and y = 3x + 3.', 'Find the line of slope 2 through (4, 11).', 'y = 2x + 3'],
+  ['interpret', 'Graphs', 'Interpret rate and starting value', ['line'], 5, 'The slope gives change per unit of x. The intercept is the starting value when x = 0. Include units in both interpretations.', 'In C = 4h + 6, a machine costs $6 to start and $4 per hour. After 3 hours the total is $18.', 'In D = 2t + 10, with D in kilometers and t in hours, what does 2 represent?', '2 kilometers per hour'],
+  ['substitute', 'Systems', 'Solve by substitution', ['multistep', 'line'], 6, 'If two formulas both equal y, set the right sides equal, solve for x, and substitute back to get y.', 'For y = 2x + 1 and y = x + 5, set 2x + 1 = x + 5. Then x = 4 and y = 9. Both equations give the same y.', 'Where do y = 3x and y = x + 8 meet?', '(4, 12)'],
+  ['eliminate', 'Systems', 'Solve by elimination', ['multistep', 'coordinates'], 4, 'Add or subtract equations to cancel a variable. Multiply an entire equation first if the coefficients do not yet match.', 'For x + y = 9 and x − y = 1, add the rows to get 2x = 10, so x = 5 and y = 4.', 'Solve x + y = 10 and x − y = 4.', 'x = 7, y = 3'],
+  ['parallel', 'Systems', 'Predict how many intersections', ['line'], 4, 'Different slopes meet once. Equal slopes with different intercepts never meet. Identical lines overlap everywhere.', 'y = 3x + 2 and y = 3x − 7 both rise by three for each step right. Their vertical gap stays constant.', 'How many solutions do y = 4x + 2 and y = 4x − 1 have?', 'Zero'],
+  ['plans', 'Systems', 'Find the break-even point', ['substitute', 'interpret'], 8, 'Write a line for each plan. Solve for the intersection, then compare a value on either side of it to decide which plan is cheaper.', 'Plan A costs $10 plus $2 per lesson. Plan B costs $4 plus $3 per lesson. Set 10 + 2x = 4 + 3x to find six lessons at $22. At seven lessons, A costs $24 and B costs $25.', 'Plan A costs 12 + 2x dollars. Plan B costs 4 + 4x dollars. When do they cost the same?', 'At 4 lessons, both cost $20'],
+];
+
+const lessons = syllabus.map(([id, unit, title, prerequisites, value, concept, example, question, answer]) => ({
+  id, unit, title, prerequisites, value, concept, example, question, answer,
+}));
+
+const priority = { equations: 'Equations', graphs: 'Graphs', systems: 'Systems' };
+const scoreLesson = (lesson, goal) => lesson.value * (lesson.unit === priority[goal] ? 3 : 1);
+
+const encoder = new TextEncoder();
+const bytes = (value) => encoder.encode(value).length;
+const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[char]);
+
+const packetStart = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linear relationships · Fieldpack</title><style>
+:root{color-scheme:light;font:17px/1.55 system-ui;color:#183730;background:#f6f3e9}body{max-width:43rem;margin:auto;padding:1.3rem}header{border-bottom:3px solid #245c49;margin-bottom:1.4rem}h1,h2{line-height:1.15}article{background:#fff;padding:1.1rem 1.3rem;margin:1rem 0;border:1px solid #9baea1;border-radius:.6rem}small{color:#426255}details{background:#edf3e9;padding:.7rem}summary{cursor:pointer;font-weight:650}summary:focus-visible{outline:3px solid #245c49;outline-offset:4px}@media print{article{break-inside:avoid}}
+</style><header><p><strong>Fieldpack</strong> · Offline Algebra I</p><h1>Linear relationships</h1><p>Work from top to bottom. Read each example, try the question, then reveal the answer.</p></header><main>`;
+const packetEnd = '</main></html>';
+const overhead = bytes(packetStart + packetEnd);
+
+function lessonHTML(lesson) {
+  const { unit, title, concept, example, question, answer } = Object.fromEntries(
+    ['unit', 'title', 'concept', 'example', 'question', 'answer'].map((key) => [key, escapeHTML(lesson[key])]),
+  );
+  return `<article><small>${unit}</small><h2>${title}</h2><p>${concept}</p><p><strong>Worked example</strong> ${example}</p><p><strong>Try it</strong> ${question}</p><details><summary>Reveal answer</summary><p>${answer}</p></details></article>`;
+}
+
+const packetHTML = (selected) => packetStart + selected.map(lessonHTML).join('') + packetEnd;
+
+
+const items = lessons.map((lesson, index) => {
+  const dependencies = lesson.prerequisites.map((id) => {
+    const position = lessons.findIndex((candidate) => candidate.id === id);
+    if (position < 0 || position >= index) throw new Error(`Invalid prerequisite for ${lesson.id}`);
+    return position;
+  });
+  return { ...lesson, bit: 1 << index, dependencies, size: bytes(lessonHTML(lesson)) };
+});
+
+const fullSize = overhead + items.reduce((sum, item) => sum + item.size, 0);
+const closures = [];
+for (const item of items) {
+  closures.push(item.dependencies.reduce((mask, index) => mask | closures[index], item.bit));
+}
+
+function enumerate(index, mask, size, visit) {
+  if (index === items.length) {
+    visit(mask, size);
+    return;
+  }
+  const item = items[index];
+  enumerate(index + 1, mask, size, visit);
+  const required = closures[index] ^ item.bit;
+  if ((mask & required) === required) enumerate(index + 1, mask | item.bit, size + item.size, visit);
+}
+
+const cache = new Map();
+function frontier(goal) {
+  if (cache.has(goal)) return cache.get(goal);
+  const candidates = [];
+  enumerate(0, 0, overhead, (mask, size) => candidates.push(measure(mask, goal, size)));
+  candidates.sort((a, b) => a.size - b.size || b.score - a.score || a.mask - b.mask);
+  let best = -1;
+  const efficient = candidates.filter(({ score }) => {
+    if (score <= best) return false;
+    best = score;
+    return true;
+  });
+  cache.set(goal, efficient);
+  return efficient;
+}
+
+function measure(mask, goal, knownSize) {
+  const selected = items.filter((item) => mask & item.bit);
+  return {
+    mask, selected,
+    size: knownSize ?? overhead + selected.reduce((sum, item) => sum + item.size, 0),
+    score: selected.reduce((sum, item) => sum + scoreLesson(item, goal), 0),
+  };
+}
+
+function optimize(budget, goal) {
+  return frontier(goal).findLast((candidate) => candidate.size <= budget) ?? null;
+}
+
+function syllabusOrder(budget, goal) {
+  let mask = 0;
+  let size = overhead;
+  for (const item of items) {
+    if (size + item.size > budget) break;
+    size += item.size;
+    mask |= item.bit;
+  }
+  return budget >= overhead ? measure(mask, goal, size) : null;
+}
+
+function greedy(budget, goal) {
+  if (budget < overhead) return null;
+  let current = measure(0, goal);
+  while (true) {
+    let best;
+    let ratio = 0;
+    for (const closure of closures) {
+      const mask = current.mask | closure;
+      if (mask === current.mask) continue;
+      const candidate = measure(mask, goal);
+      const density = (candidate.score - current.score) / (candidate.size - current.size);
+      if (candidate.size <= budget && density > ratio) {
+        best = candidate;
+        ratio = density;
+      }
+    }
+    if (!best) return current;
+    current = best;
+  }
+}
+
+
+const get = (id) => document.getElementById(id);
+const goal = get('goal');
+const budget = get('budget');
+const download = get('download');
+const min = 3000;
+const max = Math.ceil(fullSize / 250) * 250;
+const format = (size) => `${size.toLocaleString('en-US')} B`;
+const short = (size) => `${(size / 1000).toFixed(2)} kB`;
+
+for (const [value, title] of Object.entries(goals)) goal.add(new Option(title, value));
+goal.value = 'graphs';
+Object.assign(budget, { min, max, step: 250, value: 5000 });
+get('min').textContent = short(min);
+get('max').textContent = short(max);
+
+let packet;
+
+function render() {
+  const limit = budget.valueAsNumber;
+  const focus = goal.value;
+  packet = optimize(limit, focus);
+  const { selected, score, size } = packet;
+  const selectedIds = new Set(selected.map(({ id }) => id));
+  const possible = items.reduce((sum, item) => sum + scoreLesson(item, focus), 0);
+  const excluded = items.filter(({ id }) => !selectedIds.has(id));
+
+  budget.setAttribute('aria-valuetext', `${limit} bytes`);
+  get('budget-display').textContent = short(limit);
+  get('size-badge').textContent = short(size);
+  get('summary').textContent = `${selected.length} of ${items.length} lessons · ${score} of ${possible} priority points · ${format(limit - size)} free`;
+  get('download-status').textContent = '';
+  download.disabled = selected.length === 0;
+
+  const grouped = new Map();
+  for (const lesson of selected) {
+    if (!grouped.has(lesson.unit)) grouped.set(lesson.unit, []);
+    grouped.get(lesson.unit).push(lesson);
+  }
+  const previous = new Set([...get('lessons').querySelectorAll('details[open][id]')].map(({ id }) => id));
+  get('lessons').innerHTML = [...grouped].map(([unit, lessons]) => `
+    <section aria-label="${unit}"><h4 class="group-title">${unit}</h4>
+      ${lessons.map((lesson) => {
+        const requires = lesson.dependencies.map((index) => items[index].title).join(', ');
+        const preview = `preview-${lesson.id}`;
+        const answer = `answer-${lesson.id}`;
+        return `<details class="lesson" id="${preview}"${previous.has(preview) ? ' open' : ''}>
+          <summary>${escapeHTML(lesson.title)}</summary><div class="lesson-body">
+          ${requires ? `<p class="hint">Uses ${escapeHTML(requires)}</p>` : ''}
+          <p>${escapeHTML(lesson.concept)}</p><p><strong>Worked example</strong> ${escapeHTML(lesson.example)}</p>
+          <p><strong>Try it</strong> ${escapeHTML(lesson.question)}</p>
+          <details class="answer" id="${answer}"${previous.has(answer) ? ' open' : ''}><summary>Reveal answer</summary><p>${escapeHTML(lesson.answer)}</p></details></div></details>`;
+      }).join('')}
+    </section>`).join('') || '<p>Raise the budget to fit a lesson.</p>';
+  get('omitted-title').textContent = `Lessons left out (${excluded.length})`;
+  get('omitted-list').innerHTML = excluded.length ? excluded.map(({ id, title }) => {
+    const item = items.find((candidate) => candidate.id === id);
+    const missing = item.dependencies.filter((index) => !selectedIds.has(items[index].id));
+    const note = missing.length ? ` · needs ${missing.map((index) => items[index].title).join(', ')}` : '';
+    return `<li>${escapeHTML(title + note)}</li>`;
+  }).join('') : '<li>All lessons fit at this budget.</li>';
+
+  const comparison = [['Exact optimizer', packet], ['Greedy points per byte', greedy(limit, focus)], ['Syllabus order', syllabusOrder(limit, focus)]];
+  get('comparison').innerHTML = comparison.map(([name, result]) => `<div class="compare-row">
+    <div class="compare-label"><strong>${name}</strong><span>${result.score} / ${possible} points</span></div>
+    <span class="compare-track" aria-hidden="true"><span style="width:${result.score / possible * 100}%"></span></span></div>`).join('');
+}
+
+goal.addEventListener('change', render);
+budget.addEventListener('input', render);
+download.addEventListener('click', () => {
+  const file = new Blob([packetHTML(packet.selected)], { type: 'text/html;charset=utf-8' });
+  if (file.size !== packet.size || file.size > budget.valueAsNumber) {
+    get('download-status').textContent = 'The file size changed. Adjust the budget and try again.';
+    return;
+  }
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'fieldpack-linear-relationships.html';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  get('download-status').textContent = `Downloaded ${format(file.size)} · ${packet.selected.length} lessons.`;
+});
+
+render();
+</script>
+</head>
+<body>
+  <a class="skip" href="#builder">Skip to packet builder</a>
+  <header class="masthead wrap">
+    <a class="brand" href="#"><span class="mark" aria-hidden="true">▰</span> fieldpack<span class="brand-period">.</span></a>
+    <nav aria-label="Page"><a href="#builder">Builder</a><a href="#method">Method</a></nav>
+    <span class="offline-tag"><span aria-hidden="true"></span> Offline-ready exports</span>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="headline">
+      <div class="hero-copy">
+        <p class="eyebrow">Algebra I / Offline learning</p>
+        <h1 id="headline">Pack a lesson.<br><em>Take it offline.</em></h1>
+        <p class="intro">Build a pocket-sized algebra unit with worked examples and self-checks. Pick a goal and a file-size limit, and Fieldpack keeps every prerequisite you’ll need.</p>
+        <a class="hero-link" href="#builder">Build your packet <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="envelope">
+          <div class="art-sheet sheet-back"></div>
+          <div class="art-sheet sheet-middle"></div>
+          <div class="art-sheet sheet-front">
+            <div class="sheet-heading">FIELD NOTES <span>ALG / 01</span></div>
+            <div class="graph"><span class="axis axis-x"></span><span class="axis axis-y"></span><span class="line line-a"></span><span class="line line-b"></span><span class="meet"></span></div>
+            <div class="sheet-caption">Linear relationships</div>
+          </div>
+          <div class="envelope-front"><span>FIELD<br>PACK</span><span class="stamp">↗</span></div>
+        </div>
+        <span class="art-label">01 / THE ALGEBRA PACKET</span>
+      </div>
+    </section>
+
+    <section class="workspace" id="builder" aria-labelledby="builder-title">
+      <div class="section-head"><div><p class="eyebrow">Packet builder</p><h2 id="builder-title">Linear relationships</h2></div><span>14 lessons · Algebra I</span></div>
+      <div class="workspace-grid">
+        <section class="panel settings" aria-labelledby="settings-title">
+          <h3 id="settings-title">Packing settings</h3>
+          <label for="goal">Learning goal</label>
+          <select id="goal"></select>
+          <div class="budget-label"><label for="budget">File-size budget</label><span id="budget-display" aria-hidden="true"></span></div>
+          <input id="budget" type="range" aria-describedby="budget-help">
+          <div class="range-label" aria-hidden="true"><span id="min"></span><span id="max"></span></div>
+          <p class="hint" id="budget-help">The limit applies to the complete exported HTML file.</p>
+          <button class="download" id="download" type="button" disabled>Download HTML <span aria-hidden="true">↓</span></button>
+          <p class="hint export-help">Open the downloaded file in a browser, even with Wi-Fi turned off.</p>
+          <p class="download-status" id="download-status" role="status"></p>
+        </section>
+        <section class="panel contents" aria-labelledby="contents-title">
+          <div class="panel-heading"><h3 id="contents-title">Inside your packet</h3><span id="size-badge"></span></div>
+          <div class="metrics" role="status" aria-atomic="true" id="summary"></div>
+          <div id="lessons"></div>
+          <details class="omitted"><summary id="omitted-title">Lessons left out</summary><ul id="omitted-list"></ul></details>
+        </section>
+      </div>
+    </section>
+
+    <section class="method" id="method" aria-labelledby="method-title">
+      <div><p class="eyebrow">Under the hood</p><h2 id="method-title">Every lesson has a path in.</h2><p>Fieldpack checks every valid lesson combination. It counts the bytes of the real HTML and picks the highest-scoring combination within your budget. Goal lessons get triple their normal priority.</p><p class="hint">Priority points describe curriculum coverage. They do not measure learning gains.</p></div>
+      <div class="comparison panel"><h3>Same budget, three methods</h3><p class="hint">Higher priority coverage is better.</p><div id="comparison"></div></div>
+    </section>
+  </main>
+  <footer class="wrap foot"><span>Fieldpack · Ryze Hacks 2026</span><span>One file. No sign-in.</span></footer>
+</body>
+</html>

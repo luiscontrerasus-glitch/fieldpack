@@ -1,0 +1,13 @@
+import { readFile, writeFile } from 'node:fs/promises';
+
+const readSite = (name) => readFile(new URL(`../site/${name}`, import.meta.url), 'utf8');
+const [html, css, ...modules] = await Promise.all([
+  'index.html', 'style.css', 'lessons.mjs', 'packet.mjs', 'solver.mjs', 'app.mjs',
+].map(readSite));
+const javascript = modules.map((source) => source.replace(/^import .*;\r?\n/gm, '').replace(/^export /gm, '')).join('\n');
+// The packet generator needs literal HTML. Keep script end tags escaped in the host HTML parser.
+const portable = html
+  .replace('<link rel="stylesheet" href="./style.css">', () => `<style>${css}</style>`)
+  .replace('<script type="module" src="./app.mjs"></script>', () => `<script type="module">${javascript.replace(/<\/script/gi, '<\\/script')}</script>`)
+  .replace('class="brand" href="./"', 'class="brand" href="#"');
+await writeFile(new URL('../submission/fieldpack-app.html', import.meta.url), portable);
