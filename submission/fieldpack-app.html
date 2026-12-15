@@ -236,7 +236,9 @@ download.addEventListener('click', () => {
   const link = document.createElement('a');
   link.href = url;
   link.download = 'fieldpack-linear-relationships.html';
+  document.body.append(link);
   link.click();
+  link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   get('download-status').textContent = `Downloaded ${format(file.size)} · ${packet.selected.length} lessons.`;
 });
