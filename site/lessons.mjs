@@ -36,7 +36,7 @@ export const lessons = syllabus.map(([id, unit, title, prerequisites, value, con
   id, unit, title, prerequisites, value, concept, example, question, answer,
 }));
 
-const priority = { equations: 'Equations', graphs: 'Graphs', systems: 'Systems' };
+const priority = { equations: 'Equations', graphs: 'Graphs', systems: 'Systems', rates: 'Rates', percent: 'Percents', applied: 'Applications' };
 export const scoreLesson = (lesson, goal, multiplier = 3) => lesson.value * (lesson.unit === priority[goal] ? multiplier : 1);
 export const targets = { equations: 'multistep', graphs: 'line', systems: 'plans' };
 
@@ -44,4 +44,28 @@ export const rateTable = {
   caption: 'Cost of each plan in dollars',
   headers: ['Lessons', 'Plan A', 'Plan B'],
   rows: [[5, '$20', '$19'], [6, '$22', '$22'], [7, '$24', '$25']],
+};
+
+const proportionLessons = [
+  ['fractions', 'Foundations', 'Find equivalent fractions', [], 3, 'Multiply or divide the numerator and denominator by the same nonzero number.', 'Multiply both parts of 2/3 by 4 to get 8/12. They represent the same share.', 'Which fraction equals 3/5?', '9/15. Multiply both parts by 3.', ['6/15', '9/15', '9/10'], 1],
+  ['ratios', 'Foundations', 'Read a ratio in order', ['fractions'], 4, 'A ratio compares quantities in a stated order. Preserve the labels when writing a fraction or using a colon.', 'If there are 2 red tiles and 5 blue tiles, red to blue is 2:5. Red to all tiles is 2:7.', 'A mix uses 3 cups of oats and 2 cups of nuts. What is the oats-to-nuts ratio?', '3:2, because oats are listed first.', ['2:3', '3:5', '3:2'], 2],
+  ['unit-rate', 'Rates', 'Calculate a unit rate', ['ratios'], 5, 'Divide the first quantity by the second to find how much goes with one unit.', 'Five notebooks cost $15, so the unit rate is $15 ÷ 5 = $3 per notebook.', 'Four granola bars cost $6. What is the price per bar?', '$1.50 per bar. Divide 6 by 4.', ['$1.50', '$2', '$2.50'], 0],
+  ['scale', 'Rates', 'Scale a recipe', ['ratios'], 6, 'Find the scale factor by dividing the new serving count by the original. Multiply each ingredient by that same factor.', 'Going from 4 to 10 servings means multiplying by 2.5. If the original uses 2 cups of flour, use 5 cups.', 'A recipe serves 6 and uses 3 cups of rice. How much rice is needed for 15 servings?', '7.5 cups. Multiply 3 by 15 ÷ 6.', ['5 cups', '6 cups', '7.5 cups'], 2],
+  ['best-buy', 'Rates', 'Compare two unit prices', ['unit-rate'], 8, 'Convert both offers to the same unit before comparing. A lower unit price means less cost for the same quantity.', 'An 8-ounce pack at $4 is $0.50 per ounce. An 18-ounce pack at $8.10 is $0.45 per ounce.', 'Which costs less per ounce, 10 ounces for $6 or 15 ounces for $8.25?', 'The 15-ounce pack costs $0.55 per ounce. The 10-ounce pack costs $0.60.', ['10 ounces for $6', '15 ounces for $8.25', 'Same unit price'], 1],
+  ['hundred', 'Percents', 'Convert a percent to a decimal', ['fractions'], 4, 'Percent means per hundred. Divide the percent by 100 to get its decimal form.', '37% means 37/100, or 0.37. A percent above 100 becomes a decimal greater than one.', 'Write 8% as a decimal.', '0.08. Divide 8 by 100.', ['0.8', '0.08', '0.008'], 1],
+  ['portion', 'Percents', 'Find a percent of an amount', ['hundred'], 5, 'Write the percent as a decimal and multiply by the whole amount.', 'Thirty percent of 80 is 0.30 × 80 = 24.', 'What is 15% of 60?', '9. Multiply 0.15 by 60.', ['4', '9', '15'], 1],
+  ['discount', 'Percents', 'Calculate a sale price', ['portion'], 8, 'Find the discount amount and subtract it from the original price.', 'A 25% discount on $40 takes off $10, leaving a $30 sale price.', 'What is the sale price of a $36 item at 20% off?', '$28.80. The discount is $7.20.', ['$7.20', '$27.00', '$28.80'], 2],
+  ['change', 'Percents', 'Calculate percent change', ['hundred', 'unit-rate'], 5, 'Divide the absolute change by the original amount, then multiply by 100. State whether it increased or decreased.', 'A drop from 40 to 30 is a decrease of 10. The decrease is 10 ÷ 40 = 25%.', 'A cost rises from $20 to $26. What is the percent increase?', '30%. Divide the increase of 6 by the original 20.', ['6%', '23%', '30%'], 2],
+  ['compare-sale', 'Applications', 'Compare sale prices per unit', ['best-buy', 'discount'], 9, 'Apply each discount before comparing the prices per unit.', 'Ten ounces reduced from $8 by 25% costs $6, or $0.60 per ounce. Twelve ounces for $6.60 costs $0.55 per ounce.', 'Which is cheaper per ounce, 8 ounces at $6 with 20% off or 12 ounces at $6.60?', 'The 12-ounce pack. It costs $0.55 per ounce, versus $0.60 after the discount on the 8-ounce pack.', ['8-ounce pack', '12-ounce pack', 'They have the same unit price'], 1],
+].map(([id, unit, title, prerequisites, value, concept, example, question, answer, choices, correct]) => ({
+  id, unit, title, prerequisites, value, concept, example, question, answer, quiz: { choices, correct },
+}));
+
+lessons.find(({ id }) => id === 'plans').quiz = { choices: ['3 lessons', '4 lessons', '6 lessons'], correct: 1 };
+
+export const curricula = {
+  algebra: { title: 'Linear relationships', label: 'Algebra I', lessons, defaultGoal: 'systems', goals, targets },
+  proportion: { title: 'Ratios and percents', label: 'Pre-algebra', lessons: proportionLessons, defaultGoal: 'percent',
+    goals: { balanced: 'Whole unit', rates: 'Compare unit prices', percent: 'Calculate a sale price', applied: 'Find the better deal' },
+    targets: { rates: 'best-buy', percent: 'discount', applied: 'compare-sale' } },
 };

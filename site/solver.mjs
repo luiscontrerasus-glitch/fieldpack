@@ -1,9 +1,8 @@
 import { lessons, scoreLesson } from './lessons.mjs';
-import { bytes, indexEntry, indexOverhead, lessonHTML, overhead } from './packet.mjs';
+import { bytes, indexEntry, lessonHTML, packetHTML } from './packet.mjs';
 
-export const shellSize = overhead + indexOverhead;
-
-export function createSolver(curriculum) {
+export function createSolver(curriculum, title = 'Linear relationships') {
+  const shellSize = bytes(packetHTML([], title));
   const closures = [];
   const items = curriculum.map((lesson, index) => {
     const dependencies = lesson.prerequisites.map((id) => {
@@ -11,7 +10,7 @@ export function createSolver(curriculum) {
       if (position < 0 || position >= index) throw new Error(`Invalid prerequisite for ${lesson.id}`);
       return position;
     });
-    const bit = 1 << index;
+    const bit = 1n << BigInt(index);
     closures.push(dependencies.reduce((mask, at) => mask | closures[at], bit));
     return { ...lesson, bit, dependencies, size: bytes(lessonHTML(lesson) + indexEntry(lesson)) };
   });
@@ -25,37 +24,59 @@ export function createSolver(curriculum) {
   }
 
   const better = (a, b) => a.score > b.score || (a.score === b.score && a.size < b.size);
-  const requiredMask = (id) => id ? closures[items.findIndex((item) => item.id === id)] : 0;
+  const requiredMask = (id) => id ? closures[items.findIndex((item) => item.id === id)] : 0n;
+  const bySize = (a, b) => a.size - b.size || b.score - a.score || Number(a.mask > b.mask) - Number(a.mask < b.mask);
+  const direct = items.map((item) => item.dependencies.reduce((mask, at) => mask | items[at].bit, 0n));
+  const liveAfter = [];
+  let live = 0n;
+  for (let index = items.length - 1; index >= 0; index -= 1) {
+    liveAfter[index] = live;
+    live |= direct[index];
+  }
 
-  function frontier(goal, id, multiplier) {
-    const key = `${goal}/${id}/${multiplier}`;
-    if (cache.has(key)) return cache.get(key);
-    const candidates = [];
-    const initial = requiredMask(id);
-    function enumerate(index, mask) {
-      if (index === items.length) {
-        candidates.push(measure(mask, goal, multiplier));
-        return;
-      }
-      const { bit } = items[index];
-      enumerate(index + 1, mask);
-      const required = closures[index] ^ bit;
-      if (!(mask & bit) && (mask & required) === required) enumerate(index + 1, mask | bit);
-    }
-    enumerate(0, initial);
-    candidates.sort((a, b) => a.size - b.size || b.score - a.score || a.mask - b.mask);
+  function prune(candidates) {
+    candidates.sort(bySize);
     let best = -1;
-    const efficient = candidates.filter(({ score }) => {
+    return candidates.filter(({ score }) => {
       if (score <= best) return false;
       best = score;
       return true;
     });
+  }
+
+  function frontier(goal, id, multiplier) {
+    const key = `${goal}/${id}/${multiplier}`;
+    if (cache.has(key)) return cache.get(key);
+    const initial = requiredMask(id);
+    let states = [{ mask: 0n, size: shellSize, score: 0 }];
+    let transitions = 0;
+    let peakStates = 1;
+    for (const [index, item] of items.entries()) {
+      const groups = new Map();
+      const priority = scoreLesson(item, goal, multiplier);
+      function add(state) {
+        const signature = state.mask & liveAfter[index];
+        if (!groups.has(signature)) groups.set(signature, []);
+        groups.get(signature).push(state);
+        transitions += 1;
+      }
+      for (const state of states) {
+        if (!(initial & item.bit)) add(state);
+        if ((state.mask & direct[index]) === direct[index]) {
+          add({ mask: state.mask | item.bit, size: state.size + item.size, score: state.score + priority });
+        }
+      }
+      states = [...groups.values()].flatMap(prune);
+      peakStates = Math.max(peakStates, states.length);
+    }
+    const efficient = { states, transitions, peakStates };
     cache.set(key, efficient);
     return efficient;
   }
 
   function optimize(budget, goal, id = '', multiplier = 3) {
-    return frontier(goal, id, multiplier).findLast((candidate) => candidate.size <= budget) ?? null;
+    const result = frontier(goal, id, multiplier).states.findLast((candidate) => candidate.size <= budget);
+    return result ? { ...result, selected: items.filter(({ bit }) => result.mask & bit) } : null;
   }
 
   function syllabusOrder(budget, goal, id = '', multiplier = 3) {
@@ -103,7 +124,11 @@ export function createSolver(curriculum) {
   }
 
   return { items, fullSize, optimize, syllabusOrder, greedy, multiStart,
-    minimumPacket: (id, goal) => measure(requiredMask(id), goal, 3) };
+    minimumPacket: (id, goal) => measure(requiredMask(id), goal, 3),
+    searchStats: (goal, id = '', multiplier = 3) => {
+      const { transitions, peakStates } = frontier(goal, id, multiplier);
+      return { transitions, peakStates };
+    } };
 }
 
 export const { items, fullSize, optimize, syllabusOrder, greedy, multiStart, minimumPacket } = createSolver(lessons);

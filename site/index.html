@@ -3,75 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Build a complete algebra lesson packet for any file-size budget. Study offline with one self-contained HTML file.">
-  <meta name="theme-color" content="#173d32">
-  <title>Fieldpack — Offline Algebra</title>
+  <meta name="description" content="Build a prerequisite-complete lesson packet for your exact file-size budget. Preview it, download it, and study offline.">
+  <meta name="theme-color" content="#1b3026">
+  <title>Fieldpack — Offline Study Studio</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
 </head>
 <body>
   <a class="skip" href="#builder">Skip to packet builder</a>
-  <header class="masthead wrap">
-    <a class="brand" href="./"><span class="mark" aria-hidden="true">▰</span> fieldpack<span class="brand-period">.</span></a>
-    <nav aria-label="Page"><a href="#builder">Builder</a><a href="#method">Method</a></nav>
-    <span class="offline-tag"><span aria-hidden="true"></span> Offline-ready exports</span>
-  </header>
+  <header class="masthead"><div class="wrap top">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">≋</span> Fieldpack</a>
+    <nav aria-label="Page"><a href="#builder">Build</a><a href="#method">Method</a></nav>
+    <span class="edition">Offline study studio</span>
+  </div></header>
   <main class="wrap">
-    <section class="hero" aria-labelledby="headline">
-      <div class="hero-copy">
-        <p class="eyebrow">Algebra I / Offline learning</p>
-        <h1 id="headline">Pack a lesson.<br><em>Take it offline.</em></h1>
-        <p class="intro">Build a pocket-sized algebra unit with worked examples and self-checks. Pick a goal and a file-size limit, and Fieldpack keeps every prerequisite you’ll need.</p>
-        <a class="hero-link" href="#builder">Build your packet <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="envelope">
-          <div class="art-sheet sheet-back"></div>
-          <div class="art-sheet sheet-middle"></div>
-          <div class="art-sheet sheet-front">
-            <div class="sheet-heading">FIELD NOTES <span>ALG / 01</span></div>
-            <div class="graph"><span class="axis axis-x"></span><span class="axis axis-y"></span><span class="line line-a"></span><span class="line line-b"></span><span class="meet"></span></div>
-            <div class="sheet-caption">Linear relationships</div>
-          </div>
-          <div class="envelope-front"><span>FIELD<br>PACK</span><span class="stamp">↗</span></div>
-        </div>
-        <span class="art-label">01 / THE ALGEBRA PACKET</span>
-      </div>
+    <section class="intro">
+      <div><p class="eyebrow">Small files. Complete lessons.</p><h1>Take the lesson <em>with you.</em></h1>
+      <p>Build one file with the exercise you need and every lesson it depends on. Open it anywhere, even offline.</p></div>
+      <div class="fieldnote" aria-hidden="true"><span>CONNECTED</span><span class="note-line"></span><span>OFFLINE</span><div>Download once.<br>Study anywhere.</div></div>
     </section>
 
-    <section class="workspace" id="builder" aria-labelledby="builder-title">
-      <div class="section-head"><div><p class="eyebrow">Packet builder</p><h2 id="builder-title">Linear relationships</h2></div><span id="lesson-count">Algebra I</span></div>
-      <div class="workspace-grid">
-        <section class="panel settings" aria-labelledby="settings-title">
-          <h3 id="settings-title">Packing settings</h3>
-          <label for="goal">Learning goal</label>
-          <select id="goal"></select>
-          <label class="pin-choice"><input id="pin" type="checkbox" checked> Require the goal exercise</label>
-          <div class="budget-label"><label for="budget">File-size budget</label><span id="budget-display" aria-hidden="true"></span></div>
-          <input id="budget" type="range" aria-describedby="budget-help">
-          <div class="range-label" aria-hidden="true"><span id="min"></span><span id="max"></span></div>
-          <p class="hint" id="budget-help">The limit applies to the complete exported HTML file.</p>
-          <button type="button" id="fit-goal" class="fit-goal" hidden></button>
-          <button class="download" id="download" type="button" disabled>Download HTML <span aria-hidden="true">↓</span></button>
-          <p class="hint export-help">Open the downloaded file in a browser, even with Wi-Fi turned off.</p>
-          <p class="download-status" id="download-status" role="status"></p>
-        </section>
-        <section class="panel contents" aria-labelledby="contents-title">
-          <div class="panel-heading"><h3 id="contents-title">Inside your packet</h3><span id="size-badge"></span></div>
-          <div class="metrics" role="status" aria-atomic="true" id="summary"></div>
-          <div class="budget-meter" aria-hidden="true"><i id="budget-fill"></i></div>
-          <div class="goal-route" id="goal-route" hidden></div>
-          <div id="lessons"></div>
-          <details class="omitted"><summary id="omitted-title">Lessons left out</summary><ul id="omitted-list"></ul></details>
-        </section>
+    <section id="builder" class="studio" aria-labelledby="studio-title">
+      <header class="studio-head"><div><p class="eyebrow">Packet builder</p><h2 id="studio-title">Linear relationships</h2></div><span class="unit-count" id="unit-count"></span></header>
+      <div class="layout">
+        <aside class="controls" aria-label="Packet controls">
+          <label for="curriculum">Curriculum</label><select id="curriculum"></select>
+          <label for="goal">Learning objective</label><select id="goal"></select>
+          <label for="target">Required exercise</label><select id="target"></select>
+          <div class="budget-head"><label for="cap">File-size cap</label><div><input id="cap" type="number" min="1" max="1000000" step="1" aria-describedby="cap-help"><span aria-hidden="true">B</span></div></div>
+          <input id="budget" type="range" aria-label="Adjust file-size cap">
+          <p id="cap-help" class="hint">Enter an exact limit in bytes.</p>
+          <p id="mobile-fit" class="mobile-fit" aria-hidden="true"></p>
+          <button class="fit" id="fit" type="button" hidden></button>
+          <button class="download" id="download" type="button">Download packet <span aria-hidden="true">↓</span></button>
+          <p class="hint">One HTML file. No sign-in or connection needed to study.</p>
+          <button class="teacher-link" id="teacher" type="button">Customize curriculum <span aria-hidden="true">↗</span></button>
+          <p id="download-status" class="hint" role="status"></p>
+        </aside>
+
+        <div class="workbench">
+          <div class="readout">
+            <div class="readout-head"><div><span class="eyebrow" id="packet-label">Packed file</span><strong id="packet-bytes"></strong></div><span id="fit-label" class="fit-label"></span></div>
+            <div id="meter" class="meter" aria-hidden="true"><span id="essential-bar"></span><span id="extra-bar"></span></div>
+            <div id="summary" class="meter-key" role="status" aria-atomic="true"></div>
+          </div>
+          <div class="views" role="tablist" aria-label="Packet views">
+            <button id="path-tab" role="tab" aria-selected="true" aria-controls="path-panel">Learning path</button>
+            <button id="preview-tab" role="tab" aria-selected="false" aria-controls="preview-panel" tabindex="-1">Export preview</button>
+          </div>
+          <section id="path-panel" role="tabpanel" aria-labelledby="path-tab">
+            <div class="path-layout">
+              <div class="path-list"><h3 id="path-title">Your route</h3><ol id="steps" class="steps"></ol>
+              <details id="extras" hidden><summary id="extra-label"></summary><ul id="optional"></ul></details></div>
+              <article id="lesson-detail" class="lesson-detail" aria-labelledby="lesson-title"></article>
+            </div>
+          </section>
+          <section id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" hidden>
+            <div class="preview-meta"><span id="preview-note"></span><button id="preview-reset" class="quiet-button" type="button">Reset preview</button></div>
+            <iframe id="preview" title="Interactive preview of exported study packet" sandbox="allow-scripts"></iframe>
+          </section>
+        </div>
       </div>
     </section>
 
     <section class="method" id="method" aria-labelledby="method-title">
-      <div><p class="eyebrow">Under the hood</p><h2 id="method-title">Every lesson has a path in.</h2><p>Fieldpack keeps the required exercise and its earlier lessons together. It checks the exact HTML size of prerequisite-complete combinations and picks the highest-priority one that fits. Goal lessons get triple their normal priority.</p><p class="hint">Priority points describe curriculum coverage. They do not measure learning gains.</p><a href="https://github.com/luiscontrerasus-glitch/fieldpack/blob/main/submission/evaluation.md">Read the benchmark</a></div>
-      <div class="comparison panel"><h3>Same budget, four methods</h3><p class="hint">Each method uses the same goal and byte limit.</p><div id="comparison"></div></div>
+      <div><p class="eyebrow">How packing works</p><h2 id="method-title">Keep the path intact.</h2>
+      <p>Fieldpack counts the actual bytes in the export. It keeps the required exercise and every prerequisite, then uses any remaining room to maximize curriculum priority. Equal scores favor the smaller file.</p></div>
+      <details id="compare"><summary>Compare packing methods</summary><p class="hint">Every method gets the same priorities, prerequisites and byte cap.</p><div id="comparison"></div><a href="https://github.com/luiscontrerasus-glitch/fieldpack/blob/main/submission/evaluation.md">Read the benchmark</a></details>
     </section>
   </main>
-  <footer class="wrap foot"><span>Fieldpack · Ryze Hacks 2026</span><span>One file. No sign-in.</span></footer>
+  <footer class="wrap foot"><span>Fieldpack · Ryze Hacks 2026</span><a href="https://github.com/luiscontrerasus-glitch/fieldpack">Source and evaluation ↗</a></footer>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="edit-form">
+      <header><div><p class="eyebrow">Teacher tools</p><h2 id="editor-title">Customize curriculum</h2></div><button id="editor-close" class="quiet-button" type="button" aria-label="Close curriculum editor">×</button></header>
+      <p class="hint">Change lesson priorities and prerequisites. Your saved changes stay in this browser. The quiz content remains the same.</p>
+      <label for="edit-lesson">Lesson</label><select id="edit-lesson"></select>
+      <label for="priority">Priority points</label><input id="priority" type="number" min="1" max="99" step="1" required>
+      <fieldset><legend>Direct prerequisites</legend><p class="hint">Choose earlier lessons. Their own prerequisites are included automatically.</p><div id="edit-deps"></div></fieldset>
+      <div class="editor-actions"><button id="editor-reset" class="quiet-button" type="button">Restore lesson defaults</button><button class="primary" type="submit">Save lesson settings</button></div>
+    </form>
+  </dialog>
 </body>
 </html>
