@@ -246,3 +246,73 @@ dialog legend { font-weight: 700; font-size: .81rem; padding-right: 6px }
   .content-fields,.lesson-settings { padding: 15px }
   .lesson-settings { border-left: 0; border-top: 1px solid var(--line) }
 }
+
+
+/* The studio and exported reader use one quiet educational visual system. */
+:root {
+  --ink: #1e2922;
+  --muted: #59655d;
+  --paper: #ffffff;
+  --ground: #f8f9f5;
+  --rail: #f0f4ed;
+  --line: #dce3db;
+  --edge: #adbaac;
+  --accent: #285b3f;
+  --accent-light: #e2eee0;
+  --olive: #42734d;
+  font-family: "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
+}
+.masthead { border-top: 0; background: #fff }
+.top { min-height: 58px }
+.brand { font-size: 1.21rem; letter-spacing: -.04em }
+.brand-symbol { width: 27px; height: 27px; color: var(--accent); flex: none }
+.studio-head { padding-top: 24px }
+.document-title h1 { font: 700 clamp(1.9rem,3vw,2.7rem)/1.14 "Segoe UI Variable", "Segoe UI", Arial, sans-serif; letter-spacing: -.04em }
+.canvas-head h2,.preview-meta h2,.packet-heading h2 { font: 700 1.22rem/1.25 "Segoe UI Variable", "Segoe UI", Arial, sans-serif; letter-spacing: -.02em }
+.lesson-detail h2 { font: 700 clamp(1.55rem,2.1vw,2.15rem)/1.2 "Segoe UI Variable", "Segoe UI", Arial, sans-serif; letter-spacing: -.035em }
+.layout { grid-template-columns: minmax(0,1fr) 266px; gap: 24px }
+.controls { background: #fff; border: 1px solid var(--line); border-top: 2px solid var(--accent) }
+.packet-icon { display: none }
+.settings>summary { color: var(--accent) }
+.export-tools { border-top: 1px solid var(--line); padding-top: 16px }
+.readout-head strong { letter-spacing: -.05em }
+.meter span:last-child,.meter-key i.optional-dot { background: #80a573 }
+.fit-label { color: var(--accent) }
+.download,.primary { background: var(--accent) }
+.download:hover:not(:disabled),.primary:hover { background: #1c4830 }
+.map-node { font-size: .87rem; border-left-color: #9eafa0 }
+.map-node.target { background: #e8f2e7 }
+.map-node[aria-current=true],.step[aria-current=true] { background: var(--accent-light); color: var(--accent) }
+.route-map { background: #fbfcf9 }
+.inspector-meta span:first-child { color: var(--accent) }
+.worked-example { background: var(--rail); border-left-color: var(--accent); padding: 13px 15px }
+.practice-prompt { padding: 13px 15px; background: #f7f9f5 }
+.lesson-context { border-left: 0; padding-left: 0 }
+.dependency-map { margin-top: 14px }
+dialog header h2,.preset-context h3 { font: 700 1.65rem/1.25 "Segoe UI Variable", "Segoe UI", Arial, sans-serif }
+dialog::backdrop { background: #22382c80 }
+.research-body h1 { font: 700 clamp(2rem,4vw,3rem)/1.2 "Segoe UI Variable", "Segoe UI", Arial, sans-serif }
+.research-body h2 { font: 700 1.5rem/1.25 "Segoe UI Variable", "Segoe UI", Arial, sans-serif }
+@media (max-width:760px) {
+  .top { min-height: 52px }
+  .brand { font-size: 1.15rem }
+  .document-title h1 { font-size: 1.85rem }
+  .layout { display: flex; flex-direction: column; gap: 0 }
+  .controls { display: contents }
+  .settings { order: -1; background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 0 13px; margin-bottom: 17px; width: 100% }
+  .settings>summary { font-size: .88rem }
+  .workbench { order: 0; width: 100% }
+  .export-tools { order: 1; width: 100%; display: grid; grid-template-columns: 1fr auto; background: #fff; border: 1px solid var(--line); border-top: 2px solid var(--accent); padding: 15px; margin: 22px 0 }
+  .export-tools h3 { display: block; grid-column: 1/-1; font-size: 1.08rem; margin: 0 0 9px }
+  .download { grid-column: 1/-1; width: 100%; margin-top: 11px }
+  .fit { grid-column: 1/-1 }
+  .route-map { background: #fff }
+  .canvas-head h2,.preview-meta h2 { font-size: 1.25rem }
+  .lesson-detail { padding: 16px 0 }
+  .lesson-detail h2 { font-size: 1.65rem }
+  .lesson-sheet { gap: 0 }
+  .lesson-context { padding: 0; border-top: 0 }
+  .worked-example { margin-bottom: 15px }
+  .practice-prompt { margin-bottom: 16px }
+  .back-to-route { color: var(--accent) }
+}

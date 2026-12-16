@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Plan a lesson route, check an exact byte cap, and export one interactive file for offline study.">
-  <meta name="theme-color" content="#f4f1e8">
+  <meta name="theme-color" content="#f8f9f5">
   <title>Fieldpack — Packet workspace</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <style>:root {
   color-scheme: light;
   --ink: #282621;
@@ -254,6 +255,76 @@ dialog legend { font-weight: 700; font-size: .81rem; padding-right: 6px }
   .content-fields,.lesson-settings { padding: 15px }
   .lesson-settings { border-left: 0; border-top: 1px solid var(--line) }
 }
+
+
+/* The studio and exported reader use one quiet educational visual system. */
+:root {
+  --ink: #1e2922;
+  --muted: #59655d;
+  --paper: #ffffff;
+  --ground: #f8f9f5;
+  --rail: #f0f4ed;
+  --line: #dce3db;
+  --edge: #adbaac;
+  --accent: #285b3f;
+  --accent-light: #e2eee0;
+  --olive: #42734d;
+  font-family: "Segoe UI Variable", "Segoe UI", Arial, sans-serif;
+}
+.masthead { border-top: 0; background: #fff }
+.top { min-height: 58px }
+.brand { font-size: 1.21rem; letter-spacing: -.04em }
+.brand-symbol { width: 27px; height: 27px; color: var(--accent); flex: none }
+.studio-head { padding-top: 24px }
+.document-title h1 { font: 700 clamp(1.9rem,3vw,2.7rem)/1.14 "Segoe UI Variable", "Segoe UI", Arial, sans-serif; letter-spacing: -.04em }
+.canvas-head h2,.preview-meta h2,.packet-heading h2 { font: 700 1.22rem/1.25 "Segoe UI Variable", "Segoe UI", Arial, sans-serif; letter-spacing: -.02em }
+.lesson-detail h2 { font: 700 clamp(1.55rem,2.1vw,2.15rem)/1.2 "Segoe UI Variable", "Segoe UI", Arial, sans-serif; letter-spacing: -.035em }
+.layout { grid-template-columns: minmax(0,1fr) 266px; gap: 24px }
+.controls { background: #fff; border: 1px solid var(--line); border-top: 2px solid var(--accent) }
+.packet-icon { display: none }
+.settings>summary { color: var(--accent) }
+.export-tools { border-top: 1px solid var(--line); padding-top: 16px }
+.readout-head strong { letter-spacing: -.05em }
+.meter span:last-child,.meter-key i.optional-dot { background: #80a573 }
+.fit-label { color: var(--accent) }
+.download,.primary { background: var(--accent) }
+.download:hover:not(:disabled),.primary:hover { background: #1c4830 }
+.map-node { font-size: .87rem; border-left-color: #9eafa0 }
+.map-node.target { background: #e8f2e7 }
+.map-node[aria-current=true],.step[aria-current=true] { background: var(--accent-light); color: var(--accent) }
+.route-map { background: #fbfcf9 }
+.inspector-meta span:first-child { color: var(--accent) }
+.worked-example { background: var(--rail); border-left-color: var(--accent); padding: 13px 15px }
+.practice-prompt { padding: 13px 15px; background: #f7f9f5 }
+.lesson-context { border-left: 0; padding-left: 0 }
+.dependency-map { margin-top: 14px }
+dialog header h2,.preset-context h3 { font: 700 1.65rem/1.25 "Segoe UI Variable", "Segoe UI", Arial, sans-serif }
+dialog::backdrop { background: #22382c80 }
+.research-body h1 { font: 700 clamp(2rem,4vw,3rem)/1.2 "Segoe UI Variable", "Segoe UI", Arial, sans-serif }
+.research-body h2 { font: 700 1.5rem/1.25 "Segoe UI Variable", "Segoe UI", Arial, sans-serif }
+@media (max-width:760px) {
+  .top { min-height: 52px }
+  .brand { font-size: 1.15rem }
+  .document-title h1 { font-size: 1.85rem }
+  .layout { display: flex; flex-direction: column; gap: 0 }
+  .controls { display: contents }
+  .settings { order: -1; background: #fff; border: 1px solid var(--line); border-radius: 0; padding: 0 13px; margin-bottom: 17px; width: 100% }
+  .settings>summary { font-size: .88rem }
+  .workbench { order: 0; width: 100% }
+  .export-tools { order: 1; width: 100%; display: grid; grid-template-columns: 1fr auto; background: #fff; border: 1px solid var(--line); border-top: 2px solid var(--accent); padding: 15px; margin: 22px 0 }
+  .export-tools h3 { display: block; grid-column: 1/-1; font-size: 1.08rem; margin: 0 0 9px }
+  .download { grid-column: 1/-1; width: 100%; margin-top: 11px }
+  .fit { grid-column: 1/-1 }
+  .route-map { background: #fff }
+  .canvas-head h2,.preview-meta h2 { font-size: 1.25rem }
+  .lesson-detail { padding: 16px 0 }
+  .lesson-detail h2 { font-size: 1.65rem }
+  .lesson-sheet { gap: 0 }
+  .lesson-context { padding: 0; border-top: 0 }
+  .worked-example { margin-bottom: 15px }
+  .practice-prompt { margin-bottom: 16px }
+  .back-to-route { color: var(--accent) }
+}
 </style>
   <script type="module">const goals = {
   balanced: 'Whole unit',
@@ -393,8 +464,8 @@ const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({
 })[char]);
 
 const packetStart = (title) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'"><title>${escapeHTML(title)} · Fieldpack</title><style>
-*{box-sizing:border-box}html{background:#fbf8ef;color:#282621}body{margin:0 auto;max-width:58rem;padding:clamp(1rem,4vw,2.4rem);font:16px/1.55 system-ui;overflow-wrap:anywhere}header{border-top:3px solid #843f2c;border-bottom:1px solid #a89d8d;padding:.65rem 0 .8rem;margin-bottom:1.25rem}header>p:first-child,small{color:#843f2c;font:650 .74rem/1.4 monospace;text-transform:uppercase;letter-spacing:.055em}header>p{margin:.5rem 0;color:#635b51}h1,h2{font:400 clamp(1.7rem,4vw,3rem)/1.08 Georgia,serif;letter-spacing:-.035em;margin:.35rem 0 .7rem}h2{font-size:1.6rem}main{display:flow-root}article{border-bottom:1px solid #d6cec0;padding:0 0 .9rem;margin:0 0 1.4rem;scroll-margin-top:1rem}article:target{border-left:2px solid #843f2c;padding-left:.7rem}details,fieldset{background:#eee9dd;padding:.55rem .75rem;border:0;margin:.7rem 0}header details,nav details{border:1px solid #d6cec0;background:transparent}nav details{margin-top:0}summary{cursor:pointer;font-weight:680;color:#743925}a{color:#743925;text-underline-offset:.2em}:focus-visible{outline:2px solid #843f2c;outline-offset:3px}nav ol{padding-left:1.2rem}nav li{margin:.45rem 0}fieldset{min-width:0;border-top:1px solid #a89d8d}legend{font-weight:650}fieldset label{display:flex;align-items:baseline;gap:.4rem;min-height:40px;padding:.33rem .2rem}fieldset label:has(:checked){background:#f2dfd2}input{accent-color:#843f2c;max-width:100%}button{font:inherit;font-weight:650;color:#fff;background:#843f2c;border:0;padding:.42rem .65rem;cursor:pointer}output{display:block;font-weight:650}output:empty{display:none}table{border-collapse:collapse;text-align:left;margin:1rem 0}caption{font-weight:700;text-align:left}th,td{padding:.24rem .45rem;border-bottom:1px solid #d6cec0}@media(min-width:650px){nav{float:left;position:sticky;top:1rem;width:12rem;font-size:.86rem}article{margin-left:14rem}}@media print{html{background:white}article{break-inside:avoid}}
-</style><header><p><strong>Fieldpack</strong> · Offline study packet</p><h1>${escapeHTML(title)}</h1><details><summary>Study progress · <span id="count"></span></summary><p>Save a progress file to resume in another browser or on another device.</p><button id="save" type="button">Save progress file</button><p><label>Load progress file <input id="load" type="file" accept=".json,application/json"></label></p><output id="notice" aria-live="polite"></output></details></header><main>`;
+*{box-sizing:border-box}html{background:#f8f9f5;color:#1e2922}body{margin:0 auto;max-width:58rem;padding:clamp(1rem,4vw,2.4rem);font:16px/1.55 system-ui;overflow-wrap:anywhere}header{border-top:3px solid #285b3f;border-bottom:1px solid #adbaac;padding:.65rem 0 .8rem;margin-bottom:1.25rem}header>p:first-child{display:flex;align-items:center;gap:.45rem}header>p:first-child svg{width:24px;height:24px;color:#285b3f}header>p:first-child,small{color:#285b3f;font:650 .74rem/1.4 monospace;text-transform:uppercase;letter-spacing:.055em}header>p{margin:.5rem 0;color:#59655d}h1,h2{font:700 clamp(1.7rem,4vw,2.5rem)/1.16 system-ui;letter-spacing:-.035em;margin:.35rem 0 .7rem}h2{font-size:1.45rem}main{display:flow-root}article{border-bottom:1px solid #dce3db;padding:0 0 .9rem;margin:0 0 1.4rem;scroll-margin-top:1rem}article:target{border-left:2px solid #285b3f;padding-left:.7rem}details,fieldset{background:#f0f4ed;padding:.55rem .75rem;border:0;margin:.7rem 0}header details,nav details{border:1px solid #dce3db;background:transparent}nav details{margin-top:0}summary{cursor:pointer;font-weight:680;color:#285b3f}a{color:#285b3f;text-underline-offset:.2em}:focus-visible{outline:2px solid #285b3f;outline-offset:3px}nav ol{padding-left:1.2rem}nav li{margin:.45rem 0}fieldset{min-width:0;border-top:1px solid #adbaac}legend{font-weight:650}fieldset label{display:flex;align-items:baseline;gap:.4rem;min-height:40px;padding:.33rem .2rem}fieldset label:has(:checked){background:#e2eee0}input{accent-color:#285b3f;max-width:100%}button{font:inherit;font-weight:650;color:#fff;background:#285b3f;border:0;padding:.42rem .65rem;cursor:pointer}output{display:block;font-weight:650}output:empty{display:none}table{border-collapse:collapse;text-align:left;margin:1rem 0}caption{font-weight:700;text-align:left}th,td{padding:.24rem .45rem;border-bottom:1px solid #dce3db}@media(min-width:650px){nav{float:left;position:sticky;top:1rem;width:12rem;font-size:.86rem}article{margin-left:14rem}}@media print{html{background:white}article{break-inside:avoid}}
+</style><header><p><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M4 8c5-1 9 0 14 3 5-3 9-4 14-3v20c-5-1-9 0-14 3-5-3-9-4-14-3zM18 11v20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg><strong>Fieldpack</strong> · Offline study packet</p><h1>${escapeHTML(title)}</h1><details><summary>Study progress · <span id="count"></span></summary><p>Save a progress file to resume in another browser or on another device.</p><button id="save" type="button">Save progress file</button><p><label>Load progress file <input id="load" type="file" accept=".json,application/json"></label></p><output id="notice" aria-live="polite"></output></details></header><main>`;
 const packetEnd = `</main><script>
 const main=document.querySelector('main'), marks=[...main.querySelectorAll('[data-done]')], count=document.querySelector('#count'), notice=document.querySelector('#notice');
 let hash=2166136261;for(const c of document.title+main.innerHTML)hash=Math.imul(hash^c.codePointAt(0),16777619);
@@ -643,7 +714,7 @@ function drawConnections() {
   for (const { from, to, active, upstream } of edges) {
     const mid = from.bottom + (to.top - from.bottom) / 2;
     const skipsRow = to.level - from.level > 1;
-    context.strokeStyle = active ? '#843f2c' : upstream ? '#8d7461' : '#b7ad9c';
+    context.strokeStyle = active ? '#285b3f' : upstream ? '#72977a' : '#b8c7ba';
     context.lineWidth = active ? 2 : 1.25;
     context.lineJoin = 'round';
     context.setLineDash(skipsRow && !active ? [2, 3] : []);
@@ -1050,7 +1121,7 @@ loadUnit();
 <body class="workspace-page">
   <a class="skip" href="#builder">Skip to packet builder</a>
   <header class="masthead"><div class="wrap top">
-    <a class="brand" href="#"><span class="mark" aria-hidden="true"></span> Fieldpack</a>
+    <a class="brand" href="#"><svg class="brand-symbol" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 8c5-1 9 0 14 3 5-3 9-4 14-3v20c-5-1-9 0-14 3-5-3-9-4-14-3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M18 11v20M7 13c3-.3 5 .1 8 1.7M21 14.7c3-1.6 5-2 8-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Fieldpack</a>
     <nav aria-label="Page"><a class="research-link" href="https://luiscontrerasus-glitch.github.io/fieldpack/method.html">Guide &amp; research <span aria-hidden="true">↗</span></a></nav>
   </div></header>
   <main id="builder" class="studio" aria-labelledby="studio-title" tabindex="-1">
