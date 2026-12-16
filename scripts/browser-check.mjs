@@ -30,7 +30,7 @@ const origin = process.env.FIELDPACK_URL ?? (process.argv.includes('--local-file
   : `http://127.0.0.1:${server.address().port}/`);
 const verifyOnly = process.argv.includes('--verify-only');
 const captures = new URL('../redesign/', import.meta.url);
-const captureNames = new Set(['studio', 'budget', 'preview', 'author', 'offline', 'mobile']);
+const captureNames = new Set(['studio', 'budget', 'preview', 'author', 'offline', 'mobile', 'mobile-lesson', 'mobile-practice']);
 if (!verifyOnly) await mkdir(captures, { recursive: true });
 const browser = spawn(edge, ['--headless=new', '--disable-gpu', '--remote-debugging-port=0', '--no-first-run', '--no-proxy-server', `--user-data-dir=${join(temporary, 'profile')}`, origin], { windowsHide: true, stdio: 'ignore' });
 
@@ -220,6 +220,10 @@ try {
   await until(() => evaluate("document.querySelector('#summary')?.textContent.includes('priority points')"));
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   await screenshot('mobile');
+  await evaluate("document.querySelector('#lesson-detail').scrollIntoView({block:'start'})");
+  await screenshot('mobile-lesson');
+  await evaluate("document.querySelector('.practice-prompt').scrollIntoView({block:'center'})");
+  await screenshot('mobile-practice');
   await evaluate("document.querySelector('#map-mode').click()");
   await evaluate("document.querySelector('.map-node[data-lesson=rate]').click()");
   assert.equal(await evaluate('document.activeElement.textContent'), 'Calculate slope');
