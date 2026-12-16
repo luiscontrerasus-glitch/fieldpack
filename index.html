@@ -3,79 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Build a prerequisite-complete lesson packet for your exact file-size budget. Preview it, download it, and study offline.">
-  <meta name="theme-color" content="#1b3026">
-  <title>Fieldpack — Offline Study Studio</title>
+  <meta name="description" content="Plan a lesson route, check an exact byte cap, and export one interactive file for offline study.">
+  <meta name="theme-color" content="#232642">
+  <title>Fieldpack — Packet workspace</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
 </head>
-<body>
+<body class="workspace-page">
   <a class="skip" href="#builder">Skip to packet builder</a>
   <header class="masthead"><div class="wrap top">
-    <a class="brand" href="./"><span class="mark" aria-hidden="true">≋</span> Fieldpack</a>
-    <nav aria-label="Page"><a href="#builder">Build</a><a class="research-link" href="./method.html">Method</a></nav>
-    <span class="edition">Offline study studio</span>
+    <a class="brand" href="./"><span class="mark" aria-hidden="true"></span> Fieldpack</a>
+    <span class="top-context">Packet workspace</span>
+    <nav aria-label="Page"><a class="research-link" href="./method.html">Guide &amp; research <span aria-hidden="true">↗</span></a></nav>
   </div></header>
-  <main class="wrap">
-    <section class="intro">
-      <div><p class="eyebrow">Small files. Complete lessons.</p><h1>Take the lesson <em>with you.</em></h1>
-      <p>Build one file with the exercise you need and every lesson it depends on. Open it anywhere, even offline.</p></div>
-      <div class="fieldnote" aria-hidden="true"><span>CONNECTED</span><span class="note-line"></span><span>OFFLINE</span><div>Download once.<br>Study anywhere.</div></div>
-    </section>
-
-    <section id="builder" class="studio" aria-labelledby="studio-title">
-      <header class="studio-head"><div><p class="eyebrow">Packet builder</p><h2 id="studio-title">Linear relationships</h2></div><span class="unit-count" id="unit-count"></span></header>
-      <div class="layout">
-        <aside class="controls" aria-label="Packet controls">
-          <label for="curriculum">Curriculum</label><select id="curriculum"></select>
-          <label for="goal">Learning objective</label><select id="goal"></select>
-          <label for="target">Required exercise</label><select id="target"></select>
-          <div class="budget-head"><label for="cap">File-size cap</label><div><input id="cap" type="number" min="1" max="1000000" step="1" aria-describedby="cap-help"><span aria-hidden="true">B</span></div></div>
+  <main id="builder" class="studio" aria-labelledby="studio-title" tabindex="-1">
+    <header class="studio-head">
+      <div class="document-title"><span id="unit-count"></span><h1 id="studio-title">Linear relationships</h1></div>
+      <div class="views" role="tablist" aria-label="Packet views">
+        <button id="path-tab" role="tab" aria-selected="true" aria-controls="path-panel">Learning path</button>
+        <button id="preview-tab" role="tab" aria-selected="false" aria-controls="preview-panel" tabindex="-1">Export preview</button>
+      </div>
+    </header>
+    <div class="layout">
+      <aside class="controls" aria-label="Packet controls">
+        <details id="settings" class="settings" open>
+          <summary>Packet settings</summary>
+          <div class="settings-fields">
+            <label for="curriculum">Curriculum</label><select id="curriculum"></select>
+            <label for="goal">Learning objective</label><select id="goal"></select>
+            <label for="target">Required exercise</label><select id="target"></select>
+            <button class="teacher-link" id="teacher" type="button">Edit curriculum <span aria-hidden="true">↗</span></button>
+          </div>
+        </details>
+        <section class="export-tools" aria-labelledby="export-title">
+          <h2 id="export-title">Export</h2>
+          <div class="budget-head"><label for="cap">File-size cap</label><div><input id="cap" type="number" min="1" max="1000000" step="1" aria-describedby="cap-help"><span id="cap-help">bytes</span></div></div>
           <input id="budget" type="range" aria-label="Adjust file-size cap">
-          <p id="cap-help" class="hint">Enter an exact limit in bytes.</p>
-          <p id="mobile-fit" class="mobile-fit" aria-hidden="true"></p>
-          <button class="fit" id="fit" type="button" hidden></button>
-          <button class="download" id="download" type="button">Download packet <span aria-hidden="true">↓</span></button>
-          <p class="hint">One HTML file. No sign-in or connection needed to study.</p>
-          <button class="teacher-link" id="teacher" type="button">Customize curriculum <span aria-hidden="true">↗</span></button>
-          <p id="download-status" class="hint" role="status"></p>
-        </aside>
-
-        <div class="workbench">
           <div class="readout">
             <div class="readout-head"><div><span class="eyebrow" id="packet-label">Packed file</span><strong id="packet-bytes"></strong></div><span id="fit-label" class="fit-label"></span></div>
             <div id="meter" class="meter" aria-hidden="true"><span id="essential-bar"></span><span id="extra-bar"></span></div>
             <div id="summary" class="meter-key" role="status" aria-atomic="true"></div>
           </div>
-          <div class="views" role="tablist" aria-label="Packet views">
-            <button id="path-tab" role="tab" aria-selected="true" aria-controls="path-panel">Learning path</button>
-            <button id="preview-tab" role="tab" aria-selected="false" aria-controls="preview-panel" tabindex="-1">Export preview</button>
+          <button class="fit" id="fit" type="button" hidden></button>
+          <button class="download" id="download" type="button">Download HTML <span aria-hidden="true">↓</span></button>
+          <p id="download-status" class="hint" role="status"></p>
+        </section>
+      </aside>
+      <div class="workbench">
+        <section id="path-panel" role="tabpanel" aria-labelledby="path-tab" tabindex="0">
+          <div class="path-layout">
+            <section class="path-list" aria-labelledby="path-title">
+              <header class="canvas-head"><div><h2 id="path-title">Required route</h2><p id="route-count" class="hint"></p></div>
+                <div class="view-switch" role="group" aria-label="Learning path display">
+                  <button id="map-mode" type="button" aria-pressed="true">Map</button>
+                  <button id="list-mode" type="button" aria-pressed="false">List</button>
+                </div>
+              </header>
+              <div id="route-map" class="route-map" aria-label="Dependency map">
+                <canvas id="connections" aria-hidden="true"></canvas>
+                <div id="map-nodes"></div>
+              </div>
+              <ol id="steps" class="steps" hidden></ol>
+              <details id="extras" class="extras" hidden><summary id="extra-label"></summary><ul id="optional"></ul></details>
+            </section>
+            <article id="lesson-detail" class="lesson-detail" aria-labelledby="lesson-title"></article>
           </div>
-          <section id="path-panel" role="tabpanel" aria-labelledby="path-tab">
-            <div class="path-layout">
-              <div class="path-list"><h3 id="path-title">Your route</h3><ol id="steps" class="steps"></ol>
-              <details id="extras" hidden><summary id="extra-label"></summary><ul id="optional"></ul></details></div>
-              <article id="lesson-detail" class="lesson-detail" aria-labelledby="lesson-title"></article>
-            </div>
-          </section>
-          <section id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" hidden>
-            <div class="preview-meta"><span id="preview-note"></span><button id="preview-reset" class="quiet-button" type="button">Reset preview</button></div>
-            <iframe id="preview" title="Interactive preview of exported study packet" sandbox="allow-scripts allow-downloads"></iframe>
-          </section>
-        </div>
+        </section>
+        <section id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" hidden tabindex="0">
+          <div class="preview-meta"><span id="preview-note"></span><button id="preview-reset" class="quiet-button" type="button">Reset preview</button></div>
+          <iframe id="preview" title="Interactive preview of exported study packet" sandbox="allow-scripts allow-downloads"></iframe>
+        </section>
       </div>
-    </section>
-
-    <section class="method" id="method" aria-labelledby="method-title">
-      <div><p class="eyebrow">How packing works</p><h2 id="method-title">Keep the path intact.</h2>
-      <p>Fieldpack counts the actual bytes in the export. It keeps the required exercise and every prerequisite, then uses any remaining room to maximize curriculum priority. Equal scores favor the smaller file.</p></div>
-      <details id="compare"><summary>Compare packing methods</summary><p class="hint">Every method gets the same priorities, prerequisites and byte cap.</p><div id="comparison"></div><a class="research-link" href="./method.html">Read the methodology and benchmark</a></details>
-    </section>
+    </div>
   </main>
-  <footer class="wrap foot"><span>Fieldpack · Ryze Hacks 2026</span><a href="https://github.com/luiscontrerasus-glitch/fieldpack">Source and evaluation ↗</a></footer>
+  <footer class="workspace-footer">
+    <details id="compare"><summary>Compare packing methods</summary><div id="comparison"></div><a class="research-link" href="./method.html">Benchmark methodology ↗</a></details>
+    <a href="https://github.com/luiscontrerasus-glitch/fieldpack">Source code ↗</a>
+  </footer>
   <dialog id="editor" aria-labelledby="editor-title">
     <form id="edit-form">
-      <header><div><p class="eyebrow">Teacher tools</p><h2 id="editor-title">Customize curriculum</h2></div><button id="editor-close" class="quiet-button" type="button" aria-label="Close curriculum editor">×</button></header>
+      <header><div><h2 id="editor-title">Curriculum editor</h2></div><button id="editor-close" class="quiet-button" type="button" aria-label="Close curriculum editor">×</button></header>
       <div class="library-tools" aria-label="Curriculum files">
         <button id="new-unit" class="quiet-button" type="button">New curriculum</button>
         <button id="copy-unit" class="quiet-button" type="button">Make editable copy</button>
@@ -83,8 +90,10 @@
         <label class="quiet-button import-control" for="open-unit">Import JSON<input id="open-unit" type="file" accept=".json,application/json"></label>
       </div>
       <p id="editor-message" class="hint" role="status"></p>
-      <p id="editor-help" class="hint">Your edits stay in this browser. Export the curriculum to share an editable copy with another teacher.</p>
-      <label for="edit-lesson">Lesson</label><select id="edit-lesson"></select>
+      <p id="editor-help" class="hint">Changes are saved in this browser. Export JSON to share the editable curriculum.</p>
+      <div class="lesson-picker"><label for="edit-lesson">Lesson</label><select id="edit-lesson"></select></div>
+      <div class="editor-body"><section class="content-fields" aria-label="Lesson content">
+      <div id="preset-context" class="preset-context" hidden></div>
       <div id="author" hidden>
         <label for="author-unit">Curriculum title</label><input id="author-unit" maxlength="90">
         <div class="author-pair"><div><label for="author-title">Lesson title</label><input id="author-title" maxlength="90"></div><div><label for="author-group">Section</label><input id="author-group" maxlength="48"></div></div>
@@ -100,9 +109,9 @@
           <div><label for="correct">Correct choice</label><select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option></select></div>
         </div></fieldset>
       </div>
-      <label for="priority">Priority points</label><input id="priority" type="number" min="1" max="99" step="1" required>
-      <fieldset><legend>Direct prerequisites</legend><p class="hint">Choose earlier lessons. Their own prerequisites are included automatically.</p><div id="edit-deps"></div></fieldset>
-      <div class="editor-actions"><button id="editor-reset" class="quiet-button" type="button">Restore lesson defaults</button><button class="primary" type="submit">Save lesson settings</button></div>
+      </section><aside class="lesson-settings" aria-label="Lesson settings"><label for="priority">Priority points</label><input id="priority" type="number" min="1" max="99" step="1" required>
+      <fieldset><legend>Direct prerequisites</legend><p class="hint">Only earlier lessons can be prerequisites.</p><div id="edit-deps"></div></fieldset>
+      </aside></div><div class="editor-actions"><button id="editor-reset" class="quiet-button" type="button">Restore lesson defaults</button><button class="primary" type="submit">Save lesson settings</button></div>
     </form>
   </dialog>
 </body>

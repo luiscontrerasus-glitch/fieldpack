@@ -42,6 +42,88 @@ let currentLesson = '';
 let view = 0;
 let limit = 0;
 let searchLimited = false;
+let graphView = true;
+let graphRoute = [];
+let canvasRequest;
+
+function drawConnections() {
+  const graph = get('route-map');
+  const canvas = get('connections');
+  const width = graph.clientWidth;
+  const height = graph.clientHeight;
+  if (!width || !height) return;
+  const ratio = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  const context = canvas.getContext('2d');
+  context.scale(ratio, ratio);
+  const bounds = graph.getBoundingClientRect();
+  const positions = new Map([...graph.querySelectorAll('.map-row')].flatMap((row, level) =>
+    [...row.querySelectorAll('button[data-lesson]')].map((button) => {
+      const node = button.getBoundingClientRect();
+      return [button.dataset.lesson, { x: (node.left + node.right) / 2 - bounds.left,
+        left: node.left - bounds.left, right: node.right - bounds.left,
+        top: node.top - bounds.top, bottom: node.bottom - bounds.top, level }];
+    })));
+  const selectedRoute = currentLesson ? new Set(solver.minimumPacket(currentLesson, goal.value).selected.map(({ id }) => id)) : new Set();
+  const edges = graphRoute.flatMap((lesson) => lesson.prerequisites.map((id) => ({
+    from: positions.get(id), to: positions.get(lesson.id), active: lesson.id === currentLesson || id === currentLesson,
+    upstream: selectedRoute.has(id) && selectedRoute.has(lesson.id),
+  }))).filter(({ from, to }) => from && to).sort((a, b) => Number(a.active) - Number(b.active));
+  const laneUse = [0, 0];
+  for (const { from, to, active, upstream } of edges) {
+    const mid = from.bottom + (to.top - from.bottom) / 2;
+    const skipsRow = to.level - from.level > 1;
+    context.strokeStyle = active ? '#4750a9' : upstream ? '#8b90be' : '#abb0c3';
+    context.lineWidth = active ? 1.75 : 1.2;
+    context.lineJoin = 'round';
+    context.setLineDash(skipsRow && !active ? [3, 3] : []);
+    context.beginPath();
+    context.moveTo(from.x, from.bottom);
+    if (skipsRow) {
+      const side = from.x + to.x < width ? 0 : 1;
+      const inset = 6 + (laneUse[side]++ % 3) * 5;
+      const between = [...positions.values()].filter(({ level }) => level > from.level && level < to.level);
+      const lane = side ? Math.min(width - 4, Math.max(...between.map(({ right }) => right)) + inset)
+        : Math.max(4, Math.min(...between.map(({ left }) => left)) - inset);
+      context.lineTo(from.x, from.bottom + 8);
+      context.lineTo(lane, from.bottom + 8);
+      context.lineTo(lane, to.top - 10);
+      context.lineTo(to.x, to.top - 10);
+    } else {
+      context.bezierCurveTo(from.x, mid, to.x, mid, to.x, to.top - 7);
+    }
+    context.lineTo(to.x, to.top - 4);
+    context.moveTo(to.x - 3.2, to.top - 8);
+    context.lineTo(to.x, to.top - 4);
+    context.lineTo(to.x + 3.2, to.top - 8);
+    context.stroke();
+  }
+}
+
+function scheduleConnections() {
+  cancelAnimationFrame(canvasRequest);
+  canvasRequest = requestAnimationFrame(drawConnections);
+}
+
+function renderGraph(route) {
+  graphRoute = route;
+  const rows = [];
+  const depth = new Map();
+  for (const lesson of route) {
+    const earlier = lesson.prerequisites.map((id) => depth.get(id) ?? -1);
+    const level = Math.max(-1, ...earlier) + 1;
+    depth.set(lesson.id, level);
+    (rows[level] ??= []).push(lesson);
+  }
+  get('map-nodes').innerHTML = rows.map((row) => `<div class="map-row">${row.map((lesson) =>
+    `<button class="map-node${lesson.id === target.value ? ' target' : ''}" type="button" data-lesson="${lesson.id}" aria-controls="lesson-detail" aria-current="${lesson.id === currentLesson}"><span>${escapeHTML(lesson.title)}</span>${lesson.id === target.value ? '<small>Required exercise</small>' : ''}</button>`).join('')}</div>`).join('');
+  get('route-map').hidden = !route.length || !graphView;
+  get('steps').hidden = !route.length || graphView;
+  get('map-mode').setAttribute('aria-pressed', String(graphView));
+  get('list-mode').setAttribute('aria-pressed', String(!graphView));
+  scheduleConnections();
+}
 
 function saveLibrary() {
   const documents = Object.entries(catalog).filter(([id, item]) => !Object.hasOwn(curricula, id) && item.lessons.length)
@@ -119,19 +201,23 @@ function selectLesson(id, focusDetail = false) {
   const lesson = solver.items.find((item) => item.id === id);
   if (!lesson) return;
   currentLesson = id;
-  get('path-panel').querySelectorAll('.step').forEach((button) => {
+  get('path-panel').querySelectorAll('.step,.map-node').forEach((button) => {
     button.setAttribute('aria-current', String(button.dataset.lesson === id));
   });
   const predecessors = lesson.dependencies.map((at) => solver.items[at]);
   const next = solver.items.filter((item) => item.prerequisites.includes(id));
   const packed = packet?.selected.includes(lesson);
-  get('lesson-detail').innerHTML = `<p class="eyebrow">${lesson.id === target.value ? 'Required exercise' : escapeHTML(lesson.unit)} · ${fmt(lesson.size)}${packet && !packed ? ' · outside packet' : ''}</p>
-    <h3 id="lesson-title" tabindex="-1">${escapeHTML(lesson.title)}</h3><p>${escapeHTML(lesson.concept)}</p>
-    <dl class="dependency-map"><div><dt>Direct prerequisites</dt><dd>${predecessors.length ? predecessors.map(edgeLink).join('') : 'No earlier lesson needed'}</dd></div>
-    <div class="map-selected"><dt>Selected lesson</dt><dd>${escapeHTML(lesson.title)}</dd></div>
-    <div><dt>Direct dependents</dt><dd>${next.length ? next.map(edgeLink).join('') : 'No later lesson directly requires it'}</dd></div></dl>
-    <p><strong>Worked example</strong> ${escapeHTML(lesson.example)}</p>`;
-  if (focusDetail) get('lesson-title').focus();
+  get('lesson-detail').innerHTML = `<button id="back-to-route" class="back-to-route" type="button">↑ Back to route</button><div class="inspector-meta"><span>${lesson.id === target.value ? 'Required exercise' : escapeHTML(lesson.unit)}${packet && !packed ? ' · outside packet' : ''}</span><span>${fmt(lesson.size)}</span></div>
+    <h2 id="lesson-title" tabindex="-1">${escapeHTML(lesson.title)}</h2><p>${escapeHTML(lesson.concept)}</p>
+    <div class="worked-example"><h3>Worked example</h3><p>${escapeHTML(lesson.example)}</p></div>
+    <div class="practice-prompt"><h3>Practice question</h3><p>${escapeHTML(lesson.question)}</p></div>
+    <dl class="dependency-map"><div><dt>Requires</dt><dd>${predecessors.length ? predecessors.map(edgeLink).join('') : 'No prerequisites'}</dd></div>
+    <div><dt>Used by</dt><dd>${next.length ? next.map(edgeLink).join('') : 'No direct dependents'}</dd></div></dl>`;
+  if (focusDetail) {
+    if (matchMedia('(max-width: 760px)').matches) get('lesson-detail').scrollIntoView({ block: 'start' });
+    get('lesson-title').focus({ preventScroll: matchMedia('(max-width: 760px)').matches });
+  }
+  scheduleConnections();
 }
 
 function renderPreview(reset = false) {
@@ -175,9 +261,6 @@ function render() {
   get('packet-bytes').textContent = fmt(packet?.size ?? minimum.size);
   get('fit-label').textContent = searchLimited ? 'Search limit' : packet ? (html ? 'Within cap' : 'No lessons fit') : 'Over budget';
   get('fit-label').classList.toggle('blocked', !html);
-  get('mobile-fit').textContent = searchLimited ? 'Split this curriculum into smaller units.' : packet
-    ? `${fmt(packet.size)} packed · ${fmt(limit - packet.size)} free`
-    : `${fmt(minimum.size)} needed · ${fmt(minimum.size - limit)} over cap`;
   get('essential-bar').style.width = percent(essential);
   get('extra-bar').style.width = percent(optional);
   get('summary').innerHTML = searchLimited ? 'This graph exceeds the studio’s search limit. Split it into smaller curricula.' : packet
@@ -193,14 +276,16 @@ function render() {
   const extra = target.value ? (packet?.selected ?? []).filter((lesson) => !route.includes(lesson)) : [];
   if (![...route, ...extra].some(({ id }) => id === currentLesson)) currentLesson = target.value || route[0]?.id || '';
   get('path-title').textContent = target.value ? 'Required route' : 'Packed lessons';
+  get('route-count').textContent = route.length ? `${lessonCount(route.length)} · prerequisites first` : '';
   get('steps').innerHTML = route.map(pathButton).join('');
+  renderGraph(route);
   get('extras').hidden = !extra.length;
   get('extra-label').textContent = `${extra.length} extra ${extra.length === 1 ? 'lesson' : 'lessons'} in this packet`;
   get('optional').innerHTML = extra.map(pathButton).join('');
   if (currentLesson) selectLesson(currentLesson);
   else get('lesson-detail').innerHTML = unit.lessons.length
-    ? '<h3 id="lesson-title">No lesson fits yet</h3><p>Raise the byte cap to add a lesson.</p>'
-    : '<h3 id="lesson-title">Add your first lesson</h3><p>Open the curriculum editor to write an explanation, worked example and practice exercise.</p>';
+    ? '<h2 id="lesson-title">No lesson fits yet</h2><p>Raise the byte cap to add a lesson.</p>'
+    : '<h2 id="lesson-title">Add your first lesson</h2><p>Open the curriculum editor to write an explanation, worked example and practice exercise.</p>';
   if (view === 1) renderPreview();
   renderComparison();
   savedPlans.set(curriculum.value, { goal: goal.value, target: target.value, limit });
@@ -214,6 +299,7 @@ function showView(index, focus = false) {
     get(tab.getAttribute('aria-controls')).hidden = at !== index;
   });
   if (index === 1) renderPreview();
+  else scheduleConnections();
   if (focus) tabs[index].focus();
 }
 
@@ -222,6 +308,9 @@ function showEditorLesson(restore = false) {
   const lesson = (restore ? unit.lessons[at] : solver.items[at]) ?? { value: 5, prerequisites: [] };
   get('priority').value = lesson.value;
   get('author').hidden = !isCustom();
+  const context = get('preset-context');
+  context.hidden = isCustom();
+  if (!isCustom()) context.innerHTML = `<span class="eyebrow">Starter lesson</span><h3>${escapeHTML(lesson.title)}</h3><p>${escapeHTML(lesson.concept)}</p><h4>Worked example</h4><p>${escapeHTML(lesson.example)}</p>`;
   get('author-unit').value = unit.title;
   for (const key of authorFields) {
     const field = get(`author-${key}`);
@@ -269,9 +358,24 @@ cap.addEventListener('change', () => {
 range.addEventListener('input', () => { limit = range.valueAsNumber; render(); });
 fit.addEventListener('click', () => { limit = minimum.size; render(); cap.focus(); });
 get('path-panel').addEventListener('click', (event) => {
+  if (event.target.id === 'back-to-route') {
+    get('path-title').scrollIntoView({ block: 'start' });
+    const container = get(graphView ? 'map-nodes' : 'steps');
+    (container.querySelector('[aria-current=true]') || get(graphView ? 'map-mode' : 'list-mode')).focus({ preventScroll: true });
+    return;
+  }
   const button = event.target.closest('button[data-lesson]');
-  if (button) selectLesson(button.dataset.lesson, true);
+  if (button) selectLesson(button.dataset.lesson, button.classList.contains('edge-link') || matchMedia('(max-width: 760px)').matches);
 });
+for (const mode of ['map-mode', 'list-mode']) get(mode).addEventListener('click', () => {
+  graphView = mode === 'map-mode';
+  renderGraph(graphRoute);
+});
+new ResizeObserver(scheduleConnections).observe(get('route-map'));
+const compact = matchMedia('(max-width: 760px)');
+function settingsLayout() { get('settings').open = !compact.matches; }
+compact.addEventListener('change', settingsLayout);
+settingsLayout();
 tabs.forEach((tab, index) => {
   tab.addEventListener('click', () => showView(index));
   tab.addEventListener('keydown', (event) => {
