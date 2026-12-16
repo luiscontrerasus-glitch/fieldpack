@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Plan a lesson route, check an exact byte cap, and export one interactive file for offline study.">
-  <meta name="theme-color" content="#232642">
+  <meta name="theme-color" content="#f4f1e8">
   <title>Fieldpack — Packet workspace</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
@@ -13,12 +13,11 @@
   <a class="skip" href="#builder">Skip to packet builder</a>
   <header class="masthead"><div class="wrap top">
     <a class="brand" href="./"><span class="mark" aria-hidden="true"></span> Fieldpack</a>
-    <span class="top-context">Packet workspace</span>
     <nav aria-label="Page"><a class="research-link" href="./method.html">Guide &amp; research <span aria-hidden="true">↗</span></a></nav>
   </div></header>
   <main id="builder" class="studio" aria-labelledby="studio-title" tabindex="-1">
     <header class="studio-head">
-      <div class="document-title"><span id="unit-count"></span><h1 id="studio-title">Linear relationships</h1></div>
+      <div class="document-title"><h1 id="studio-title">Linear relationships</h1><span id="unit-count"></span></div>
       <div class="views" role="tablist" aria-label="Packet views">
         <button id="path-tab" role="tab" aria-selected="true" aria-controls="path-panel">Learning path</button>
         <button id="preview-tab" role="tab" aria-selected="false" aria-controls="preview-panel" tabindex="-1">Export preview</button>
@@ -26,6 +25,7 @@
     </header>
     <div class="layout">
       <aside class="controls" aria-label="Packet controls">
+        <div class="packet-heading"><span aria-hidden="true" class="packet-icon">↓</span><h2>Build packet</h2></div>
         <details id="settings" class="settings" open>
           <summary>Packet settings</summary>
           <div class="settings-fields">
@@ -36,7 +36,7 @@
           </div>
         </details>
         <section class="export-tools" aria-labelledby="export-title">
-          <h2 id="export-title">Export</h2>
+          <h3 id="export-title">Size and export</h3>
           <div class="budget-head"><label for="cap">File-size cap</label><div><input id="cap" type="number" min="1" max="1000000" step="1" aria-describedby="cap-help"><span id="cap-help">bytes</span></div></div>
           <input id="budget" type="range" aria-label="Adjust file-size cap">
           <div class="readout">
@@ -70,7 +70,7 @@
           </div>
         </section>
         <section id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" hidden tabindex="0">
-          <div class="preview-meta"><span id="preview-note"></span><button id="preview-reset" class="quiet-button" type="button">Reset preview</button></div>
+          <div class="preview-meta"><div><h2>Student packet</h2><span id="preview-note"></span></div><button id="preview-reset" class="quiet-button" type="button">Reset preview</button></div>
           <iframe id="preview" title="Interactive preview of exported study packet" sandbox="allow-scripts allow-downloads"></iframe>
         </section>
       </div>
@@ -83,15 +83,15 @@
   <dialog id="editor" aria-labelledby="editor-title">
     <form id="edit-form">
       <header><div><h2 id="editor-title">Curriculum editor</h2></div><button id="editor-close" class="quiet-button" type="button" aria-label="Close curriculum editor">×</button></header>
-      <div class="library-tools" aria-label="Curriculum files">
+      <div class="editor-sheet"><aside class="editor-rail" aria-label="Curriculum tools"><div class="library-tools" aria-label="Curriculum files">
         <button id="new-unit" class="quiet-button" type="button">New curriculum</button>
         <button id="copy-unit" class="quiet-button" type="button">Make editable copy</button>
         <button id="save-unit" class="quiet-button" type="button">Export JSON</button>
         <label class="quiet-button import-control" for="open-unit">Import JSON<input id="open-unit" type="file" accept=".json,application/json"></label>
       </div>
-      <p id="editor-message" class="hint" role="status"></p>
       <p id="editor-help" class="hint">Changes are saved in this browser. Export JSON to share the editable curriculum.</p>
-      <div class="lesson-picker"><label for="edit-lesson">Lesson</label><select id="edit-lesson"></select></div>
+      <div class="lesson-picker"><label for="edit-lesson">Lesson</label><select id="edit-lesson"></select></div></aside>
+      <div class="editor-document"><p id="editor-message" class="hint" role="status"></p>
       <div class="editor-body"><section class="content-fields" aria-label="Lesson content">
       <div id="preset-context" class="preset-context" hidden></div>
       <div id="author" hidden>
@@ -111,7 +111,7 @@
       </div>
       </section><aside class="lesson-settings" aria-label="Lesson settings"><label for="priority">Priority points</label><input id="priority" type="number" min="1" max="99" step="1" required>
       <fieldset><legend>Direct prerequisites</legend><p class="hint">Only earlier lessons can be prerequisites.</p><div id="edit-deps"></div></fieldset>
-      </aside></div><div class="editor-actions"><button id="editor-reset" class="quiet-button" type="button">Restore lesson defaults</button><button class="primary" type="submit">Save lesson settings</button></div>
+      </aside></div></div></div><div class="editor-actions"><button id="editor-reset" class="quiet-button" type="button">Restore lesson defaults</button><button class="primary" type="submit">Save lesson settings</button></div>
     </form>
   </dialog>
 </body>
