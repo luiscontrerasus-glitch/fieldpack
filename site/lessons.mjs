@@ -23,9 +23,25 @@ const syllabus = [
   ['plans', 'Systems', 'Find the break-even point', ['substitute', 'interpret'], 8, 'Write a line for each plan. Solve for the intersection, then compare a value on either side of it to decide which plan is cheaper.', 'Plan A costs $10 plus $2 per lesson. Plan B costs $4 plus $3 per lesson. Set 10 + 2x = 4 + 3x to find six lessons at $22. At seven lessons, A costs $24 and B costs $25.', 'Plan A costs 12 + 2x dollars. Plan B costs 4 + 4x dollars. When do they cost the same?', 'At 4 lessons, both cost $20'],
 ];
 
+export const originalCount = syllabus.length;
+syllabus.push(
+  ['clear', 'Equations', 'Clear denominators', ['multistep'], 4, 'Multiply every term on both sides by a common denominator.', 'For x/3 + 1/2 = 5/6, multiply every term by 6. You get 2x + 3 = 5, so x = 1.', 'Solve x/4 + 1/2 = 2.', 'x = 6'],
+  ['table', 'Graphs', 'Build a table of values', ['line'], 4, 'Choose x-values, substitute each into the equation, and record the matching y-values.', 'For y = 2x + 1, x-values −1, 0, and 1 give y-values −1, 1, and 3. Each row describes a point on the line.', 'For y = 3x − 2, find y when x is 2.', 'y = 4'],
+  ['intercepts', 'Graphs', 'Find both intercepts', ['line', 'multistep'], 4, 'At the x-intercept, y = 0. At the y-intercept, x = 0.', 'For y = 2x − 6, substitute x = 0 to get (0, −6). Set y = 0 and solve 2x = 6 to get (3, 0).', 'Find the intercepts of y = 4x − 8.', 'x-intercept (2, 0). y-intercept (0, −8).'],
+  ['graph-system', 'Systems', 'Check an intersection from a table', ['table', 'parallel'], 5, 'A row where both equations give the same y shows a shared point. A short table can miss an intersection between rows.', 'At x = 2, y = 2x + 1 and y = 3x − 1 both give y = 5. Substitute (2, 5) to verify the intersection in both equations.', 'Check whether (3, 7) solves y = 2x + 1 and y = x + 4.', 'Yes. At x = 3, both formulas give 7.'],
+  ['plan-choice', 'Systems', 'Account for a whole-number limit', ['plans', 'inequalities'], 5, 'A calculated threshold may be fractional. Read the inequality before deciding which whole number works.', 'A costs 12 + 2x. B costs 3 + 4x. A is cheaper when 12 + 2x < 3 + 4x, so x > 4.5. Five is the first qualifying whole number.', 'For A = 15 + 2x and B = 4 + 4x, how many whole visits are needed before A is cheaper?', 'Six visits. A is cheaper for x > 5.5.'],
+);
+
 export const lessons = syllabus.map(([id, unit, title, prerequisites, value, concept, example, question, answer]) => ({
   id, unit, title, prerequisites, value, concept, example, question, answer,
 }));
 
 const priority = { equations: 'Equations', graphs: 'Graphs', systems: 'Systems' };
-export const scoreLesson = (lesson, goal) => lesson.value * (lesson.unit === priority[goal] ? 3 : 1);
+export const scoreLesson = (lesson, goal, multiplier = 3) => lesson.value * (lesson.unit === priority[goal] ? multiplier : 1);
+export const targets = { equations: 'multistep', graphs: 'line', systems: 'plans' };
+
+export const rateTable = {
+  caption: 'Cost of each plan in dollars',
+  headers: ['Lessons', 'Plan A', 'Plan B'],
+  rows: [[5, '$20', '$19'], [6, '$22', '$22'], [7, '$24', '$25']],
+};

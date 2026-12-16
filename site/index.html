@@ -40,16 +40,18 @@
     </section>
 
     <section class="workspace" id="builder" aria-labelledby="builder-title">
-      <div class="section-head"><div><p class="eyebrow">Packet builder</p><h2 id="builder-title">Linear relationships</h2></div><span>14 lessons · Algebra I</span></div>
+      <div class="section-head"><div><p class="eyebrow">Packet builder</p><h2 id="builder-title">Linear relationships</h2></div><span id="lesson-count">Algebra I</span></div>
       <div class="workspace-grid">
         <section class="panel settings" aria-labelledby="settings-title">
           <h3 id="settings-title">Packing settings</h3>
           <label for="goal">Learning goal</label>
           <select id="goal"></select>
+          <label class="pin-choice"><input id="pin" type="checkbox" checked> Require the goal exercise</label>
           <div class="budget-label"><label for="budget">File-size budget</label><span id="budget-display" aria-hidden="true"></span></div>
           <input id="budget" type="range" aria-describedby="budget-help">
           <div class="range-label" aria-hidden="true"><span id="min"></span><span id="max"></span></div>
           <p class="hint" id="budget-help">The limit applies to the complete exported HTML file.</p>
+          <button type="button" id="fit-goal" class="fit-goal" hidden></button>
           <button class="download" id="download" type="button" disabled>Download HTML <span aria-hidden="true">↓</span></button>
           <p class="hint export-help">Open the downloaded file in a browser, even with Wi-Fi turned off.</p>
           <p class="download-status" id="download-status" role="status"></p>
@@ -57,6 +59,8 @@
         <section class="panel contents" aria-labelledby="contents-title">
           <div class="panel-heading"><h3 id="contents-title">Inside your packet</h3><span id="size-badge"></span></div>
           <div class="metrics" role="status" aria-atomic="true" id="summary"></div>
+          <div class="budget-meter" aria-hidden="true"><i id="budget-fill"></i></div>
+          <div class="goal-route" id="goal-route" hidden></div>
           <div id="lessons"></div>
           <details class="omitted"><summary id="omitted-title">Lessons left out</summary><ul id="omitted-list"></ul></details>
         </section>
@@ -64,8 +68,8 @@
     </section>
 
     <section class="method" id="method" aria-labelledby="method-title">
-      <div><p class="eyebrow">Under the hood</p><h2 id="method-title">Every lesson has a path in.</h2><p>Fieldpack checks every valid lesson combination. It counts the bytes of the real HTML and picks the highest-scoring combination within your budget. Goal lessons get triple their normal priority.</p><p class="hint">Priority points describe curriculum coverage. They do not measure learning gains.</p></div>
-      <div class="comparison panel"><h3>Same budget, three methods</h3><p class="hint">Higher priority coverage is better.</p><div id="comparison"></div></div>
+      <div><p class="eyebrow">Under the hood</p><h2 id="method-title">Every lesson has a path in.</h2><p>Fieldpack keeps the required exercise and its earlier lessons together. It checks the exact HTML size of prerequisite-complete combinations and picks the highest-priority one that fits. Goal lessons get triple their normal priority.</p><p class="hint">Priority points describe curriculum coverage. They do not measure learning gains.</p><a href="https://github.com/luiscontrerasus-glitch/fieldpack/blob/main/submission/evaluation.md">Read the benchmark</a></div>
+      <div class="comparison panel"><h3>Same budget, four methods</h3><p class="hint">Each method uses the same goal and byte limit.</p><div id="comparison"></div></div>
     </section>
   </main>
   <footer class="wrap foot"><span>Fieldpack · Ryze Hacks 2026</span><span>One file. No sign-in.</span></footer>
