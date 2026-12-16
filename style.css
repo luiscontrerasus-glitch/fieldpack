@@ -515,3 +515,20 @@ dialog .content-fields { background:var(--paper) }
 }
 .top .main-nav a { display:inline-flex; align-items:center; height:70px; padding:0 2px }
 @media(max-width:760px) { .top .main-nav a { height:40px } }
+
+/* Quiet color cues make the route and practice areas easier to scan. */
+:root { --practice:#f1eef9; --practice-ink:#51456d; --peach:#efcdb6 }
+.brand-symbol { transition:transform .16s ease }
+.brand:hover .brand-symbol { transform:rotate(-5deg) }
+.steps .step::before { display:inline-flex; align-items:center; justify-content:center; width:25px; height:25px; border-radius:8px; background:#eef2e8; color:#526c58; margin-right:2px }
+.step[aria-current=true]::before { background:#cfe5c2; color:#285239 }
+.step.target:not([aria-current=true])::before { background:#f8e8dc; color:#704e3f }
+.worked-example { background:#eff5e9 }
+.practice-prompt { background:var(--practice) }
+.practice-prompt h3 { color:var(--practice-ink) }
+.lesson-illustration { display:block; width:min(340px,100%); height:auto; margin:14px 0 0; overflow:visible }
+.lesson-illustration text { font:600 11px "Plus Jakarta Sans",Arial,sans-serif; fill:#536a58 }
+.fraction-illustration { max-width:300px }
+.practice-note { display:block; margin-top:12px; color:#655d73; font-size:.78rem }
+.download:hover:not(:disabled) { transform:translateY(-1px) }
+@media(prefers-reduced-motion:reduce) { .brand-symbol,.download { transition:none } .brand:hover .brand-symbol,.download:hover:not(:disabled) { transform:none } }

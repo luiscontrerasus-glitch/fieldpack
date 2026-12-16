@@ -207,6 +207,19 @@ function edgeLink(lesson) {
   return `<button class="edge-link" type="button" data-lesson="${lesson.id}">${escapeHTML(lesson.title)}</button>`;
 }
 
+function lessonIllustration(id) {
+  if (id === 'plans') return `<svg class="lesson-illustration" viewBox="0 0 340 155" role="img" aria-label="Plan A and Plan B both cost 22 dollars after six lessons">
+    <path d="M42 20V132H310" fill="none" stroke="#98aa9a" stroke-width="1.5"/><path d="M42 97L306 41" fill="none" stroke="#315c42" stroke-width="3" stroke-linecap="round"/><path d="M42 118L306 34" fill="none" stroke="#9b718b" stroke-width="3" stroke-linecap="round"/>
+    <path d="M240 55V132" stroke="#9aab9b" stroke-dasharray="3 4"/><circle cx="240" cy="55" r="5" fill="#fdfcf8" stroke="#315c42" stroke-width="3"/>
+    <text x="51" y="89">A</text><text x="51" y="114">B</text><text x="231" y="148">6 lessons</text><text x="249" y="50">$22</text><text x="20" y="136">0</text></svg>`;
+  if (id === 'integers') return `<svg class="lesson-illustration" viewBox="0 0 340 105" role="img" aria-label="Number line showing five steps right from negative three to positive two">
+    <path d="M25 56H315" stroke="#98aa9a" stroke-width="2"/>${Array.from({ length: 8 }, (_, n) => `<path d="M${37 + n * 38} 50v12" stroke="#98aa9a"/><text x="${32 + n * 38}" y="83">${n - 4}</text>`).join('')}
+    <path d="M75 44Q170 -10 265 44" fill="none" stroke="#315c42" stroke-width="3" stroke-linecap="round"/><path d="M258 36l7 8-11 4" fill="none" stroke="#315c42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="75" cy="56" r="5" fill="#9b718b"/><circle cx="265" cy="56" r="5" fill="#315c42"/><text x="148" y="21">+5 steps</text></svg>`;
+  if (id === 'fractions') return `<svg class="lesson-illustration fraction-illustration" viewBox="0 0 340 112" role="img" aria-label="Two thirds and eight twelfths cover the same portion">
+    <text x="10" y="36">2/3</text><text x="10" y="87">8/12</text>${Array.from({ length: 3 }, (_, n) => `<rect x="${60 + n * 86}" y="12" width="80" height="34" rx="5" fill="${n < 2 ? '#cce4bc' : '#fffefa'}" stroke="#83a28a"/>`).join('')}${Array.from({ length: 12 }, (_, n) => `<rect x="${60 + n * 21.5}" y="63" width="18.5" height="34" rx="3" fill="${n < 8 ? '#cce4bc' : '#fffefa'}" stroke="#83a28a"/>`).join('')}</svg>`;
+  return '';
+}
+
 function selectLesson(id, focusDetail = false) {
   const lesson = solver.items.find((item) => item.id === id);
   if (!lesson) return;
@@ -219,8 +232,8 @@ function selectLesson(id, focusDetail = false) {
   const packed = packet?.selected.includes(lesson);
   get('lesson-detail').innerHTML = `<button id="back-to-route" class="back-to-route" type="button">↑ Back to route</button><div class="inspector-meta"><span>${lesson.id === target.value ? 'Required exercise' : escapeHTML(lesson.unit)}${packet && !packed ? ' · outside packet' : ''}</span><span>${fmt(lesson.size)}</span></div>
     <h2 id="lesson-title" tabindex="-1">${escapeHTML(lesson.title)}</h2><div class="lesson-sheet"><div><p>${escapeHTML(lesson.concept)}</p>
-    <div class="worked-example"><h3>Worked example</h3><p>${escapeHTML(lesson.example)}</p>${lesson.id === 'plans' ? '<svg class="example-plot" viewBox="0 0 210 105" role="img" aria-label="Example plan costs meet after six lessons at 22 dollars"><path d="M22 8V85H198" fill="none" stroke="#8d988d"/><path d="M22 58L190 20" fill="none" stroke="#467451" stroke-width="2"/><path d="M22 74L190 18" fill="none" stroke="#727c72" stroke-width="2"/><circle cx="166" cy="25" r="3.5" fill="#467451"/><text x="105" y="12">6 lessons · $22</text><text x="26" y="52">A</text><text x="26" y="72">B</text><text x="19" y="99">0</text><text x="168" y="99">Lessons</text></svg>' : ''}</div></div>
-    <div class="lesson-context"><div class="practice-prompt"><h3>Practice question</h3><p>${escapeHTML(lesson.question)}</p></div>
+    <div class="worked-example"><h3>See it worked out</h3><p>${escapeHTML(lesson.example)}</p>${lessonIllustration(lesson.id)}</div></div>
+    <div class="lesson-context"><div class="practice-prompt"><h3>Try one yourself</h3><p>${escapeHTML(lesson.question)}</p><span class="practice-note">${packed ? 'Open Preview for the answer and feedback.' : 'Add this lesson to the packet to try it.'}</span></div>
     <dl class="dependency-map"><div><dt>Requires</dt><dd>${predecessors.length ? predecessors.map(edgeLink).join('') : 'No prerequisites'}</dd></div>
     <div><dt>Used by</dt><dd>${next.length ? next.map(edgeLink).join('') : 'No direct dependents'}</dd></div></dl></div></div>`;
   if (focusDetail) {
