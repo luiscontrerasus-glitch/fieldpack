@@ -1,118 +1,311 @@
-"""Assemble Fieldpack's 2:40 silent picture cut, cue captions, and thumbnail."""
-
+"""Render the final Fieldpack picture cut from recorded Chromium interaction frames."""
+from functools import lru_cache
+import argparse
+import json
+from math import pi, sin
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
+import textwrap
 
 import imageio_ffmpeg
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-
 ROOT = Path(__file__).resolve().parents[1]
-SUBMISSION = ROOT / "submission"
+SUB = ROOT / "submission"
+W, H = 1920, 1080
 FONT_DIR = Path("C:/Windows/Fonts")
-SCENES = [
-    (0, "01-builder", "Fieldpack / One file for the whole lesson"),
-    (14, "07-settings-before", "Choose an Algebra I learning goal"),
-    (23, "02-tight-budget", "3,500-byte cap / Required exercise cannot fit"),
-    (49, "08-settings-new-goal", "7,262-byte minimum / Raise cap to 7,300 bytes"),
-    (65, "04-compare-plans", "Required exercise / Find the break-even point"),
-    (75, "10-offline-index", "Browser offline / Open the downloaded file"),
-    (87, "09-offline-question", "Work the practice question"),
-    (104, "05-working-offline", "Keyboard self-check / Both plans cost $20"),
-    (113, "03-baselines", "Same byte cap and required exercise for every method"),
-    (123, None, "Expanded graph / 227 feasible goal-weighted scenarios"),
-    (146, "01-builder", "luiscontrerasus-glitch.github.io/fieldpack"),
+INK, DEEP, PAPER, WHITE = "#192e23", "#213b2d", "#f4f0e3", "#fffaf0"
+GOLD, MOSS, MUTED, CLAY = "#edbd76", "#dce7cd", "#526356", "#7d442a"
+CHAPTERS = [0, 14, 41, 68, 106, 131, 151, 164]
+CHAPTER_LABELS = ["Access", "Author", "Pack", "Study offline", "Algorithm", "Evidence", "Fieldpack"]
+BEATS = [
+    (0, "opening", 0, "A lesson after the connection drops", ""),
+    (6, "home", 3, "One file for the whole lesson", "The studio builds a packet around a specific exercise."),
+    (14, "open-editor", 3, "Start with a shared curriculum", "Import the two-lesson mural starter as editable JSON."),
+    (20, "author", 7, "Write the final exercise", "Add an explanation, a worked example, and a practice question."),
+    (32, "choices", 3, "Build in a self-check", "Choose the correct answer and save the exercise with its prerequisite."),
+    (41, "map", 5, "See what comes first", "Area leads to paint coverage, then to deciding how many cans to buy."),
+    (50, "budget", 3, "Set a hard cap", "The limit applies to the complete HTML download."),
+    (55, "blocked", 0, "6,500 B cannot fit", "Fieldpack blocks export and shows the exact minimum for the full path."),
+    (60, "fit", 3, "Use the exact minimum", "7,293 B fits the exercise, both earlier lessons, and the reader."),
+    (65, "export", 2.5, "Download one HTML file", "The file contains the lesson, feedback, and progress controls."),
+    (68, "offline-open", 5, "Open the local file offline", "Network access is disabled in the browser used for this capture."),
+    (76, "try-question", 9, "Try the mural question", "Four cans leaves part of the wall uncovered. Five is enough."),
+    (88, "correct", 0, "Get feedback immediately", "The right answer marks the lesson complete in the local packet."),
+    (94, "save-progress", 4, "Save a progress file", "Carry completion to another device without an account."),
+    (101, "restore-progress", 2, "Restore progress offline", "Open the same packet and load the file to resume."),
+    (106, "algorithm-path", 0, "Keep the required route", ""),
+    (118, "algorithm-prune", 0, "Compare only interchangeable futures", ""),
+    (131, "benchmark", 0, "Exact vs. three baselines", ""),
+    (151, "closing", 0, "Take the lesson with you", ""),
 ]
-CUE_TIMES = [0, 23, 49, 75, 113, 146, 160]
+GRAPHICS = {"opening", "algorithm-path", "algorithm-prune", "benchmark", "closing"}
+EDITOR = {"open-editor", "author", "choices"}
+OFFLINE = {"offline-open", "try-question", "correct", "save-progress", "restore-progress"}
 
 
-def font(name, size):
-    return ImageFont.truetype(str(FONT_DIR / name), size)
+@lru_cache(maxsize=90)
+def font(size, style="regular"):
+    filenames = {"regular":"segoeui.ttf", "bold":"segoeuib.ttf", "serif":"georgia.ttf",
+                 "ital":"georgiai.ttf", "mono":"consola.ttf"}
+    return ImageFont.truetype(str(FONT_DIR / filenames[style]), size)
 
 
-def benchmark_card():
-    card = Image.new("RGB", (1200, 660), "#f8f6ed")
-    draw = ImageDraw.Draw(card)
-    draw.text((64, 50), "FIELD TEST / ALGORITHM COMPARISON", font=font("segoeuib.ttf", 21), fill="#285c45")
-    draw.text((62, 105), "What did exact search buy?", font=font("georgia.ttf", 63), fill="#173d32")
-    draw.text((65, 203), "19 lessons · 3× goal weighting · 227 feasible scenarios", font=font("segoeui.ttf", 26), fill="#49635a")
-    for index, (label, wins, ties) in enumerate([
-        ("Syllabus order", 203, 24), ("One-pass greedy", 65, 162), ("Multi-start greedy", 21, 206)
-    ]):
-        top = 274 + 87 * index
-        draw.rounded_rectangle((63, top, 1137, top + 68), radius=10, fill="#eaf0df")
-        draw.text((87, top + 34), label, font=font("segoeuib.ttf", 27), fill="#173d32", anchor="lm")
-        draw.text((1113, top + 34), f"{wins} exact wins  /  {ties} ties", font=font("segoeui.ttf", 25),
-                  fill="#173d32", anchor="rm")
-    draw.text((65, 568), "+0.09 percentage points on average vs multi-start greedy", font=font("segoeuib.ttf", 25), fill="#285c45")
-    draw.text((65, 610), "Author-scored curriculum coverage across a fixed budget sweep.", font=font("segoeui.ttf", 21), fill="#49635a")
-    return card
+def text(draw, xy, value, size=25, color=INK, style="regular", anchor=None):
+    draw.text(xy, value, font=font(size, style), fill=color, anchor=anchor)
 
 
-def frame(name, label, destination):
-    if name:
-        source = Image.open(SUBMISSION / f"{name}.png").convert("RGB")
-        scaled = ImageOps.contain(source, (1200, 657), Image.Resampling.LANCZOS)
+def wrapped(draw, xy, value, width, size, color, style="regular", gap=None):
+    x, y = xy
+    rows = []
+    line = ""
+    for word in value.split():
+        proposal = (line + " " + word).strip()
+        if line and draw.textlength(proposal, font=font(size,style)) > width:
+            rows.append(line)
+            line = word
+        else:
+            line = proposal
+    if line:
+        rows.append(line)
+    for row in rows:
+        text(draw, (x,y), row, size, color, style)
+        y += gap or round(size*1.28)
+    return y
+
+
+def pill(draw, xy, value, fill=MOSS, color=INK):
+    x,y=xy
+    length = int(draw.textlength(value,font=font(21,"bold"))) + 34
+    draw.rounded_rectangle((x,y,x+length,y+43), radius=7, fill=fill)
+    text(draw,(x+17,y+22),value,21,color,"bold","lm")
+    return length
+
+
+def branded(canvas, chapter):
+    d=ImageDraw.Draw(canvas)
+    d.rounded_rectangle((70,45,116,91),radius=7,fill=GOLD)
+    for baseline in (60, 67, 74):
+        d.line([(82+x, baseline+2.6*sin(x*pi/9)) for x in range(23)], fill=INK, width=2)
+    text(d,(132,66),"Fieldpack",31,WHITE,"bold","lm")
+    text(d,(1838,66),f"{chapter+1:02} / {CHAPTER_LABELS[chapter].upper()}",21,MOSS,"mono","rm")
+    d.line((70,100,1850,100),fill="#637e68",width=1)
+    return d
+
+
+def footer(draw, chapter, note):
+    draw.line((70,1008,1850,1008),fill="#637e68",width=1)
+    text(draw,(70,1037),note,20,MOSS,"regular","lm")
+    for index in range(len(CHAPTER_LABELS)):
+        x=1621+index*32
+        draw.rectangle((x,1034,x+23,1039),fill=GOLD if index<=chapter else "#647b69")
+
+
+def browser_frame(frame, beat, chapter, captures):
+    _, key, _, title, subtitle = beat
+    source=Image.open(captures/frame["name"]).convert("RGB")
+    crop=(360,0,1080,900) if key in EDITOR else ((290,0,1150,900) if key in OFFLINE else (0,0,1440,900))
+    page=ImageOps.contain(source.crop(crop),(1420,857),Image.Resampling.LANCZOS)
+    canvas=Image.new("RGB",(W,H),INK)
+    d=branded(canvas,chapter)
+    x=70+(1420-page.width)//2
+    y=123
+    d.rounded_rectangle((65,118,1496,986),radius=14,fill="#243b30",outline="#657e6a",width=1)
+    canvas.paste(page,(x,y))
+    d=ImageDraw.Draw(canvas)
+    if frame["pointer"]:
+        px,py=frame["pointer"]
+        if crop[0]<px<crop[2] and crop[1]<py<crop[3]:
+            cx=x+round((px-crop[0])*page.width/(crop[2]-crop[0]))
+            cy=y+round((py-crop[1])*page.height/(crop[3]-crop[1]))
+            if frame["pressed"]:
+                d.ellipse((cx-18,cy-18,cx+18,cy+18),outline="#a04a24",width=4)
+            p=[(cx,cy),(cx+6,cy+27),(cx+11,cy+17),(cx+21,cy+17)]
+            d.polygon(p,fill=INK,outline=WHITE,width=2)
+    marker = "LOCAL FILE  /  OFFLINE" if key in OFFLINE else ("TEACHER STUDIO" if chapter<=1 else "EXACT BYTE BUDGET")
+    text(d,(1530,171),marker,19,GOLD,"mono")
+    y=wrapped(d,(1528,219),title,312,43,WHITE,"serif",54)
+    y=wrapped(d,(1530,y+20),subtitle,295,25,MOSS,"regular",36)
+    if key=="blocked":
+        pill(d,(1530,y+24),"793 B over cap",GOLD)
+    elif key=="fit":
+        pill(d,(1530,y+24),"Exact fit",MOSS)
+    elif key in {"correct","restore-progress"}:
+        pill(d,(1530,y+24),"Connection off",MOSS)
+    footer(d,chapter,"Screen capture of Fieldpack • " + ("network disabled" if key in OFFLINE else "frozen release"))
+    return canvas
+
+
+def soft_card(d, box, fill=PAPER):
+    d.rounded_rectangle(box, radius=12, fill=fill)
+
+
+def render_graphic(beat, chapter, captures, cover=False):
+    _, key, _, _, _=beat
+    c=Image.new("RGB",(W,H),INK)
+    d=branded(c,chapter)
+    if key in {"opening","closing"}:
+        text(d,(78,177),"OFFLINE STUDY STUDIO   /   RYZE HACKS 2026",24,GOLD,"mono")
+        if key=="opening":
+            text(d,(75,267),"The assignment arrives.",88,WHITE,"serif")
+            text(d,(75,383),"The connection drops.",93,GOLD,"ital")
+            text(d,(78,551),"Worked example. Practice. Feedback.",34,MOSS,"regular")
+        else:
+            text(d,(75,257),"Take the lesson",112,WHITE,"serif")
+            text(d,(75,400),"with you.",120,GOLD,"ital")
+            text(d,(82,571),"luiscontrerasus-glitch.github.io/fieldpack",32,MOSS,"mono")
+        soft_card(d,(1087,170,1830,913),PAPER)
+        shot_name="map-030.jpg" if key=="opening" else "correct-000.jpg"
+        source=Image.open(captures/shot_name)
+        crop=(316,120,1310,645) if key=="opening" else (377,287,1072,889)
+        fitted=ImageOps.contain(source.crop(crop),(685,578),Image.Resampling.LANCZOS)
+        c.paste(fitted,(1087+(743-fitted.width)//2,217))
+        d=ImageDraw.Draw(c)
+        label = "Teacher-authored path" if key=="opening" else "Actual offline exercise"
+        text(d,(1120,838),label,30,INK,"bold")
+        if key=="opening":
+            text(d,(80,839),"One HTML file, ready to open offline.",31,WHITE,"bold")
+        else:
+            text(d,(80,839),"Accessible Education  /  Fieldpack",29,WHITE,"bold")
+        footer(d,chapter,"A teacher builds it. A student takes it offline.")
+    elif key=="algorithm-path":
+        text(d,(74,169),"The required path comes first.",76,WHITE,"serif")
+        text(d,(79,277),"Count the real file, including the reader and the exercises.",32,MOSS)
+        cards=[("01","Area","Measure the wall."),("02","Coverage","Convert area to liters."),("03","Purchase","Round up to whole cans.")]
+        for i,(num,title,body) in enumerate(cards):
+            x=78+i*604
+            soft_card(d,(x,421,x+528,701),PAPER if i<2 else GOLD)
+            text(d,(x+30,467),num,25,CLAY,"mono")
+            text(d,(x+27,515),title,59,INK,"serif")
+            text(d,(x+28,614),body,28,INK)
+            if i<2:
+                text(d,(x+565,546),"→",45,GOLD,"bold","mm")
+        text(d,(82,804),"Required lesson + all prerequisites + the HTML reader",34,MOSS,"bold")
+        footer(d,chapter,"Then use spare bytes for the highest-priority feasible additions.")
+    elif key=="algorithm-prune":
+        text(d,(74,169),"Keep the smaller candidate.",73,WHITE,"serif")
+        text(d,(79,275),"Compare two partial packets only when they leave the same future lesson choices.",32,MOSS)
+        for x, name, cost, badge in [(80,"Partial packet A","1,500 B","Keep"),(980,"Partial packet B","1,750 B","Drop")]:
+            soft_card(d,(x,401,x+850,690))
+            text(d,(x+31,430),name.upper(),24,CLAY,"mono")
+            text(d,(x+26,477),cost,72,INK,"serif")
+            text(d,(x+31,602),"Same 8 priority points",30,MUTED)
+            pill(d,(x+680,491),badge,GOLD if badge=="Keep" else "#e2ded0")
+        text(d,(80,790),"Independent check: enumerate legal packets and compare score and size.",34,WHITE,"bold")
+        footer(d,chapter,"Illustrative costs and scores • real benchmark follows")
     else:
-        scaled = benchmark_card()
-    result = Image.new("RGB", (1280, 720), "#173d32")
-    result.paste(scaled, ((1280 - scaled.width) // 2, 6))
-    draw = ImageDraw.Draw(result)
-    draw.text((47, 687), label, font=font("segoeuib.ttf", 24), fill="#e2f8a2", anchor="lm")
-    result.save(destination)
+        text(d,(75,155),"What did exact search buy?",76,WHITE,"serif")
+        text(d,(79,264),"19-lesson graph • goal weighting enabled • 185 feasible settings",31,MOSS)
+        for index,(name,wins,ties) in enumerate([("Syllabus order",129,56),("One-pass greedy",39,146),("Multi-start greedy",7,178)]):
+            y=364+index*113
+            soft_card(d,(77,y,1843,y+94),PAPER)
+            text(d,(108,y+47),name,34,INK,"bold","lm")
+            x=632
+            d.rounded_rectangle((x,y+35,x+595,y+59),radius=5,fill="#b9c9b0")
+            d.rectangle((x,y+35,x+round(595*wins/185),y+59),fill="#366343")
+            text(d,(1804,y+47),f"{wins} exact wins  /  {ties} ties",32,INK,"bold","rm")
+        text(d,(79,745),"824 of 834",78,GOLD,"serif")
+        text(d,(530,783),"ties with multi-start greedy across all feasible cases",32,WHITE,"bold")
+        text(d,(82,899),"1,023 benchmark attempts  ·  81 additional exact checks on the 29-lesson fixture",28,MOSS)
+        footer(d,chapter,"Scores measure author-assigned coverage. Learner outcomes remain unmeasured.")
+    return c
 
 
-def thumbnail():
-    source = Image.open(SUBMISSION / "01-builder.png").convert("RGB")
-    draw = ImageDraw.Draw(source)
-    draw.rectangle((0, 590, 1280, 720), fill="#f8f6ed")
-    draw.text((106, 610), "OFFLINE ALGEBRA", fill="#285c45", font=font("segoeuib.ttf", 19))
-    draw.text((103, 666), "One tiny file. A complete lesson.", fill="#173d32", font=font("georgia.ttf", 49), anchor="lm")
-    source.save(SUBMISSION / "thumbnail.png")
-
-
-def timecode(seconds):
-    whole, milliseconds = divmod(round(seconds * 1000), 1000)
-    minutes, seconds = divmod(whole, 60)
+def timecode(value):
+    whole, milliseconds = divmod(round(value*1000),1000)
+    minutes, seconds = divmod(whole,60)
     return f"00:{minutes:02}:{seconds:02},{milliseconds:03}"
 
 
 def captions():
-    script = (SUBMISSION / "narration.md").read_text(encoding="utf-8-sig")
-    entries = []
-    sections = script.split("\n## ")[1:]
-    assert len(sections) == len(CUE_TIMES) - 1
-    for index, section in enumerate(sections):
-        words = section.strip().split("\n")[-1].split()
-        start, end = CUE_TIMES[index:index + 2]
-        for offset in range(0, len(words), 11):
-            stop = min(offset + 11, len(words))
-            begin = timecode(start + (end - start) * offset / len(words))
-            finish = timecode(start + (end - start) * stop / len(words))
-            entries.append(f"{len(entries) + 1}\n{begin} --> {finish}\n" + " ".join(words[offset:stop]) + "\n")
-    (SUBMISSION / "captions.srt").write_text("\n".join(entries), encoding="utf-8")
+    script=(SUB/"narration.md").read_text(encoding="utf-8-sig")
+    sections=script.split("\n## ")[1:]
+    assert len(sections)==len(CHAPTERS)-1
+    entries=[]
+    for index,section in enumerate(sections):
+        words=section.strip().split("\n")[-1].split()
+        start,end=CHAPTERS[index:index+2]
+        for offset in range(0,len(words),11):
+            stop=min(offset+11,len(words))
+            begin=timecode(start+(end-start)*offset/len(words))
+            finish=timecode(start+(end-start)*stop/len(words))
+            words_wrapped="\n".join(textwrap.wrap(" ".join(words[offset:stop]),width=47))
+            entries.append(f"{len(entries)+1}\n{begin} --> {finish}\n{words_wrapped}\n")
+    (SUB/"captions.srt").write_text("\n".join(entries),encoding="utf-8")
+
+
+def thumbnail(captures):
+    c = Image.new("RGB",(1280,720),INK)
+    d=ImageDraw.Draw(c)
+    text(d,(64,54),"FIELDPACK  /  RYZE HACKS 2026",23,GOLD,"mono")
+    text(d,(59,119),"When the internet",60,WHITE,"serif")
+    text(d,(59,192),"drops, keep learning.",61,GOLD,"ital")
+    text(d,(65,306),"Author it. Set the cap. Take it offline.",27,MOSS,"regular")
+    screenshot=Image.open(captures/"correct-000.jpg")
+    crop=screenshot.crop((397,325,1044,888))
+    fitted=ImageOps.contain(crop,(541,434),Image.Resampling.LANCZOS)
+    d.rounded_rectangle((662,226,1234,685),radius=12,fill=PAPER)
+    c.paste(fitted,(662+(572-fitted.width)//2,237))
+    d=ImageDraw.Draw(c)
+    text(d,(64,574),"7,293 B",75,WHITE,"serif")
+    text(d,(67,669),"One interactive offline packet",23,GOLD,"bold")
+    c.save(SUB/"demo-thumbnail.png",optimize=True)
 
 
 def main():
-    with TemporaryDirectory(prefix=".fieldpack-media-", dir=ROOT) as directory:
-        work = Path(directory)
-        lines = []
-        for index, (start, image, label) in enumerate(SCENES):
-            end = SCENES[index + 1][0] if index + 1 < len(SCENES) else CUE_TIMES[-1]
-            filename = f"frame-{index}.png"
-            frame(image, label, work / filename)
-            lines.append(f"file '{filename}'\nduration {end - start}\n")
-        lines.append(f"file '{filename}'\n")
-        concat = work / "frames.txt"
-        concat.write_text("".join(lines), encoding="ascii")
-        subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-hide_banner", "-loglevel", "error", "-y",
-                        "-f", "concat", "-safe", "0", "-i", str(concat), "-t", str(CUE_TIMES[-1]),
-                        "-vf", "fps=24,format=yuv420p", "-c:v", "libx264", "-preset", "fast", "-crf", "20",
-                        "-movflags", "+faststart", str(SUBMISSION / "fieldpack-demo.mp4")], check=True)
-    thumbnail()
+    parser=argparse.ArgumentParser()
+    parser.add_argument("capture",type=Path)
+    args=parser.parse_args()
+    captures=args.capture.resolve()
+    data=json.loads((captures/"capture.json").read_text(encoding="utf-8"))
+    assert data["exact"]==7293 and data["cap"]==6500,"Update the narration and graphics if the capture's byte counts change."
+    ffmpeg=imageio_ffmpeg.get_ffmpeg_exe()
+    with TemporaryDirectory(prefix=".demo-render-",dir=ROOT) as folder:
+        work=Path(folder)
+        seq=[]
+        previous=None
+        previous_chapter=-1
+        def emit(image,seconds):
+            name=f"frame-{len(seq):04}.jpg"
+            image.save(work/name,quality=93,subsampling=0)
+            seq.append((name,seconds))
+        for i,beat in enumerate(BEATS):
+            start,key,motion,_,_=beat
+            end=BEATS[i+1][0] if i+1<len(BEATS) else CHAPTERS[-1]
+            chapter=max(i for i,start_time in enumerate(CHAPTERS[:-1]) if start>=start_time)
+            cross=.20 if previous is not None and chapter!=previous_chapter else 0
+            count=4 if cross else 0
+            if key in GRAPHICS:
+                first=last=render_graphic(beat,chapter,captures)
+                if key=="benchmark":
+                    first.save(SUB/"benchmark-graphic.png",optimize=True)
+                for step in range(1,count+1):
+                    emit(Image.blend(previous,first,step/(count+1)),cross/count)
+                emit(last,end-start-cross)
+            else:
+                records=data["manifest"][key]
+                first=browser_frame(records[0],beat,chapter,captures)
+                for step in range(1,count+1):
+                    emit(Image.blend(previous,first,step/(count+1)),cross/count)
+                if motion and len(records)>1:
+                    # Retain actual cursor motion, scroll frames and the pressed frame from each gesture.
+                    for record in records:
+                        emit(browser_frame(record,beat,chapter,captures),motion/len(records))
+                last=browser_frame(records[-1],beat,chapter,captures)
+                emit(last,end-start-cross-motion)
+            previous=last
+            previous_chapter=chapter
+        timeline=work/"timeline.txt"
+        timeline.write_text("".join(f"file '{name}'\nduration {seconds:.6f}\n" for name,seconds in seq)
+                            + f"file '{seq[-1][0]}'\n",encoding="ascii")
+        subprocess.run([ffmpeg,"-hide_banner","-loglevel","error","-y","-f","concat","-safe","0","-i",str(timeline),
+                        "-t",str(CHAPTERS[-1]),"-vf","fps=30,format=yuv420p","-an","-c:v","libx264","-preset","fast",
+                        "-crf","19","-movflags","+faststart",str(SUB/"fieldpack-demo.mp4")],check=True)
+    thumbnail(captures)
     captions()
+    print("Rendered 2:44 at 1920×1080, with silent picture, recording cues, benchmark graphic and custom cover.")
 
 
-if __name__ == "__main__":
+if __name__=="__main__":
     main()

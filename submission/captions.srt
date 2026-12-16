@@ -1,127 +1,169 @@
 1
-00:00:00,000 --> 00:00:04,774
-Imagine you get an algebra assignment at school. Later, your connection
+00:00:00,000 --> 00:00:04,812
+A student gets an assignment before leaving
+school. At home their
 
 2
-00:00:04,774 --> 00:00:09,547
-drops. You still have the worksheet, but the worked example and
+00:00:04,812 --> 00:00:09,625
+connection drops, and the worked example and
+answer check are still
 
 3
-00:00:09,547 --> 00:00:14,321
-the answer check are behind links you can't open. Fieldpack puts
+00:00:09,625 --> 00:00:14,000
+behind links. Fieldpack puts the whole lesson
+in one file.
 
 4
-00:00:14,321 --> 00:00:19,094
-the lesson, the practice question, and everything you need to get
+00:00:14,000 --> 00:00:19,500
+I’m making a packet for a classroom mural. I’ll
+import a
 
 5
-00:00:19,094 --> 00:00:23,000
-started into one small file you can open offline.
+00:00:19,500 --> 00:00:25,000
+colleague’s two starter lessons on area and
+paint coverage. Then I’ll
 
 6
-00:00:23,000 --> 00:00:28,837
-Let's say I need to figure out when two plans cost
+00:00:25,000 --> 00:00:30,500
+write the last exercise myself, add a worked
+example, and set
 
 7
-00:00:28,837 --> 00:00:34,673
-the same. I'll choose Compare plans and require the break-even exercise.
+00:00:30,500 --> 00:00:36,000
+up three answer choices. I can share the
+editable curriculum with
 
 8
-00:00:34,673 --> 00:00:40,510
-At thirty-five hundred bytes, Fieldpack tells me the whole path won't
+00:00:36,000 --> 00:00:41,000
+another teacher. My students will get the
+finished HTML file.
 
 9
-00:00:40,510 --> 00:00:46,347
-fit. That's useful. I can see how much room I actually
+00:00:41,000 --> 00:00:45,950
+How many cans do we need? Students have to find
+the
 
 10
-00:00:46,347 --> 00:00:49,000
-need before I download anything.
+00:00:45,950 --> 00:00:50,900
+area, then convert it to liters, before they
+can round up
 
 11
-00:00:49,000 --> 00:00:54,200
-The minimum is seven thousand two hundred sixty-two bytes. The builder
+00:00:50,900 --> 00:00:55,850
+to whole cans. The map makes that path visible.
+At sixty-five
 
 12
-00:00:54,200 --> 00:00:59,400
-rounds the limit up to seventy-three hundred. Here are the earlier
+00:00:55,850 --> 00:01:00,800
+hundred bytes, the full path won’t fit, so
+Fieldpack blocks the
 
 13
-00:00:59,400 --> 00:01:04,600
-lessons, including substitution and interpreting rates. Fieldpack follows their prerequisites too,
+00:01:00,800 --> 00:01:05,750
+download and shows the exact minimum. I’ll use
+seven thousand two
 
 14
-00:01:04,600 --> 00:01:09,800
-all the way back to signed numbers. The final file includes
+00:01:05,750 --> 00:01:08,000
+hundred ninety-three bytes and download.
 
 15
-00:01:09,800 --> 00:01:15,000
-the whole path and comes in thirty-eight bytes under my limit.
+00:01:08,000 --> 00:01:13,971
+Now the browser is offline. I’m opening the
+downloaded file and
 
 16
-00:01:15,000 --> 00:01:20,806
-Now the browser is offline. I'm opening the downloaded file directly.
+00:01:13,971 --> 00:01:19,943
+jumping to the exercise. Twenty-two square
+meters at five square meters
 
 17
-00:01:20,806 --> 00:01:26,611
-I can use the lesson index to jump to the example
+00:01:19,943 --> 00:01:25,914
+per liter is four point four liters. Four cans
+gets a
 
 18
-00:01:26,611 --> 00:01:32,417
-and read the costs in a table. Then there's a new
+00:01:25,914 --> 00:01:31,886
+retry. Five gets immediate confirmation and
+marks the lesson complete. I
 
 19
-00:01:32,417 --> 00:01:38,222
-question. Plan A costs twelve dollars plus two per lesson. Plan
+00:01:31,886 --> 00:01:37,857
+can save a small progress file and load it back
+into
 
 20
-00:01:38,222 --> 00:01:44,028
-B costs four dollars plus four per lesson. The costs match
+00:01:37,857 --> 00:01:43,829
+the same packet. That’s how a student can carry
+their progress
 
 21
-00:01:44,028 --> 00:01:49,833
-at four lessons. I'll reveal the answer with the keyboard. Both
+00:01:43,829 --> 00:01:46,000
+to a different device.
 
 22
-00:01:49,833 --> 00:01:53,000
-plans cost twenty dollars in total.
+00:01:46,000 --> 00:01:50,583
+Fieldpack counts the actual bytes of the reader
+and each lesson.
 
 23
-00:01:53,000 --> 00:01:58,186
-Under the hood, we measure the bytes of the HTML and
+00:01:50,583 --> 00:01:55,167
+It includes the required path, then uses the
+remaining space for
 
 24
-00:01:58,186 --> 00:02:03,371
-search for the best set that fits. We checked seven hundred
+00:01:55,167 --> 00:01:59,750
+the highest-priority combination. When two
+partial packets leave the same choices
 
 25
-00:02:03,371 --> 00:02:08,557
-seventy settings across two curriculum graphs. On the expanded graph with
+00:01:59,750 --> 00:02:04,333
+later, we can drop one that takes more bytes
+for the
 
 26
-00:02:08,557 --> 00:02:13,743
-goal weighting, exact packing beat one-pass greedy in sixty-five of two
+00:02:04,333 --> 00:02:08,917
+same score. We independently checked the best
+score and smallest file
 
 27
-00:02:13,743 --> 00:02:18,929
-hundred twenty-seven feasible cases. Against multi-start greedy, it won twenty-one and
+00:02:08,917 --> 00:02:11,000
+size by enumerating legal packets.
 
 28
-00:02:18,929 --> 00:02:24,114
-tied the rest. That stronger baseline was usually just as good
+00:02:11,000 --> 00:02:15,681
+We tested more than a thousand settings. Across
+the eight hundred
 
 29
-00:02:24,114 --> 00:02:26,000
-on our priority score.
+00:02:15,681 --> 00:02:20,362
+thirty-four that could fit, a strong greedy
+method tied exact packing
 
 30
-00:02:26,000 --> 00:02:30,812
-Today Fieldpack covers one Algebra One unit. The promise is simple.
+00:02:20,362 --> 00:02:25,043
+eight hundred twenty-four times. Exact search
+gives us a verifiable best
 
 31
-00:02:30,812 --> 00:02:35,625
-When the builder says your exercise fits, you can download the
+00:02:25,043 --> 00:02:29,723
+fit. The scores measure curriculum coverage,
+and we haven’t measured student
 
 32
-00:02:35,625 --> 00:02:40,000
-whole learning path and work through it wherever you are.
+00:02:29,723 --> 00:02:31,000
+learning gains yet.
+
+33
+00:02:31,000 --> 00:02:36,720
+A teacher can build the lesson once. A student
+can take
+
+34
+00:02:36,720 --> 00:02:42,440
+the example, the practice, and the feedback
+with them, even after
+
+35
+00:02:42,440 --> 00:02:44,000
+the connection drops.

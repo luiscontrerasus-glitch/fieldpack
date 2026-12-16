@@ -1,39 +1,45 @@
-# Fieldpack narration
+# Fieldpack final narration
 
-Target 2:40. Read at roughly 130 words per minute and leave a beat for the answer reveal. The bracketed cues are screen directions.
+Target 2:44 at about 133 words per minute. The timestamps match the silent picture cut. Bracketed text is an editing cue.
 
-## 0:00–0:23 · Start at the builder
+## 0:00–0:14 · The lost lesson
 
-[Show Fieldpack, then jump to the builder.]
+[Start on the title, then show the studio.]
 
-Imagine you get an algebra assignment at school. Later, your connection drops. You still have the worksheet, but the worked example and the answer check are behind links you can't open. Fieldpack puts the lesson, the practice question, and everything you need to get started into one small file you can open offline.
+A student gets an assignment before leaving school. At home their connection drops, and the worked example and answer check are still behind links. Fieldpack puts the whole lesson in one file.
 
-## 0:23–0:49 · Set a budget that cannot fit
+## 0:14–0:41 · Make the lesson
 
-[Choose Compare plans, keep the goal exercise required, and move the cap to 3,500 bytes.]
+[Import the two-lesson mural starter, write the final exercise, enter the answer choices, and save.]
 
-Let's say I need to figure out when two plans cost the same. I'll choose Compare plans and require the break-even exercise. At thirty-five hundred bytes, Fieldpack tells me the whole path won't fit. That's useful. I can see how much room I actually need before I download anything.
+I’m making a packet for a classroom mural. I’ll import a colleague’s two starter lessons on area and paint coverage. Then I’ll write the last exercise myself, add a worked example, and set up three answer choices. I can share the editable curriculum with another teacher. My students will get the finished HTML file.
 
-## 0:49–1:15 · Show the prerequisite path and download
+## 0:41–1:08 · Follow the path and find the minimum
 
-[Raise the limit to 7,300 bytes. Open the list of earlier lessons, then download.]
+[Follow the dependency links, enter 6,500 bytes, then use the exact minimum and download.]
 
-The minimum is seven thousand two hundred sixty-two bytes. The builder rounds the limit up to seventy-three hundred. Here are the earlier lessons, including substitution and interpreting rates. Fieldpack follows their prerequisites too, all the way back to signed numbers. The final file includes the whole path and comes in thirty-eight bytes under my limit.
+How many cans do we need? Students have to find the area, then convert it to liters, before they can round up to whole cans. The map makes that path visible. At sixty-five hundred bytes, the full path won’t fit, so Fieldpack blocks the download and shows the exact minimum. I’ll use seven thousand two hundred ninety-three bytes and download.
 
-## 1:15–1:53 · Work the exercise offline
+## 1:08–1:46 · Study with the browser offline
 
-[Browser offline. Show the local file, open its lesson index, and jump to the break-even exercise. Pause before revealing the answer.]
+[Open the downloaded file with networking disabled, check four and five cans, then save and restore progress.]
 
-Now the browser is offline. I'm opening the downloaded file directly. I can use the lesson index to jump to the example and read the costs in a table. Then there's a new question. Plan A costs twelve dollars plus two per lesson. Plan B costs four dollars plus four per lesson. The costs match at four lessons. I'll reveal the answer with the keyboard. Both plans cost twenty dollars in total.
+Now the browser is offline. I’m opening the downloaded file and jumping to the exercise. Twenty-two square meters at five square meters per liter is four point four liters. Four cans gets a retry. Five gets immediate confirmation and marks the lesson complete. I can save a small progress file and load it back into the same packet. That’s how a student can carry their progress to a different device.
 
-## 1:53–2:26 · Explain the evidence
+## 1:46–2:11 · How packing works
 
-[Show the benchmark card and the full results summary.]
+[Show the required lesson path and the illustration of two partial packets with the same future options.]
 
-Under the hood, we measure the bytes of the HTML and search for the best set that fits. We checked seven hundred seventy settings across two curriculum graphs. On the expanded graph with goal weighting, exact packing beat one-pass greedy in sixty-five of two hundred twenty-seven feasible cases. Against multi-start greedy, it won twenty-one and tied the rest. That stronger baseline was usually just as good on our priority score.
+Fieldpack counts the actual bytes of the reader and each lesson. It includes the required path, then uses the remaining space for the highest-priority combination. When two partial packets leave the same choices later, we can drop one that takes more bytes for the same score. We independently checked the best score and smallest file size by enumerating legal packets.
 
-## 2:26–2:40 · Close on the learner
+## 2:11–2:31 · What we measured
 
-[Return to Fieldpack. Hold on the app name and URL.]
+[Show the labeled benchmark table and the multi-start tie count.]
 
-Today Fieldpack covers one Algebra One unit. The promise is simple. When the builder says your exercise fits, you can download the whole learning path and work through it wherever you are.
+We tested more than a thousand settings. Across the eight hundred thirty-four that could fit, a strong greedy method tied exact packing eight hundred twenty-four times. Exact search gives us a verifiable best fit. The scores measure curriculum coverage, and we haven’t measured student learning gains yet.
+
+## 2:31–2:44 · Close on the student
+
+[Hold on the Fieldpack name and live URL.]
+
+A teacher can build the lesson once. A student can take the example, the practice, and the feedback with them, even after the connection drops.
