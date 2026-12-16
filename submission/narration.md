@@ -1,25 +1,39 @@
-# Fieldpack demo narration
+# Fieldpack narration
 
-## 01 · Introduce the problem
+Target 2:40. Read at roughly 130 words per minute and leave a beat for the answer reveal. The bracketed cues are screen directions.
 
-Imagine getting an algebra lesson before you leave school. At home, the connection drops. The worksheet might open, but the examples and answer checks behind its links are gone. Fieldpack puts the whole learning activity in one tiny file.
+## 0:00–0:23 · Start at the builder
 
-## 02 · Set a strict budget
+[Show Fieldpack, then jump to the builder.]
 
-I’ll choose Read graphs and set a limit of three thousand bytes. The complete download is two thousand nine hundred ninety-seven bytes. Every included lesson has a worked example, a practice question, and its required earlier lessons.
+Imagine you get an algebra assignment at school. Later, your connection drops. You still have the worksheet, but the worked example and the answer check are behind links you can't open. Fieldpack puts the lesson, the practice question, and everything you need to get started into one small file you can open offline.
 
-## 03 · Compare three methods
+## 0:23–0:49 · Set a budget that cannot fit
 
-Here’s what fits under the same limit. Fieldpack scores thirty-two priority points, greedy packing scores thirty, and following syllabus order scores eighteen. We tested seventy-two settings. The exact method beat syllabus order in fifty-five and matched greedy in all but one. These points measure our curriculum priorities.
+[Choose Compare plans, keep the goal exercise required, and move the cap to 3,500 bytes.]
 
-## 04 · Pick a new goal and download
+Let's say I need to figure out when two plans cost the same. I'll choose Compare plans and require the break-even exercise. At thirty-five hundred bytes, Fieldpack tells me the whole path won't fit. That's useful. I can see how much room I actually need before I download anything.
 
-Now I’ll switch to Compare plans and give the file a little more room. The break-even lesson needs substitution and rate interpretation, so Fieldpack includes both and follows their prerequisites too. I’ll download the complete packet.
+## 0:49–1:15 · Show the prerequisite path and download
 
-## 05 · Open the export offline
+[Raise the limit to 7,300 bytes. Open the list of earlier lessons, then download.]
 
-The browser is now offline. This is the downloaded file, opened locally. For these two plans, when do the costs match? I can focus Reveal answer from the keyboard and check: at four lessons, either plan costs twenty dollars in total. The file works with no connection.
+The minimum is seven thousand two hundred sixty-two bytes. The builder rounds the limit up to seventy-three hundred. Here are the earlier lessons, including substitution and interpreting rates. Fieldpack follows their prerequisites too, all the way back to signed numbers. The final file includes the whole path and comes in thirty-eight bytes under my limit.
 
-## 06 · Close on the outcome
+## 1:15–1:53 · Work the exercise offline
 
-Fieldpack currently covers one Algebra One unit. The full packet is about seven kilobytes. Get it while you’re connected, then work through it wherever you need to learn.
+[Browser offline. Show the local file, open its lesson index, and jump to the break-even exercise. Pause before revealing the answer.]
+
+Now the browser is offline. I'm opening the downloaded file directly. I can use the lesson index to jump to the example and read the costs in a table. Then there's a new question. Plan A costs twelve dollars plus two per lesson. Plan B costs four dollars plus four per lesson. The costs match at four lessons. I'll reveal the answer with the keyboard. Both plans cost twenty dollars in total.
+
+## 1:53–2:26 · Explain the evidence
+
+[Show the benchmark card and the full results summary.]
+
+Under the hood, we measure the bytes of the HTML and search for the best set that fits. We checked seven hundred seventy settings across two curriculum graphs. On the expanded graph with goal weighting, exact packing beat one-pass greedy in sixty-five of two hundred twenty-seven feasible cases. Against multi-start greedy, it won twenty-one and tied the rest. That stronger baseline was usually just as good on our priority score.
+
+## 2:26–2:40 · Close on the learner
+
+[Return to Fieldpack. Hold on the app name and URL.]
+
+Today Fieldpack covers one Algebra One unit. The promise is simple. When the builder says your exercise fits, you can download the whole learning path and work through it wherever you are.

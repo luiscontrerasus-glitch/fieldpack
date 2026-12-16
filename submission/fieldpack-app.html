@@ -14,6 +14,7 @@
 .workspace{padding-top:48px;scroll-margin-top:16px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.2rem}.section-head>span,.hint{color:var(--muted);font-size:.83rem}.workspace-grid{display:grid;grid-template-columns:minmax(235px,.72fr) minmax(0,1.55fr);gap:1.1rem;align-items:start}.panel{background:var(--white);border:1px solid var(--border);border-radius:15px;padding:1.25rem;box-shadow:0 3px 0 #203d1f07}.settings h3{margin-bottom:1.1rem}.settings label{display:block;font-size:.83rem;font-weight:730}.settings select{margin:.38rem 0 1.1rem;width:100%;padding:.57rem .65rem;border:1px solid #91a798;background:#f6f8ef;border-radius:7px;color:var(--ink)}.budget-label,.range-label,.panel-heading{display:flex;justify-content:space-between;gap:.7rem;align-items:center}.range-label{font-size:.73rem;color:var(--muted)}#budget-display{font:700 .84rem ui-monospace,monospace}input[type=range]{width:100%;margin:.62rem 0 .15rem;accent-color:#276849;min-height:24px}.settings .hint{margin:.55rem 0 1rem}.download{display:flex;justify-content:space-between;width:100%;border:0;border-radius:7px;background:var(--ink);color:#fff;padding:.73rem .9rem;font-weight:760}.download:disabled{background:#d9dfd3;color:#46594c;cursor:default}.download-status{font-size:.82rem;margin:0}.download-status:empty{display:none}.export-help{margin-bottom:0!important}#size-badge{background:#e4f0d3;border-radius:20px;padding:.26rem .6rem;font:750 .77rem ui-monospace,monospace;white-space:nowrap}.metrics{font-size:.84rem;color:var(--muted);margin:.6rem 0 1rem}.group-title{margin:.75rem 0 .15rem;font-weight:790;text-transform:uppercase;letter-spacing:.10em;font-size:.68rem;color:#426255}.lesson{border-top:1px solid #dfe5db}.lesson summary{padding:.52rem 0;font-size:.88rem;font-weight:680;min-height:36px}.lesson[open] summary{color:#1b6544}.lesson-body{padding:.15rem .8rem .8rem;font-size:.88rem}.lesson-body p{margin-bottom:.6rem}.answer{padding:.5rem .75rem;background:#eaf0df;border-radius:6px}.answer summary{padding:.22rem 0}.answer p{margin:.35rem 0}.omitted{margin-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);padding-top:.55rem}.omitted summary{min-height:28px}.omitted ul{padding-left:1.2rem}.method{scroll-margin-top:16px;padding:3.25rem 0;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}.method h2{font-size:clamp(2rem,3.5vw,3rem);margin-bottom:.9rem}.method p{max-width:54ch}.comparison>.hint{margin:.35rem 0 .9rem}.compare-row{margin-top:.68rem}.compare-label{display:flex;justify-content:space-between;gap:1rem;font-size:.83rem}.compare-track{display:block;background:#e6ede1;border-radius:4px;height:7px;margin-top:.28rem;overflow:hidden}.compare-track span{display:block;background:#739780;height:100%}.compare-row:first-child .compare-track span{background:#27754e}.foot{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0 1.5rem;border-top:1px solid var(--border);color:var(--muted);font-size:.76rem}
 @media(max-width:760px){.wrap{width:calc(100% - 32px)}.hero{grid-template-columns:1fr}.hero-art{min-height:235px}.envelope{transform:scale(.68) rotate(-8deg);margin-top:-14px}.workspace-grid,.method{grid-template-columns:1fr}.workspace{padding-top:32px}.method{padding:2.3rem 0;gap:1rem}.section-head{align-items:start;flex-direction:column;gap:.3rem}.masthead{min-height:65px}.offline-tag{display:none}.hero-copy{padding:2rem}.art-label{font-size:.58rem}}
 @media(max-width:365px){.wrap{width:calc(100% - 22px)}.hero-copy,.panel{padding:1rem}.masthead nav{gap:.8rem}}
+[hidden]{display:none!important}.pin-choice{display:flex!important;align-items:center;gap:.55rem;margin:-.3rem 0 1.15rem;min-height:30px}.pin-choice input{accent-color:#276849;width:1rem;height:1rem}.fit-goal{width:100%;padding:.55rem;margin-bottom:.65rem;border:1px solid #79916e;border-radius:7px;background:#edf5d7;color:var(--ink);font-weight:700}.budget-meter{height:6px;background:#e3e9d9;border-radius:5px;overflow:hidden;margin:-.45rem 0 1rem}.budget-meter i{display:block;height:100%;background:#3d7759}.goal-route{border:1px solid #c1d391;background:#f0f5e1;border-radius:10px;padding:.7rem .9rem;margin-bottom:1rem}.route-title{display:flex;gap:.25rem .75rem;flex-wrap:wrap;align-items:center}.route-title span,.required-label{font-size:.67rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.goal-route details{font-size:.8rem;margin-top:.28rem}.goal-route ol{columns:2;padding-left:1.3rem;margin-bottom:0}.goal-route li{break-inside:avoid}.required-label{display:inline-block;margin-left:.55rem;padding:.05rem .45rem;background:#e4f0d3;border-radius:5px}.lesson-body table{border-collapse:collapse;text-align:left;margin:.4rem 0 1rem}.lesson-body caption{text-align:left;font-weight:750}.lesson-body th,.lesson-body td{padding:.28rem .65rem;border-bottom:1px solid var(--border)}@media(max-width:600px){.goal-route ol{columns:1}}
 </style>
   <script type="module">const goals = {
   balanced: 'Whole unit',
@@ -40,12 +41,29 @@ const syllabus = [
   ['plans', 'Systems', 'Find the break-even point', ['substitute', 'interpret'], 8, 'Write a line for each plan. Solve for the intersection, then compare a value on either side of it to decide which plan is cheaper.', 'Plan A costs $10 plus $2 per lesson. Plan B costs $4 plus $3 per lesson. Set 10 + 2x = 4 + 3x to find six lessons at $22. At seven lessons, A costs $24 and B costs $25.', 'Plan A costs 12 + 2x dollars. Plan B costs 4 + 4x dollars. When do they cost the same?', 'At 4 lessons, both cost $20'],
 ];
 
+const originalCount = syllabus.length;
+syllabus.push(
+  ['clear', 'Equations', 'Clear denominators', ['multistep'], 4, 'Multiply every term on both sides by a common denominator.', 'For x/3 + 1/2 = 5/6, multiply every term by 6. You get 2x + 3 = 5, so x = 1.', 'Solve x/4 + 1/2 = 2.', 'x = 6'],
+  ['table', 'Graphs', 'Build a table of values', ['line'], 4, 'Choose x-values, substitute each into the equation, and record the matching y-values.', 'For y = 2x + 1, x-values −1, 0, and 1 give y-values −1, 1, and 3. Each row describes a point on the line.', 'For y = 3x − 2, find y when x is 2.', 'y = 4'],
+  ['intercepts', 'Graphs', 'Find both intercepts', ['line', 'multistep'], 4, 'At the x-intercept, y = 0. At the y-intercept, x = 0.', 'For y = 2x − 6, substitute x = 0 to get (0, −6). Set y = 0 and solve 2x = 6 to get (3, 0).', 'Find the intercepts of y = 4x − 8.', 'x-intercept (2, 0). y-intercept (0, −8).'],
+  ['graph-system', 'Systems', 'Check an intersection from a table', ['table', 'parallel'], 5, 'A row where both equations give the same y shows a shared point. A short table can miss an intersection between rows.', 'At x = 2, y = 2x + 1 and y = 3x − 1 both give y = 5. Substitute (2, 5) to verify the intersection in both equations.', 'Check whether (3, 7) solves y = 2x + 1 and y = x + 4.', 'Yes. At x = 3, both formulas give 7.'],
+  ['plan-choice', 'Systems', 'Account for a whole-number limit', ['plans', 'inequalities'], 5, 'A calculated threshold may be fractional. Read the inequality before deciding which whole number works.', 'A costs 12 + 2x. B costs 3 + 4x. A is cheaper when 12 + 2x < 3 + 4x, so x > 4.5. Five is the first qualifying whole number.', 'For A = 15 + 2x and B = 4 + 4x, how many whole visits are needed before A is cheaper?', 'Six visits. A is cheaper for x > 5.5.'],
+);
+
 const lessons = syllabus.map(([id, unit, title, prerequisites, value, concept, example, question, answer]) => ({
   id, unit, title, prerequisites, value, concept, example, question, answer,
 }));
 
 const priority = { equations: 'Equations', graphs: 'Graphs', systems: 'Systems' };
-const scoreLesson = (lesson, goal) => lesson.value * (lesson.unit === priority[goal] ? 3 : 1);
+const scoreLesson = (lesson, goal, multiplier = 3) => lesson.value * (lesson.unit === priority[goal] ? multiplier : 1);
+const targets = { equations: 'multistep', graphs: 'line', systems: 'plans' };
+
+const rateTable = {
+  caption: 'Cost of each plan in dollars',
+  headers: ['Lessons', 'Plan A', 'Plan B'],
+  rows: [[5, '$20', '$19'], [6, '$22', '$22'], [7, '$24', '$25']],
+};
+
 
 const encoder = new TextEncoder();
 const bytes = (value) => encoder.encode(value).length;
@@ -54,7 +72,7 @@ const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({
 })[char]);
 
 const packetStart = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linear relationships · Fieldpack</title><style>
-:root{color-scheme:light;font:17px/1.55 system-ui;color:#183730;background:#f6f3e9}body{max-width:43rem;margin:auto;padding:1.3rem}header{border-bottom:3px solid #245c49;margin-bottom:1.4rem}h1,h2{line-height:1.15}article{background:#fff;padding:1.1rem 1.3rem;margin:1rem 0;border:1px solid #9baea1;border-radius:.6rem}small{color:#426255}details{background:#edf3e9;padding:.7rem}summary{cursor:pointer;font-weight:650}summary:focus-visible{outline:3px solid #245c49;outline-offset:4px}@media print{article{break-inside:avoid}}
+:root{color-scheme:light;font:17px/1.55 system-ui;color:#183730;background:#f6f3e9}body{max-width:43rem;margin:auto;padding:1.3rem}header{border-bottom:3px solid #245c49;margin-bottom:1.4rem}h1,h2{line-height:1.15}article{background:#fff;padding:1.1rem 1.3rem;margin:1rem 0;border:1px solid #9baea1;border-radius:.6rem}article:target{outline:2px solid #245c49}small{color:#426255}details{background:#edf3e9;padding:.7rem}summary{cursor:pointer;font-weight:650}a{color:#245c49}:focus-visible{outline:3px solid #245c49;outline-offset:4px}table{border-collapse:collapse;text-align:left;margin:1rem 0}caption{font-weight:700;text-align:left}th,td{padding:.3rem .6rem;border-bottom:1px solid #9baea1}@media print{article{break-inside:avoid}}
 </style><header><p><strong>Fieldpack</strong> · Offline Algebra I</p><h1>Linear relationships</h1><p>Work from top to bottom. Read each example, try the question, then reveal the answer.</p></header><main>`;
 const packetEnd = '</main></html>';
 const overhead = bytes(packetStart + packetEnd);
@@ -63,112 +81,144 @@ function lessonHTML(lesson) {
   const { unit, title, concept, example, question, answer } = Object.fromEntries(
     ['unit', 'title', 'concept', 'example', 'question', 'answer'].map((key) => [key, escapeHTML(lesson[key])]),
   );
-  return `<article><small>${unit}</small><h2>${title}</h2><p>${concept}</p><p><strong>Worked example</strong> ${example}</p><p><strong>Try it</strong> ${question}</p><details><summary>Reveal answer</summary><p>${answer}</p></details></article>`;
+  return `<article id="${lesson.id}"><small>${unit}</small><h2>${title}</h2><p>${concept}</p><p><strong>Worked example</strong> ${example}</p>${lesson.id === 'plans' ? tableHTML(rateTable) : ''}<p><strong>Try it</strong> ${question}</p><details><summary>Reveal answer</summary><p>${answer}</p></details></article>`;
 }
 
-const packetHTML = (selected) => packetStart + selected.map(lessonHTML).join('') + packetEnd;
+function tableHTML({ caption, headers, rows }) {
+  return `<table><caption>${escapeHTML(caption)}</caption><thead><tr>${headers.map((header) => `<th scope="col">${escapeHTML(header)}</th>`).join('')}</tr></thead><tbody>${rows.map(([label, ...values]) => `<tr><th scope="row">${escapeHTML(label)}</th>${values.map((value) => `<td>${escapeHTML(value)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+
+const indexEntry = (lesson) => `<li><a href="#${lesson.id}">${escapeHTML(lesson.title)}</a></li>`;
+const indexOpen = '<nav aria-label="Lessons"><details><summary>Jump to a lesson</summary><ol>';
+const indexClose = '</ol></details></nav>';
+const indexOverhead = bytes(indexOpen + indexClose);
+const packetHTML = (selected) => packetStart + indexOpen + selected.map(indexEntry).join('') + indexClose + selected.map(lessonHTML).join('') + packetEnd;
 
 
-const items = lessons.map((lesson, index) => {
-  const dependencies = lesson.prerequisites.map((id) => {
-    const position = lessons.findIndex((candidate) => candidate.id === id);
-    if (position < 0 || position >= index) throw new Error(`Invalid prerequisite for ${lesson.id}`);
-    return position;
+const shellSize = overhead + indexOverhead;
+
+function createSolver(curriculum) {
+  const closures = [];
+  const items = curriculum.map((lesson, index) => {
+    const dependencies = lesson.prerequisites.map((id) => {
+      const position = curriculum.findIndex((candidate) => candidate.id === id);
+      if (position < 0 || position >= index) throw new Error(`Invalid prerequisite for ${lesson.id}`);
+      return position;
+    });
+    const bit = 1 << index;
+    closures.push(dependencies.reduce((mask, at) => mask | closures[at], bit));
+    return { ...lesson, bit, dependencies, size: bytes(lessonHTML(lesson) + indexEntry(lesson)) };
   });
-  return { ...lesson, bit: 1 << index, dependencies, size: bytes(lessonHTML(lesson)) };
-});
+  const fullSize = shellSize + items.reduce((sum, item) => sum + item.size, 0);
+  const cache = new Map();
 
-const fullSize = overhead + items.reduce((sum, item) => sum + item.size, 0);
-const closures = [];
-for (const item of items) {
-  closures.push(item.dependencies.reduce((mask, index) => mask | closures[index], item.bit));
-}
-
-function enumerate(index, mask, size, visit) {
-  if (index === items.length) {
-    visit(mask, size);
-    return;
+  function measure(mask, goal, multiplier) {
+    const selected = items.filter((item) => mask & item.bit);
+    return { mask, selected, size: shellSize + selected.reduce((sum, item) => sum + item.size, 0),
+      score: selected.reduce((sum, item) => sum + scoreLesson(item, goal, multiplier), 0) };
   }
-  const item = items[index];
-  enumerate(index + 1, mask, size, visit);
-  const required = closures[index] ^ item.bit;
-  if ((mask & required) === required) enumerate(index + 1, mask | item.bit, size + item.size, visit);
-}
 
-const cache = new Map();
-function frontier(goal) {
-  if (cache.has(goal)) return cache.get(goal);
-  const candidates = [];
-  enumerate(0, 0, overhead, (mask, size) => candidates.push(measure(mask, goal, size)));
-  candidates.sort((a, b) => a.size - b.size || b.score - a.score || a.mask - b.mask);
-  let best = -1;
-  const efficient = candidates.filter(({ score }) => {
-    if (score <= best) return false;
-    best = score;
-    return true;
-  });
-  cache.set(goal, efficient);
-  return efficient;
-}
+  const better = (a, b) => a.score > b.score || (a.score === b.score && a.size < b.size);
+  const requiredMask = (id) => id ? closures[items.findIndex((item) => item.id === id)] : 0;
 
-function measure(mask, goal, knownSize) {
-  const selected = items.filter((item) => mask & item.bit);
-  return {
-    mask, selected,
-    size: knownSize ?? overhead + selected.reduce((sum, item) => sum + item.size, 0),
-    score: selected.reduce((sum, item) => sum + scoreLesson(item, goal), 0),
-  };
-}
-
-function optimize(budget, goal) {
-  return frontier(goal).findLast((candidate) => candidate.size <= budget) ?? null;
-}
-
-function syllabusOrder(budget, goal) {
-  let mask = 0;
-  let size = overhead;
-  for (const item of items) {
-    if (size + item.size > budget) break;
-    size += item.size;
-    mask |= item.bit;
-  }
-  return budget >= overhead ? measure(mask, goal, size) : null;
-}
-
-function greedy(budget, goal) {
-  if (budget < overhead) return null;
-  let current = measure(0, goal);
-  while (true) {
-    let best;
-    let ratio = 0;
-    for (const closure of closures) {
-      const mask = current.mask | closure;
-      if (mask === current.mask) continue;
-      const candidate = measure(mask, goal);
-      const density = (candidate.score - current.score) / (candidate.size - current.size);
-      if (candidate.size <= budget && density > ratio) {
-        best = candidate;
-        ratio = density;
+  function frontier(goal, id, multiplier) {
+    const key = `${goal}/${id}/${multiplier}`;
+    if (cache.has(key)) return cache.get(key);
+    const candidates = [];
+    const initial = requiredMask(id);
+    function enumerate(index, mask) {
+      if (index === items.length) {
+        candidates.push(measure(mask, goal, multiplier));
+        return;
       }
+      const { bit } = items[index];
+      enumerate(index + 1, mask);
+      const required = closures[index] ^ bit;
+      if (!(mask & bit) && (mask & required) === required) enumerate(index + 1, mask | bit);
     }
-    if (!best) return current;
-    current = best;
+    enumerate(0, initial);
+    candidates.sort((a, b) => a.size - b.size || b.score - a.score || a.mask - b.mask);
+    let best = -1;
+    const efficient = candidates.filter(({ score }) => {
+      if (score <= best) return false;
+      best = score;
+      return true;
+    });
+    cache.set(key, efficient);
+    return efficient;
   }
+
+  function optimize(budget, goal, id = '', multiplier = 3) {
+    return frontier(goal, id, multiplier).findLast((candidate) => candidate.size <= budget) ?? null;
+  }
+
+  function syllabusOrder(budget, goal, id = '', multiplier = 3) {
+    let current = measure(requiredMask(id), goal, multiplier);
+    if (current.size > budget) return null;
+    for (const item of items) {
+      const next = measure(current.mask | item.bit, goal, multiplier);
+      if (next.size > budget) break;
+      current = next;
+    }
+    return current;
+  }
+
+  function fill(budget, goal, mask, multiplier) {
+    let current = measure(mask, goal, multiplier);
+    if (current.size > budget) return null;
+    while (true) {
+      let best;
+      let ratio = 0;
+      for (const closure of closures) {
+        const next = current.mask | closure;
+        if (next === current.mask) continue;
+        const candidate = measure(next, goal, multiplier);
+        const density = (candidate.score - current.score) / (candidate.size - current.size);
+        if (candidate.size <= budget && density > ratio) {
+          best = candidate;
+          ratio = density;
+        }
+      }
+      if (!best) return current;
+      current = best;
+    }
+  }
+
+  const greedy = (budget, goal, id = '', multiplier = 3) => fill(budget, goal, requiredMask(id), multiplier);
+  function multiStart(budget, goal, id = '', multiplier = 3) {
+    const required = requiredMask(id);
+    let best = fill(budget, goal, required, multiplier);
+    if (!best) return null;
+    for (const closure of closures) {
+      const result = fill(budget, goal, required | closure, multiplier);
+      if (result && better(result, best)) best = result;
+    }
+    return best;
+  }
+
+  return { items, fullSize, optimize, syllabusOrder, greedy, multiStart,
+    minimumPacket: (id, goal) => measure(requiredMask(id), goal, 3) };
 }
+
+const { items, fullSize, optimize, syllabusOrder, greedy, multiStart, minimumPacket } = createSolver(lessons);
 
 
 const get = (id) => document.getElementById(id);
 const goal = get('goal');
 const budget = get('budget');
+const pin = get('pin');
+const fit = get('fit-goal');
 const download = get('download');
-const min = 3000;
-const max = Math.ceil(fullSize / 250) * 250;
+const min = 3500;
+const step = 50;
+const max = Math.ceil(fullSize / step) * step;
 const format = (size) => `${size.toLocaleString('en-US')} B`;
 const short = (size) => `${(size / 1000).toFixed(2)} kB`;
 
 for (const [value, title] of Object.entries(goals)) goal.add(new Option(title, value));
-goal.value = 'graphs';
-Object.assign(budget, { min, max, step: 250, value: 5000 });
+goal.value = 'systems';
+Object.assign(budget, { min, max, step, value: 8500 });
+get('lesson-count').textContent = `${items.length} lessons · Algebra I`;
 get('min').textContent = short(min);
 get('max').textContent = short(max);
 
@@ -177,16 +227,30 @@ let packet;
 function render() {
   const limit = budget.valueAsNumber;
   const focus = goal.value;
-  packet = optimize(limit, focus);
-  const { selected, score, size } = packet;
+  pin.disabled = !targets[focus];
+  const targetId = pin.checked ? targets[focus] : '';
+  const target = items.find(({ id }) => id === targetId);
+  const minimum = target ? minimumPacket(targetId, focus) : null;
+  packet = optimize(limit, focus, targetId);
+  const { selected, score, size } = packet ?? { selected: [], score: 0, size: 0 };
   const selectedIds = new Set(selected.map(({ id }) => id));
   const possible = items.reduce((sum, item) => sum + scoreLesson(item, focus), 0);
   const excluded = items.filter(({ id }) => !selectedIds.has(id));
 
   budget.setAttribute('aria-valuetext', `${limit} bytes`);
   get('budget-display').textContent = short(limit);
-  get('size-badge').textContent = short(size);
-  get('summary').textContent = `${selected.length} of ${items.length} lessons · ${score} of ${possible} priority points · ${format(limit - size)} free`;
+  get('size-badge').textContent = packet ? format(size) : 'Over budget';
+  get('summary').textContent = packet
+    ? `${selected.length} of ${items.length} lessons · ${score} of ${possible} priority points · ${format(limit - size)} free`
+    : `${target.title} and its prerequisites need ${format(minimum.size)}. The current budget is ${format(limit)}.`;
+  get('budget-fill').style.width = `${size / limit * 100}%`;
+  get('goal-route').hidden = !target;
+  if (target) {
+    const required = minimum.selected.filter(({ id }) => id !== targetId);
+    get('goal-route').innerHTML = `<div class="route-title"><span>Required exercise</span><strong>${escapeHTML(target.title)}</strong></div><details><summary>${required.length} earlier lessons · ${format(minimum.size)} minimum</summary><ol>${required.map(({ title }) => `<li>${escapeHTML(title)}</li>`).join('')}</ol></details>`;
+  }
+  fit.hidden = !!packet;
+  if (!packet) fit.textContent = `Raise limit to ${format(Math.ceil(minimum.size / step) * step)}`;
   get('download-status').textContent = '';
   download.disabled = selected.length === 0;
 
@@ -203,13 +267,14 @@ function render() {
         const preview = `preview-${lesson.id}`;
         const answer = `answer-${lesson.id}`;
         return `<details class="lesson" id="${preview}"${previous.has(preview) ? ' open' : ''}>
-          <summary>${escapeHTML(lesson.title)}</summary><div class="lesson-body">
+          <summary>${escapeHTML(lesson.title)}${lesson.id === targetId ? ' <span class="required-label">Required</span>' : ''}</summary><div class="lesson-body">
           ${requires ? `<p class="hint">Uses ${escapeHTML(requires)}</p>` : ''}
           <p>${escapeHTML(lesson.concept)}</p><p><strong>Worked example</strong> ${escapeHTML(lesson.example)}</p>
-          <p><strong>Try it</strong> ${escapeHTML(lesson.question)}</p>
+          ${lesson.id === 'plans' ? tableHTML(rateTable) : ''}<p><strong>Try it</strong> ${escapeHTML(lesson.question)}</p>
           <details class="answer" id="${answer}"${previous.has(answer) ? ' open' : ''}><summary>Reveal answer</summary><p>${escapeHTML(lesson.answer)}</p></details></div></details>`;
       }).join('')}
-    </section>`).join('') || '<p>Raise the budget to fit a lesson.</p>';
+    </section>`).join('');
+  get('omitted-title').parentElement.hidden = !packet;
   get('omitted-title').textContent = `Lessons left out (${excluded.length})`;
   get('omitted-list').innerHTML = excluded.length ? excluded.map(({ id, title }) => {
     const item = items.find((candidate) => candidate.id === id);
@@ -218,15 +283,22 @@ function render() {
     return `<li>${escapeHTML(title + note)}</li>`;
   }).join('') : '<li>All lessons fit at this budget.</li>';
 
-  const comparison = [['Exact optimizer', packet], ['Greedy points per byte', greedy(limit, focus)], ['Syllabus order', syllabusOrder(limit, focus)]];
+  const comparison = packet ? [['Exact optimizer', packet], ['Multi-start greedy', multiStart(limit, focus, targetId)], ['Greedy points per byte', greedy(limit, focus, targetId)], ['Syllabus order', syllabusOrder(limit, focus, targetId)]] : [];
   get('comparison').innerHTML = comparison.map(([name, result]) => `<div class="compare-row">
     <div class="compare-label"><strong>${name}</strong><span>${result.score} / ${possible} points</span></div>
-    <span class="compare-track" aria-hidden="true"><span style="width:${result.score / possible * 100}%"></span></span></div>`).join('');
+    <span class="compare-track" aria-hidden="true"><span style="width:${result.score / possible * 100}%"></span></span></div>`).join('') || '<p>No method can fit the required exercise at this budget.</p>';
 }
 
 goal.addEventListener('change', render);
+pin.addEventListener('change', render);
 budget.addEventListener('input', render);
+fit.addEventListener('click', () => {
+  budget.value = Math.ceil(minimumPacket(targets[goal.value], goal.value).size / step) * step;
+  budget.focus();
+  render();
+});
 download.addEventListener('click', () => {
+  if (!packet) return;
   const file = new Blob([packetHTML(packet.selected)], { type: 'text/html;charset=utf-8' });
   if (file.size !== packet.size || file.size > budget.valueAsNumber) {
     get('download-status').textContent = 'The file size changed. Adjust the budget and try again.';
@@ -277,16 +349,18 @@ render();
     </section>
 
     <section class="workspace" id="builder" aria-labelledby="builder-title">
-      <div class="section-head"><div><p class="eyebrow">Packet builder</p><h2 id="builder-title">Linear relationships</h2></div><span>14 lessons · Algebra I</span></div>
+      <div class="section-head"><div><p class="eyebrow">Packet builder</p><h2 id="builder-title">Linear relationships</h2></div><span id="lesson-count">Algebra I</span></div>
       <div class="workspace-grid">
         <section class="panel settings" aria-labelledby="settings-title">
           <h3 id="settings-title">Packing settings</h3>
           <label for="goal">Learning goal</label>
           <select id="goal"></select>
+          <label class="pin-choice"><input id="pin" type="checkbox" checked> Require the goal exercise</label>
           <div class="budget-label"><label for="budget">File-size budget</label><span id="budget-display" aria-hidden="true"></span></div>
           <input id="budget" type="range" aria-describedby="budget-help">
           <div class="range-label" aria-hidden="true"><span id="min"></span><span id="max"></span></div>
           <p class="hint" id="budget-help">The limit applies to the complete exported HTML file.</p>
+          <button type="button" id="fit-goal" class="fit-goal" hidden></button>
           <button class="download" id="download" type="button" disabled>Download HTML <span aria-hidden="true">↓</span></button>
           <p class="hint export-help">Open the downloaded file in a browser, even with Wi-Fi turned off.</p>
           <p class="download-status" id="download-status" role="status"></p>
@@ -294,6 +368,8 @@ render();
         <section class="panel contents" aria-labelledby="contents-title">
           <div class="panel-heading"><h3 id="contents-title">Inside your packet</h3><span id="size-badge"></span></div>
           <div class="metrics" role="status" aria-atomic="true" id="summary"></div>
+          <div class="budget-meter" aria-hidden="true"><i id="budget-fill"></i></div>
+          <div class="goal-route" id="goal-route" hidden></div>
           <div id="lessons"></div>
           <details class="omitted"><summary id="omitted-title">Lessons left out</summary><ul id="omitted-list"></ul></details>
         </section>
@@ -301,8 +377,8 @@ render();
     </section>
 
     <section class="method" id="method" aria-labelledby="method-title">
-      <div><p class="eyebrow">Under the hood</p><h2 id="method-title">Every lesson has a path in.</h2><p>Fieldpack checks every valid lesson combination. It counts the bytes of the real HTML and picks the highest-scoring combination within your budget. Goal lessons get triple their normal priority.</p><p class="hint">Priority points describe curriculum coverage. They do not measure learning gains.</p></div>
-      <div class="comparison panel"><h3>Same budget, three methods</h3><p class="hint">Higher priority coverage is better.</p><div id="comparison"></div></div>
+      <div><p class="eyebrow">Under the hood</p><h2 id="method-title">Every lesson has a path in.</h2><p>Fieldpack keeps the required exercise and its earlier lessons together. It checks the exact HTML size of prerequisite-complete combinations and picks the highest-priority one that fits. Goal lessons get triple their normal priority.</p><p class="hint">Priority points describe curriculum coverage. They do not measure learning gains.</p><a href="https://github.com/luiscontrerasus-glitch/fieldpack/blob/main/submission/evaluation.md">Read the benchmark</a></div>
+      <div class="comparison panel"><h3>Same budget, four methods</h3><p class="hint">Each method uses the same goal and byte limit.</p><div id="comparison"></div></div>
     </section>
   </main>
   <footer class="wrap foot"><span>Fieldpack · Ryze Hacks 2026</span><span>One file. No sign-in.</span></footer>

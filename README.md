@@ -1,43 +1,36 @@
 # Fieldpack
 
-Fieldpack turns an Algebra I unit into a tiny, shareable HTML file. Choose a learning goal and a file-size limit. The builder finds the highest-priority combination of lessons that fits and includes every prerequisite for every selected lesson. Open the downloaded packet in any modern browser to study with worked examples and self-checks, including offline.
+Fieldpack turns 19 Algebra I lessons into a small, shareable HTML packet. Choose a learning goal, require its exercise, and set a file-size limit. Fieldpack includes the entire prerequisite path and tells you the minimum feasible budget. Open the export in a browser to navigate lessons, read worked examples, and reveal answers offline.
 
-Built from scratch for Ryze Hacks 2026, Accessible Education.
+Built during Ryze Hacks 2026 for Accessible Education.
 
-## Run it
+## Try it
 
-- [Hosted builder](https://luiscontrerasus-glitch.github.io/fieldpack/)
-- [Standalone builder](submission/fieldpack-app.html). Save the raw file and open it locally.
-- [Sample offline lesson packet](submission/sample-offline-packet.html). Download and open to skip the builder.
-- To serve the source locally, run `python -m http.server 8000 --directory site` and open `http://localhost:8000`.
+- [Live builder](https://luiscontrerasus-glitch.github.io/fieldpack/)
+- [Sample 7,262-byte break-even packet](submission/sample-offline-packet.html). Save the raw HTML and open it in a browser.
+- [Standalone builder](submission/fieldpack-app.html). Save the raw HTML to run the builder locally.
+- For development, run `python -m http.server 8000 --directory site` and open http://localhost:8000.
 
-## How it works
+Choose **Compare plans**, keep **Require the goal exercise** checked, and set the limit to 3,500 bytes. Fieldpack shows a 7,262-byte minimum. Select **Raise limit to 7,300 B**, download, disconnect, and open the file. Use **Jump to a lesson** to reach the break-even exercise.
 
-The curriculum is a directed acyclic graph in syllabus order. The serializer gives each lesson an exact UTF-8 cost. The fixed HTML shell is charged once. A legal selection contains the prerequisites of every included lesson. For example, the break-even lesson needs substitution and rate interpretation, which in turn need earlier equation and graph skills.
+## Implementation
 
-The solver computes prerequisite closures as bit masks. It enumerates legal subsets, sorts them by exact packet size, and caches the Pareto frontier for each learning goal. It maximizes author-assigned lesson points, tripling points for the chosen unit. It breaks score ties by choosing the smaller file. The browser checks the final Blob size before downloading. With 14 lessons there are 102 legal subsets. Enumeration is exponential in the worst case, so this design targets small, curated units.
+The curriculum is a directed acyclic graph in prerequisite order. The serializer charges the HTML shell once and measures each lesson and index entry in UTF-8. The exact solver enumerates prerequisite-complete subsets, computes a Pareto frontier, and uses it to maximize author-assigned priority at the chosen budget. Goal lessons get triple their default weight. Ties favor smaller files. A required exercise is enforced as a hard constraint and seeds every method in the comparison. The browser rechecks the final Blob size before exporting.
 
-## Measured results
+The full packet is 11,569 bytes. It needs no external assets or JavaScript. The builder uses a browser-native UI and a bounded search for small curricula.
 
-Run `node scripts/evaluate.mjs --write` with Node 24. It verifies payload size, prerequisite closure, monotonicity and optimality against an independently implemented exhaustive oracle. It also evaluates 4 learning goals × 18 selectable budgets against syllabus-order packing and a greedy baseline that adds prerequisite bundles by marginal points per byte.
+## Evaluation
 
-| Comparison across 72 cases | Exact wins | Ties | Losses |
-| --- | ---: | ---: | ---: |
-| Syllabus order | 55 | 17 | 0 |
-| Greedy prerequisite bundles | 1 | 71 | 0 |
+The fixed benchmark contains 770 combinations of budget, curriculum, goal, priority weighting and required-exercise setting. Across the 227 feasible goal-weighted scenarios on the 19-lesson unit, exact beat syllabus order in 203, one-pass greedy in 65, and multi-start greedy in 21. Its mean advantage over multi-start greedy was 0.09 percentage points of total available priority coverage. All other comparisons in that group were ties.
 
-At 3,000 bytes for Read graphs, exact packing earns 32 of 100 modeled priority points, versus 30 for greedy and 18 for syllabus order. The full 14-lesson file is 7,232 bytes. [Raw evaluation data](submission/evaluation.csv)
+The independent subset oracle agreed with exact on score and minimum size across the complete sweep. These are curriculum proxy measurements on two authored graphs. Learner outcomes, field connectivity and real assistive-technology use remain untested. [Benchmark methodology and all results](submission/evaluation.md) · [Raw data](submission/evaluation.csv)
 
-This evaluates exact byte usage and author-assigned priority coverage for a single unit. Learner outcomes and screen-reader usability with real users have yet to be measured.
+## Reproduce and verify
 
-## Browser verification
-
-Run `node scripts/portable.mjs` and `node scripts/browser-check.mjs` with Node 24 and Microsoft Edge. Set `FIELDPACK_BROWSER` to a Chromium browser executable if needed. The browser check exercises keyboard controls, accessibility-tree names, the download, desktop and mobile widths, and a keyboard self-check in the exported file under offline emulation. It refreshes the screenshots and sample packet in `submission/`.
-
-## Hackathon materials
-
-[Devpost draft and judging audit](submission/devpost.md) · [Demo MP4](submission/fieldpack-demo.mp4) · [Captions](submission/captions.srt) · [Research and concept scoring](submission/competition.md)
+- Use Node 24. Run `node scripts/evaluate.mjs --write` to regenerate the benchmark CSV.
+- Run `node scripts/portable.mjs` then `node scripts/browser-check.mjs` to refresh the browser captures and exercise the byte limit, required path, download and offline keyboard flow in Edge.
+- [Devpost copy and checklist](submission/devpost.md) · [Narration and shot list](submission/narration.md) · [2:40 picture cut for narration](submission/fieldpack-demo.mp4)
 
 ## Credits and privacy
 
-OpenAI Codex assisted with competition research, concept development, code, original lesson copy, evaluation, testing, visual design and submission materials. The app uses HTML, CSS, JavaScript and standard browser APIs. It has zero third-party runtime packages, API calls, analytics, or externally hosted assets. No prior hackathon project code or assets were used. Local media preparation uses Microsoft Windows speech synthesis, Pillow and FFmpeg. Windows Edge and Node were used for browser verification.
+OpenAI Codex assisted with research, concept selection, design, original lesson text, coding, evaluation, testing and submission materials. The app uses HTML, CSS, JavaScript and browser APIs, with no runtime model, third-party runtime package, external API or analytics. GitHub Pages hosts the builder. Node and Edge support local verification. Pillow and FFmpeg prepare demo media. OpenStax informed the curriculum structure. Fieldpack's lesson text and exercises are original.
