@@ -1,89 +1,109 @@
 import { lessons, scoreLesson } from './lessons.mjs';
-import { bytes, lessonHTML, overhead } from './packet.mjs';
+import { bytes, indexEntry, indexOverhead, lessonHTML, overhead } from './packet.mjs';
 
-export const items = lessons.map((lesson, index) => {
-  const dependencies = lesson.prerequisites.map((id) => {
-    const position = lessons.findIndex((candidate) => candidate.id === id);
-    if (position < 0 || position >= index) throw new Error(`Invalid prerequisite for ${lesson.id}`);
-    return position;
+export const shellSize = overhead + indexOverhead;
+
+export function createSolver(curriculum) {
+  const closures = [];
+  const items = curriculum.map((lesson, index) => {
+    const dependencies = lesson.prerequisites.map((id) => {
+      const position = curriculum.findIndex((candidate) => candidate.id === id);
+      if (position < 0 || position >= index) throw new Error(`Invalid prerequisite for ${lesson.id}`);
+      return position;
+    });
+    const bit = 1 << index;
+    closures.push(dependencies.reduce((mask, at) => mask | closures[at], bit));
+    return { ...lesson, bit, dependencies, size: bytes(lessonHTML(lesson) + indexEntry(lesson)) };
   });
-  return { ...lesson, bit: 1 << index, dependencies, size: bytes(lessonHTML(lesson)) };
-});
+  const fullSize = shellSize + items.reduce((sum, item) => sum + item.size, 0);
+  const cache = new Map();
 
-export const fullSize = overhead + items.reduce((sum, item) => sum + item.size, 0);
-const closures = [];
-for (const item of items) {
-  closures.push(item.dependencies.reduce((mask, index) => mask | closures[index], item.bit));
-}
-
-function enumerate(index, mask, size, visit) {
-  if (index === items.length) {
-    visit(mask, size);
-    return;
+  function measure(mask, goal, multiplier) {
+    const selected = items.filter((item) => mask & item.bit);
+    return { mask, selected, size: shellSize + selected.reduce((sum, item) => sum + item.size, 0),
+      score: selected.reduce((sum, item) => sum + scoreLesson(item, goal, multiplier), 0) };
   }
-  const item = items[index];
-  enumerate(index + 1, mask, size, visit);
-  const required = closures[index] ^ item.bit;
-  if ((mask & required) === required) enumerate(index + 1, mask | item.bit, size + item.size, visit);
-}
 
-const cache = new Map();
-function frontier(goal) {
-  if (cache.has(goal)) return cache.get(goal);
-  const candidates = [];
-  enumerate(0, 0, overhead, (mask, size) => candidates.push(measure(mask, goal, size)));
-  candidates.sort((a, b) => a.size - b.size || b.score - a.score || a.mask - b.mask);
-  let best = -1;
-  const efficient = candidates.filter(({ score }) => {
-    if (score <= best) return false;
-    best = score;
-    return true;
-  });
-  cache.set(goal, efficient);
-  return efficient;
-}
+  const better = (a, b) => a.score > b.score || (a.score === b.score && a.size < b.size);
+  const requiredMask = (id) => id ? closures[items.findIndex((item) => item.id === id)] : 0;
 
-function measure(mask, goal, knownSize) {
-  const selected = items.filter((item) => mask & item.bit);
-  return {
-    mask, selected,
-    size: knownSize ?? overhead + selected.reduce((sum, item) => sum + item.size, 0),
-    score: selected.reduce((sum, item) => sum + scoreLesson(item, goal), 0),
-  };
-}
-
-export function optimize(budget, goal) {
-  return frontier(goal).findLast((candidate) => candidate.size <= budget) ?? null;
-}
-
-export function syllabusOrder(budget, goal) {
-  let mask = 0;
-  let size = overhead;
-  for (const item of items) {
-    if (size + item.size > budget) break;
-    size += item.size;
-    mask |= item.bit;
-  }
-  return budget >= overhead ? measure(mask, goal, size) : null;
-}
-
-export function greedy(budget, goal) {
-  if (budget < overhead) return null;
-  let current = measure(0, goal);
-  while (true) {
-    let best;
-    let ratio = 0;
-    for (const closure of closures) {
-      const mask = current.mask | closure;
-      if (mask === current.mask) continue;
-      const candidate = measure(mask, goal);
-      const density = (candidate.score - current.score) / (candidate.size - current.size);
-      if (candidate.size <= budget && density > ratio) {
-        best = candidate;
-        ratio = density;
+  function frontier(goal, id, multiplier) {
+    const key = `${goal}/${id}/${multiplier}`;
+    if (cache.has(key)) return cache.get(key);
+    const candidates = [];
+    const initial = requiredMask(id);
+    function enumerate(index, mask) {
+      if (index === items.length) {
+        candidates.push(measure(mask, goal, multiplier));
+        return;
       }
+      const { bit } = items[index];
+      enumerate(index + 1, mask);
+      const required = closures[index] ^ bit;
+      if (!(mask & bit) && (mask & required) === required) enumerate(index + 1, mask | bit);
     }
-    if (!best) return current;
-    current = best;
+    enumerate(0, initial);
+    candidates.sort((a, b) => a.size - b.size || b.score - a.score || a.mask - b.mask);
+    let best = -1;
+    const efficient = candidates.filter(({ score }) => {
+      if (score <= best) return false;
+      best = score;
+      return true;
+    });
+    cache.set(key, efficient);
+    return efficient;
   }
+
+  function optimize(budget, goal, id = '', multiplier = 3) {
+    return frontier(goal, id, multiplier).findLast((candidate) => candidate.size <= budget) ?? null;
+  }
+
+  function syllabusOrder(budget, goal, id = '', multiplier = 3) {
+    let current = measure(requiredMask(id), goal, multiplier);
+    if (current.size > budget) return null;
+    for (const item of items) {
+      const next = measure(current.mask | item.bit, goal, multiplier);
+      if (next.size > budget) break;
+      current = next;
+    }
+    return current;
+  }
+
+  function fill(budget, goal, mask, multiplier) {
+    let current = measure(mask, goal, multiplier);
+    if (current.size > budget) return null;
+    while (true) {
+      let best;
+      let ratio = 0;
+      for (const closure of closures) {
+        const next = current.mask | closure;
+        if (next === current.mask) continue;
+        const candidate = measure(next, goal, multiplier);
+        const density = (candidate.score - current.score) / (candidate.size - current.size);
+        if (candidate.size <= budget && density > ratio) {
+          best = candidate;
+          ratio = density;
+        }
+      }
+      if (!best) return current;
+      current = best;
+    }
+  }
+
+  const greedy = (budget, goal, id = '', multiplier = 3) => fill(budget, goal, requiredMask(id), multiplier);
+  function multiStart(budget, goal, id = '', multiplier = 3) {
+    const required = requiredMask(id);
+    let best = fill(budget, goal, required, multiplier);
+    if (!best) return null;
+    for (const closure of closures) {
+      const result = fill(budget, goal, required | closure, multiplier);
+      if (result && better(result, best)) best = result;
+    }
+    return best;
+  }
+
+  return { items, fullSize, optimize, syllabusOrder, greedy, multiStart,
+    minimumPacket: (id, goal) => measure(requiredMask(id), goal, 3) };
 }
+
+export const { items, fullSize, optimize, syllabusOrder, greedy, multiStart, minimumPacket } = createSolver(lessons);
