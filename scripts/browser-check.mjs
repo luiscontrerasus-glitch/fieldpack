@@ -13,10 +13,10 @@ const edge = process.env.FIELDPACK_BROWSER ?? 'C:/Program Files (x86)/Microsoft/
 const temporary = await mkdtemp(join(tmpdir(), 'fieldpack-test-'));
 const downloadDir = join(temporary, 'downloads');
 await mkdir(downloadDir);
-const type = { html: 'text/html', mjs: 'text/javascript', css: 'text/css' };
+const type = { html: 'text/html', mjs: 'text/javascript', css: 'text/css', ttf: 'font/ttf' };
 const server = createServer(async (request, response) => {
   const filename = request.url === '/' ? 'index.html' : request.url.slice(1);
-  if (!/^[a-z]+\.(?:html|mjs|css)$/.test(filename)) return response.writeHead(404).end();
+  if (!/^[a-zA-Z]+\.(?:html|mjs|css|ttf)$/.test(filename)) return response.writeHead(404).end();
   try {
     const source = await readFile(new URL(`../site/${filename}`, import.meta.url));
     response.writeHead(200, { 'Content-Type': `${type[filename.split('.').at(-1)]}; charset=utf-8` }).end(source);

@@ -4,10 +4,12 @@ const readSite = (name) => readFile(new URL(`../site/${name}`, import.meta.url),
 const [html, css, ...modules] = await Promise.all([
   'index.html', 'style.css', 'lessons.mjs', 'curriculum.mjs', 'packet.mjs', 'solver.mjs', 'app.mjs',
 ].map(readSite));
+const font = await readFile(new URL('../site/PlusJakartaSans.ttf', import.meta.url));
+const inlineCSS = css.replace('url("./PlusJakartaSans.ttf")', `url("data:font/ttf;base64,${font.toString('base64')}")`);
 const javascript = modules.map((source) => source.replace(/^import .*;\r?\n/gm, '').replace(/^export /gm, '')).join('\n');
 // The packet generator needs literal HTML. Keep script end tags escaped in the host HTML parser.
 const portable = html
-  .replace('<link rel="stylesheet" href="./style.css">', () => `<style>${css}</style>`)
+  .replace('<link rel="stylesheet" href="./style.css">', () => `<style>${inlineCSS}</style>`)
   .replace('<script type="module" src="./app.mjs"></script>', () => `<script type="module">${javascript.replace(/<\/script/gi, '<\\/script')}</script>`)
   .replaceAll('href="./method.html"', 'href="https://luiscontrerasus-glitch.github.io/fieldpack/method.html"')
   .replace('class="brand" href="./"', 'class="brand" href="#"');

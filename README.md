@@ -10,8 +10,8 @@ Fieldpack creates a prerequisite-complete study packet under an exact file-size 
 
 1. Open **Edit curriculum**. Start a new curriculum, make an editable copy of a starter unit, or import the [classroom mural example](site/mural.json).
 2. Write the explanation, worked example, practice question, and answer explanation. Add three choices for immediate feedback. Set priorities and link earlier lessons as prerequisites.
-3. Require a lesson and enter the cap. Select a lesson on the map to see its worked example, practice question, prerequisites, and dependents. The map reads left to right on wide screens and top to bottom on phones. If the required path does not fit, apply its exact minimum.
-4. Try the packet in **Export preview**, then download the HTML for students. Share **Export JSON** with teachers who need the editable source. A curriculum import validates lesson IDs, answer choices, and prerequisite order before opening it.
+3. Require a lesson and enter the cap. Select a lesson in the numbered route to see its worked example, practice question, prerequisites, and dependents. Open **Full map** when you want to inspect the complete dependency graph. If the required path does not fit, apply its exact minimum.
+4. Try the packet in **Preview**, then download the HTML for students. Share **Export JSON** with teachers who need the editable source. A curriculum import validates lesson IDs, answer choices, and prerequisite order before opening it.
 
 The mural example and **Compare plans** both show the exact minimum file size for the current reader. The two built-in units contain 29 lessons between them. [Sample offline packet](redesign/sample-offline-packet.html) · [Standalone workspace](redesign/fieldpack-app.html) · [Redesign screenshots](redesign)
 
@@ -31,4 +31,4 @@ Run `python -m http.server 8000 --directory site` for the studio. Node 24 runs `
 
 ## Credits
 
-OpenAI Codex assisted with research, concept and interface design, lesson writing, implementation, evaluation, testing, and submission materials. Fieldpack uses HTML, CSS, JavaScript, and browser APIs without a runtime model, external packages, API calls, or telemetry. OpenStax informed the curriculum sequence. The exercises are original. GitHub Pages hosts the builder.
+OpenAI Codex assisted with research, concept and interface design, lesson writing, implementation, evaluation, testing, and submission materials. Fieldpack uses HTML, CSS, JavaScript, and browser APIs without a runtime model, external packages, API calls, or telemetry. The connected studio bundles Plus Jakarta Sans under the [SIL Open Font License](site/PlusJakartaSans-OFL.txt); offline student packets use system fonts to keep their exact file-size budget small. OpenStax informed the curriculum sequence. The exercises and Fieldpack artwork are original. GitHub Pages hosts the builder.

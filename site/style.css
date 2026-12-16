@@ -427,3 +427,91 @@ dialog header h2,.preset-context h3 { font-size:1.45rem }
 }
 .example-plot { display:block; width: min(210px,100%); height:auto; margin:12px 0 0; overflow:visible }
 .example-plot text { fill:#626962; font:10px Arial,Helvetica,sans-serif }
+
+/* Plus Jakarta Sans is bundled locally for the connected studio. */
+@font-face { font-family: "Plus Jakarta Sans"; src: url("./PlusJakartaSans.ttf") format("truetype"); font-weight: 200 800; font-display: swap }
+:root {
+  --ink: #28342b;
+  --muted: #58665c;
+  --paper: #fffefa;
+  --ground: #fbfaf6;
+  --rail: #f2f5ec;
+  --line: #e1e7dc;
+  --edge: #b7c5b3;
+  --accent: #315c42;
+  --accent-light: #e9f1e2;
+  --olive: #315c42;
+  font: 500 15px/1.57 "Plus Jakarta Sans", Arial, sans-serif;
+  background: var(--ground);
+}
+body { background:var(--ground) }
+body,button,input,select,textarea { font-family:"Plus Jakarta Sans",Arial,sans-serif }
+h1,h2,h3 { font-family:"Plus Jakarta Sans",Arial,sans-serif !important; font-weight:700 !important; letter-spacing:-.035em !important }
+.eyebrow,.inspector-meta,.readout-head strong,.map-node small,.steps .step::before { font-family:"Plus Jakarta Sans",Arial,sans-serif }
+.masthead { background:var(--paper) }
+.top { min-height:70px }
+.brand { font-size:1.28rem; font-weight:760; letter-spacing:-.045em }
+.brand-symbol { width:34px; height:34px }
+.main-nav button,.main-nav a { height:70px; font-size:.91rem; font-weight:600 }
+.studio-head { padding:31px 0 20px }
+.document-title h1 { font-size:2.04rem; font-weight:720 !important }
+.document-title span { font-size:.85rem; margin-top:5px }
+.layout { margin-top:25px; gap:30px; grid-template-columns:minmax(0,1fr) 270px }
+.path-layout { grid-template-columns:242px minmax(0,1fr); gap:29px }
+.canvas-head h2 { font-size:1.11rem }
+.canvas-head p { font-size:.78rem }
+.view-switch button { font-size:.78rem; font-weight:650; border-radius:5px }
+.view-switch button:hover { background:#f0f3eb }
+.steps { margin-top:9px }
+.step { min-height:44px; padding:8px 10px; border-radius:8px; transition:background-color .14s,color .14s }
+.step:hover { background:#f1f4ee }
+.step[aria-current=true] { background:var(--accent-light); color:#214d33; font-weight:700 }
+.steps .step::before { width:25px; font-size:.76rem; color:#6e806f }
+.lesson-detail { background:#fffefa; padding:20px 23px 25px; border:1px solid var(--line); border-radius:12px }
+.lesson-detail h2 { font-size:1.75rem; line-height:1.3; margin:8px 0 12px }
+.lesson-detail p { font-size:.94rem; line-height:1.68 }
+.inspector-meta { font-size:.74rem; font-weight:650 }
+.worked-example { background:#f1f5ed; border:0; border-radius:10px; padding:16px 18px; margin-top:19px }
+.worked-example h3,.practice-prompt h3 { font-size:.89rem; color:#28553a }
+.practice-prompt { background:#f5f2fb; border:0; border-radius:10px; padding:16px 18px; margin-top:15px }
+.practice-prompt h3 { color:#514871 }
+.dependency-map { margin-top:18px; padding-top:8px }
+.edge-link { color:var(--accent) }
+.controls { border-radius:12px; padding:20px; background:#fffefa; border-color:var(--line) }
+.packet-heading h2 { font-size:1.09rem }
+.settings>summary { color:var(--accent) }
+.controls select,dialog select,dialog input:not([type=checkbox],[type=file]),dialog textarea,.budget-head input { border-radius:7px; background:#fff }
+#budget { accent-color:var(--accent) }
+.meter { border-radius:99px; background:#e2e7df }
+.download,.primary { min-height:44px; background:var(--accent); border-radius:8px; font-weight:700; transition:background-color .14s }
+.download:hover:not(:disabled),.primary:hover { background:#244a34 }
+.fit { border-radius:8px }
+#preview { border-radius:9px }
+dialog { border-radius:12px 0 0 12px }
+dialog header,dialog .editor-actions { background:var(--paper) }
+dialog .editor-rail { background:#f3f6ef }
+dialog .content-fields { background:var(--paper) }
+.example-plot text { font-family:"Plus Jakarta Sans",Arial,sans-serif }
+@media(max-width:760px){
+ .top { min-height:60px }
+ .brand { font-size:1.14rem }
+ .brand-symbol { width:29px; height:29px }
+ .main-nav button,.main-nav a { height:40px }
+ .studio-head { padding:21px 0 17px }
+ .document-title h1 { font-size:1.65rem }
+ .layout { margin-top:18px }
+ .settings { border-radius:9px; background:#fffefa }
+ .canvas-head { background:var(--ground) }
+ .path-list { border-bottom:0 }
+ .lesson-detail { padding:18px; margin-top:8px }
+ .lesson-detail h2 { font-size:1.48rem }
+ .worked-example,.practice-prompt { margin-top:16px; padding:14px }
+ .export-tools { border-radius:12px; background:var(--paper) }
+}
+@media(max-width:760px) {
+ .path-layout { display:grid; grid-template-columns:minmax(0,1fr); gap:14px }
+ .path-list,.lesson-detail { min-width:0; width:100% }
+ .lesson-detail { overflow-wrap:anywhere }
+}
+.top .main-nav a { display:inline-flex; align-items:center; height:70px; padding:0 2px }
+@media(max-width:760px) { .top .main-nav a { height:40px } }
