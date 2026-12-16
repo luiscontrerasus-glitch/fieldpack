@@ -58,45 +58,54 @@ function drawConnections() {
   const context = canvas.getContext('2d');
   context.scale(ratio, ratio);
   const bounds = graph.getBoundingClientRect();
-  const positions = new Map([...graph.querySelectorAll('.map-row')].flatMap((row, level) =>
+  const nodes = get('map-nodes');
+  const horizontal = getComputedStyle(nodes).gridAutoFlow === 'column';
+  const crossSize = horizontal ? height : width;
+  const point = (cross, forward) => horizontal ? [forward, cross] : [cross, forward];
+  const move = (cross, forward) => context.moveTo(...point(cross, forward));
+  const line = (cross, forward) => context.lineTo(...point(cross, forward));
+  const positions = new Map([...nodes.children].flatMap((row, level) =>
     [...row.querySelectorAll('button[data-lesson]')].map((button) => {
       const node = button.getBoundingClientRect();
-      return [button.dataset.lesson, { x: (node.left + node.right) / 2 - bounds.left,
-        left: node.left - bounds.left, right: node.right - bounds.left,
-        top: node.top - bounds.top, bottom: node.bottom - bounds.top, level }];
+      const left = horizontal ? node.top - bounds.top : node.left - bounds.left;
+      const right = horizontal ? node.bottom - bounds.top : node.right - bounds.left;
+      const top = horizontal ? node.left - bounds.left : node.top - bounds.top;
+      const bottom = horizontal ? node.right - bounds.left : node.bottom - bounds.top;
+      return [button.dataset.lesson, { x: (left + right) / 2, left, right, top, bottom, level }];
     })));
   const selectedRoute = currentLesson ? new Set(solver.minimumPacket(currentLesson, goal.value).selected.map(({ id }) => id)) : new Set();
   const edges = graphRoute.flatMap((lesson) => lesson.prerequisites.map((id) => ({
     from: positions.get(id), to: positions.get(lesson.id), active: lesson.id === currentLesson || id === currentLesson,
     upstream: selectedRoute.has(id) && selectedRoute.has(lesson.id),
-  }))).filter(({ from, to }) => from && to).sort((a, b) => Number(a.active) - Number(b.active));
+  }))).filter(({ from, to }) => from && to).sort((a, b) =>
+    (Number(a.active) * 2 + Number(a.upstream)) - (Number(b.active) * 2 + Number(b.upstream)));
   const laneUse = [0, 0];
   for (const { from, to, active, upstream } of edges) {
     const mid = from.bottom + (to.top - from.bottom) / 2;
     const skipsRow = to.level - from.level > 1;
-    context.strokeStyle = active ? '#4750a9' : upstream ? '#8b90be' : '#abb0c3';
-    context.lineWidth = active ? 1.75 : 1.2;
+    context.strokeStyle = active ? '#843f2c' : upstream ? '#8d7461' : '#b7ad9c';
+    context.lineWidth = active ? 2 : 1.25;
     context.lineJoin = 'round';
-    context.setLineDash(skipsRow && !active ? [3, 3] : []);
+    context.setLineDash(skipsRow && !active ? [2, 3] : []);
     context.beginPath();
-    context.moveTo(from.x, from.bottom);
+    move(from.x, from.bottom);
     if (skipsRow) {
-      const side = from.x + to.x < width ? 0 : 1;
+      const side = from.x + to.x < crossSize ? 0 : 1;
       const inset = 6 + (laneUse[side]++ % 3) * 5;
       const between = [...positions.values()].filter(({ level }) => level > from.level && level < to.level);
-      const lane = side ? Math.min(width - 4, Math.max(...between.map(({ right }) => right)) + inset)
+      const lane = side ? Math.min(crossSize - 4, Math.max(...between.map(({ right }) => right)) + inset)
         : Math.max(4, Math.min(...between.map(({ left }) => left)) - inset);
-      context.lineTo(from.x, from.bottom + 8);
-      context.lineTo(lane, from.bottom + 8);
-      context.lineTo(lane, to.top - 10);
-      context.lineTo(to.x, to.top - 10);
+      line(from.x, from.bottom + 8);
+      line(lane, from.bottom + 8);
+      line(lane, to.top - 10);
+      line(to.x, to.top - 10);
     } else {
-      context.bezierCurveTo(from.x, mid, to.x, mid, to.x, to.top - 7);
+      context.bezierCurveTo(...point(from.x, mid), ...point(to.x, mid), ...point(to.x, to.top - 7));
     }
-    context.lineTo(to.x, to.top - 4);
-    context.moveTo(to.x - 3.2, to.top - 8);
-    context.lineTo(to.x, to.top - 4);
-    context.lineTo(to.x + 3.2, to.top - 8);
+    line(to.x, to.top - 4);
+    move(to.x - 3.7, to.top - 8.5);
+    line(to.x, to.top - 4);
+    line(to.x + 3.7, to.top - 8.5);
     context.stroke();
   }
 }
@@ -116,6 +125,7 @@ function renderGraph(route) {
     depth.set(lesson.id, level);
     (rows[level] ??= []).push(lesson);
   }
+  get('map-nodes').classList.toggle('across', rows.length > 1 && rows.length <= 6);
   get('map-nodes').innerHTML = rows.map((row) => `<div class="map-row">${row.map((lesson) =>
     `<button class="map-node${lesson.id === target.value ? ' target' : ''}" type="button" data-lesson="${lesson.id}" aria-controls="lesson-detail" aria-current="${lesson.id === currentLesson}"><span>${escapeHTML(lesson.title)}</span>${lesson.id === target.value ? '<small>Required exercise</small>' : ''}</button>`).join('')}</div>`).join('');
   get('route-map').hidden = !route.length || !graphView;
@@ -208,11 +218,11 @@ function selectLesson(id, focusDetail = false) {
   const next = solver.items.filter((item) => item.prerequisites.includes(id));
   const packed = packet?.selected.includes(lesson);
   get('lesson-detail').innerHTML = `<button id="back-to-route" class="back-to-route" type="button">↑ Back to route</button><div class="inspector-meta"><span>${lesson.id === target.value ? 'Required exercise' : escapeHTML(lesson.unit)}${packet && !packed ? ' · outside packet' : ''}</span><span>${fmt(lesson.size)}</span></div>
-    <h2 id="lesson-title" tabindex="-1">${escapeHTML(lesson.title)}</h2><p>${escapeHTML(lesson.concept)}</p>
-    <div class="worked-example"><h3>Worked example</h3><p>${escapeHTML(lesson.example)}</p></div>
-    <div class="practice-prompt"><h3>Practice question</h3><p>${escapeHTML(lesson.question)}</p></div>
+    <h2 id="lesson-title" tabindex="-1">${escapeHTML(lesson.title)}</h2><div class="lesson-sheet"><div><p>${escapeHTML(lesson.concept)}</p>
+    <div class="worked-example"><h3>Worked example</h3><p>${escapeHTML(lesson.example)}</p></div></div>
+    <div class="lesson-context"><div class="practice-prompt"><h3>Practice question</h3><p>${escapeHTML(lesson.question)}</p></div>
     <dl class="dependency-map"><div><dt>Requires</dt><dd>${predecessors.length ? predecessors.map(edgeLink).join('') : 'No prerequisites'}</dd></div>
-    <div><dt>Used by</dt><dd>${next.length ? next.map(edgeLink).join('') : 'No direct dependents'}</dd></div></dl>`;
+    <div><dt>Used by</dt><dd>${next.length ? next.map(edgeLink).join('') : 'No direct dependents'}</dd></div></dl></div></div>`;
   if (focusDetail) {
     if (matchMedia('(max-width: 760px)').matches) get('lesson-detail').scrollIntoView({ block: 'start' });
     get('lesson-title').focus({ preventScroll: matchMedia('(max-width: 760px)').matches });
