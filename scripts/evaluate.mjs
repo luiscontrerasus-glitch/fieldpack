@@ -6,6 +6,9 @@ import { createSolver } from '../site/solver.mjs';
 
 // Fixed budgets span shell-only to complete packets with the interactive progress reader.
 const budgets = Array.from({ length: 31 }, (_, index) => 4000 + index * 500);
+// Reproduce the published benchmark using its 4,197-byte shared reader.
+// The current reader adds the same fixed shell cost to every packet.
+const readerDelta = bytes(packetHTML([])) - 4197;
 const rows = [];
 const catalog = [
   ['original-14', { ...curricula.algebra, lessons: lessons.slice(0, originalCount) }],
@@ -42,7 +45,8 @@ for (const [name, { lessons: curriculum, title, goals, targets }] of catalog) {
       const boundary = oracle.reduce((value, result) => Math.min(value, result.size), Infinity);
       assert.equal(solver.optimize(boundary - 1, goal, target, multiplier), null);
       assert.equal(solver.optimize(boundary, goal, target, multiplier).size, boundary);
-      for (const budget of budgets) {
+      for (const originalBudget of budgets) {
+        const budget = originalBudget + readerDelta;
         const exact = solver.optimize(budget, goal, target, multiplier);
         const expected = oracle.find(({ size }) => size <= budget);
         assert.equal(exact?.score, expected?.score);
@@ -58,7 +62,7 @@ for (const [name, { lessons: curriculum, title, goals, targets }] of catalog) {
           assert.ok(result.size <= budget && result.score <= exact.score);
         }
         assert.ok(!exact || alternatives[1].score >= alternatives[0].score);
-        rows.push([name, multiplier, goal, target, budget, possible, exact?.size, exact?.selected.length, exact?.score, ...alternatives.map((result) => result?.score)]);
+        rows.push([name, multiplier, goal, target, originalBudget, possible, exact && exact.size - readerDelta, exact?.selected.length, exact?.score, ...alternatives.map((result) => result?.score)]);
       }
     }
   }
@@ -98,12 +102,13 @@ for (const [goal, target] of [['balanced', ''], ['systems', 'plans'], ['applied'
   }
   reference.sort((a, b) => b.score - a.score || a.size - b.size);
   const { transitions, peakStates } = combined.searchStats(goal, target);
-  for (const budget of scaleBudgets) {
+  for (const originalBudget of scaleBudgets) {
+    const budget = originalBudget + readerDelta;
     const expected = reference.find(({ size }) => size <= budget);
     const actual = combined.optimize(budget, goal, target);
     assert.equal(actual?.score, expected?.score);
     assert.equal(actual?.size, expected?.size);
-    scaleRows.push([goal, target, budget, reference.length, transitions, peakStates, actual?.size, actual?.score]);
+    scaleRows.push([goal, target, originalBudget, reference.length, transitions, peakStates, actual && actual.size - readerDelta, actual?.score]);
   }
   console.log([goal, reference.length + ' legal subsets', transitions + ' DP transitions', peakStates + ' peak retained states'].join(' · '));
 }

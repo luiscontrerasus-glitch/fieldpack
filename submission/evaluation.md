@@ -2,6 +2,8 @@
 
 Each solver uses the same exact UTF-8 packet costs, author-assigned priorities, prerequisite graph, and required exercise where applicable. The original 14-lesson graph is a subset of the shipped 19-lesson Algebra I unit. A separate 10-lesson ratios and percents graph adds rate and discount branches. The audit uses the reader with offline feedback and progress, so its sizes differ from earlier builds.
 
+The CSV files report the original reader's byte costs. The redesign changes the fixed HTML shell only. To reproduce the published conditions, the evaluator shifts each cap by the shell byte difference, validates the actual serialized bytes, and writes the original benchmark coordinates. The graph, scoring, and lesson markup are unchanged.
+
 The 31 fixed caps range from 4,000 to 19,000 bytes in 500-byte increments. Each graph runs four free-packing and three required-exercise cases with triple goal weighting. Removing goal weighting gives one free-packing and three required-exercise cases. There are 1,023 attempts and 834 feasible outcomes. Infeasible cases remain in the CSV.
 
 - **Exact** groups partial packets by future-relevant prerequisites and keeps only non-dominated byte and priority combinations. It maximizes priority and minimizes size on ties.

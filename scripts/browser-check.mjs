@@ -26,10 +26,11 @@ const server = createServer(async (request, response) => {
 });
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const origin = process.env.FIELDPACK_URL ?? (process.argv.includes('--local-file')
-  ? new URL('../submission/fieldpack-app.html', import.meta.url).href
+  ? new URL('../redesign/fieldpack-app.html', import.meta.url).href
   : `http://127.0.0.1:${server.address().port}/`);
 const verifyOnly = process.argv.includes('--verify-only');
-const captures = new URL('../submission/product/', import.meta.url);
+const captures = new URL('../redesign/', import.meta.url);
+const captureNames = new Set(['studio', 'budget', 'preview', 'author', 'offline', 'mobile']);
 if (!verifyOnly) await mkdir(captures, { recursive: true });
 const browser = spawn(edge, ['--headless=new', '--disable-gpu', '--remote-debugging-port=0', '--no-first-run', '--no-proxy-server', `--user-data-dir=${join(temporary, 'profile')}`, origin], { windowsHide: true, stdio: 'ignore' });
 
@@ -88,7 +89,7 @@ try {
     await send('DOM.setFileInputFiles', { nodeId, files: [path] });
   };
   const screenshot = async (filename) => {
-    if (verifyOnly) return;
+    if (verifyOnly || !captureNames.has(filename)) return;
     const { data } = await send('Page.captureScreenshot', { format: 'png' });
     await writeFile(new URL(filename + '.png', captures), Buffer.from(data, 'base64'));
   };
@@ -100,7 +101,7 @@ try {
   await send('Runtime.enable');
   await send('Network.enable');
   await send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadDir, eventsEnabled: true });
-  await viewport(1360, 900);
+  await viewport(1440, 900);
   try {
     await until(() => evaluate("document.querySelector('#summary')?.textContent.includes('priority points')"));
   } catch (error) {
@@ -147,7 +148,7 @@ try {
   assert.equal(file.toString(), preview);
   const requiredIds = minimum.selected.map(({ id }) => id);
   assert.deepEqual([...file.toString().matchAll(/<article id="([^"]+)"/g)].map((match) => match[1]), requiredIds);
-  if (!verifyOnly) await writeFile(new URL('../submission/sample-offline-packet.html', import.meta.url), file);
+  if (!verifyOnly) await writeFile(new URL('sample-offline-packet.html', captures), file);
 
   await evaluate("document.querySelector('#curriculum').value = 'proportion'; document.querySelector('#curriculum').dispatchEvent(new Event('change')); document.querySelector('#path-tab').click(); document.querySelector('#teacher').click()");
   assert.equal(await evaluate("document.querySelector('#edit-lesson').value"), 'discount');
@@ -213,14 +214,19 @@ try {
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
 
   await viewport(390, 844, true);
-  await navigate(pathToFileURL(fileURLToPath(new URL('../submission/fieldpack-app.html', import.meta.url))).href);
+  await navigate(pathToFileURL(fileURLToPath(new URL('../redesign/fieldpack-app.html', import.meta.url))).href);
   await until(() => evaluate("document.querySelector('#summary')?.textContent.includes('priority points')"));
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+  await screenshot('mobile');
+  await evaluate("document.querySelector('.map-node[data-lesson=rate]').click()");
+  assert.equal(await evaluate('document.activeElement.textContent'), 'Calculate slope');
+  await evaluate("document.querySelector('#back-to-route').click()");
+  assert.equal(await evaluate('document.activeElement.dataset.lesson'), 'rate');
+  await evaluate("document.querySelector('#settings').open = true");
   const { nodes } = await send('Accessibility.getFullAXTree');
-  for (const [role, name] of [['combobox', 'Learning objective'], ['slider', 'Adjust file-size cap'], ['button', 'Download packet']]) {
+  for (const [role, name] of [['combobox', 'Learning objective'], ['slider', 'Adjust file-size cap'], ['button', 'Download HTML']]) {
     assert.ok(nodes.some((node) => !node.ignored && node.role?.value === role && node.name?.value === name), `Missing ${role} ${name}`);
   }
-  await screenshot('mobile');
   await viewport(320, 720, true);
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   assert.deepEqual(errors, []);

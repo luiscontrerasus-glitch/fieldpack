@@ -13,7 +13,7 @@ Fieldpack creates a prerequisite-complete study packet under an exact file-size 
 3. Require a lesson and enter the cap. Follow the dependency map to see the lesson's direct prerequisites and dependents. If the required path does not fit, apply its exact minimum.
 4. Try the packet in **Export preview**, then download the HTML for students. Share **Export JSON** with teachers who need the editable source. A curriculum import validates lesson IDs, answer choices, and prerequisite order before opening it.
 
-The mural example exports as 7,112 bytes with all three lessons. The two built-in units contain 29 lessons between them. In Linear relationships, **Compare plans** requires an 11,353-byte packet with 11 lessons. [Sample offline packet](submission/sample-offline-packet.html) · [Standalone studio](submission/fieldpack-app.html)
+The mural example and **Compare plans** both show the exact minimum file size for the current reader. The two built-in units contain 29 lessons between them. [Sample offline packet](redesign/sample-offline-packet.html) · [Standalone workspace](redesign/fieldpack-app.html) · [Redesign screenshots](redesign)
 
 ## Student progress
 

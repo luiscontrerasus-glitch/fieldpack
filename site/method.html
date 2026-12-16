@@ -41,6 +41,7 @@
       <h2 id="results">Benchmark results</h2>
       <p>We ran 1,023 scenarios at fixed caps of 4,000–19,000 bytes, with 834 feasible results. Every method used the same bytes, authored priorities, and prerequisite rules. One-pass greedy added the highest-priority-per-byte bundle repeatedly. Multi-start greedy tried every feasible single-lesson seed. Syllabus order followed the authored sequence.</p>
       <p>The table shows the expanded Algebra I graph with goal weighting. Multi-start greedy tied exact in 824 of 834 feasible scenarios across all three graphs.</p>
+      <p>The benchmark below used the original reader. The redesigned reader changes only the fixed HTML shell. The reproduction script translates every cap by that same byte difference and recovers the published results. The studio displays actual export bytes.</p>
       <div class="research-table-wrap" tabindex="0" role="region" aria-label="Benchmark comparison"><table class="research-table">
         <thead><tr><th scope="col">Baseline</th><th scope="col">Exact wins</th><th scope="col">Ties</th><th scope="col">Mean gain</th></tr></thead>
         <tbody><tr><th scope="row">Syllabus order</th><td>129</td><td>56</td><td>5.46 pp</td></tr>

@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const readSite = (name) => readFile(new URL(`../site/${name}`, import.meta.url), 'utf8');
 const [html, css, ...modules] = await Promise.all([
@@ -11,4 +11,6 @@ const portable = html
   .replace('<script type="module" src="./app.mjs"></script>', () => `<script type="module">${javascript.replace(/<\/script/gi, '<\\/script')}</script>`)
   .replaceAll('href="./method.html"', 'href="https://luiscontrerasus-glitch.github.io/fieldpack/method.html"')
   .replace('class="brand" href="./"', 'class="brand" href="#"');
-await writeFile(new URL('../submission/fieldpack-app.html', import.meta.url), portable);
+const release = new URL('../redesign/', import.meta.url);
+await mkdir(release, { recursive: true });
+await writeFile(new URL('fieldpack-app.html', release), portable);
