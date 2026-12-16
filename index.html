@@ -13,7 +13,7 @@
   <a class="skip" href="#builder">Skip to packet builder</a>
   <header class="masthead"><div class="wrap top">
     <a class="brand" href="./"><span class="mark" aria-hidden="true">≋</span> Fieldpack</a>
-    <nav aria-label="Page"><a href="#builder">Build</a><a href="#method">Method</a></nav>
+    <nav aria-label="Page"><a href="#builder">Build</a><a class="research-link" href="./method.html">Method</a></nav>
     <span class="edition">Offline study studio</span>
   </div></header>
   <main class="wrap">
@@ -60,7 +60,7 @@
           </section>
           <section id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" hidden>
             <div class="preview-meta"><span id="preview-note"></span><button id="preview-reset" class="quiet-button" type="button">Reset preview</button></div>
-            <iframe id="preview" title="Interactive preview of exported study packet" sandbox="allow-scripts"></iframe>
+            <iframe id="preview" title="Interactive preview of exported study packet" sandbox="allow-scripts allow-downloads"></iframe>
           </section>
         </div>
       </div>
@@ -69,15 +69,37 @@
     <section class="method" id="method" aria-labelledby="method-title">
       <div><p class="eyebrow">How packing works</p><h2 id="method-title">Keep the path intact.</h2>
       <p>Fieldpack counts the actual bytes in the export. It keeps the required exercise and every prerequisite, then uses any remaining room to maximize curriculum priority. Equal scores favor the smaller file.</p></div>
-      <details id="compare"><summary>Compare packing methods</summary><p class="hint">Every method gets the same priorities, prerequisites and byte cap.</p><div id="comparison"></div><a href="https://github.com/luiscontrerasus-glitch/fieldpack/blob/main/submission/evaluation.md">Read the benchmark</a></details>
+      <details id="compare"><summary>Compare packing methods</summary><p class="hint">Every method gets the same priorities, prerequisites and byte cap.</p><div id="comparison"></div><a class="research-link" href="./method.html">Read the methodology and benchmark</a></details>
     </section>
   </main>
   <footer class="wrap foot"><span>Fieldpack · Ryze Hacks 2026</span><a href="https://github.com/luiscontrerasus-glitch/fieldpack">Source and evaluation ↗</a></footer>
   <dialog id="editor" aria-labelledby="editor-title">
     <form id="edit-form">
       <header><div><p class="eyebrow">Teacher tools</p><h2 id="editor-title">Customize curriculum</h2></div><button id="editor-close" class="quiet-button" type="button" aria-label="Close curriculum editor">×</button></header>
-      <p class="hint">Change lesson priorities and prerequisites. Your saved changes stay in this browser. The quiz content remains the same.</p>
+      <div class="library-tools" aria-label="Curriculum files">
+        <button id="new-unit" class="quiet-button" type="button">New curriculum</button>
+        <button id="copy-unit" class="quiet-button" type="button">Make editable copy</button>
+        <button id="save-unit" class="quiet-button" type="button">Export JSON</button>
+        <label class="quiet-button import-control" for="open-unit">Import JSON<input id="open-unit" type="file" accept=".json,application/json"></label>
+      </div>
+      <p id="editor-message" class="hint" role="status"></p>
+      <p id="editor-help" class="hint">Your edits stay in this browser. Export the curriculum to share an editable copy with another teacher.</p>
       <label for="edit-lesson">Lesson</label><select id="edit-lesson"></select>
+      <div id="author" hidden>
+        <label for="author-unit">Curriculum title</label><input id="author-unit" maxlength="90">
+        <div class="author-pair"><div><label for="author-title">Lesson title</label><input id="author-title" maxlength="90"></div><div><label for="author-group">Section</label><input id="author-group" maxlength="48"></div></div>
+        <label for="author-concept">Explanation</label><textarea id="author-concept" rows="2" maxlength="1200"></textarea>
+        <label for="author-example">Worked example</label><textarea id="author-example" rows="2" maxlength="2000"></textarea>
+        <label for="author-question">Practice question</label><textarea id="author-question" rows="2" maxlength="900"></textarea>
+        <label for="author-answer">Answer explanation</label><textarea id="author-answer" rows="2" maxlength="1400"></textarea>
+        <label class="inline-check"><input id="author-check" type="checkbox"> Add interactive answer choices</label>
+        <fieldset id="author-choices" hidden><legend>Answer choices</legend><div class="choices">
+          <div><label for="choice-a">Choice A</label><input id="choice-a" maxlength="160"></div>
+          <div><label for="choice-b">Choice B</label><input id="choice-b" maxlength="160"></div>
+          <div><label for="choice-c">Choice C</label><input id="choice-c" maxlength="160"></div>
+          <div><label for="correct">Correct choice</label><select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option></select></div>
+        </div></fieldset>
+      </div>
       <label for="priority">Priority points</label><input id="priority" type="number" min="1" max="99" step="1" required>
       <fieldset><legend>Direct prerequisites</legend><p class="hint">Choose earlier lessons. Their own prerequisites are included automatically.</p><div id="edit-deps"></div></fieldset>
       <div class="editor-actions"><button id="editor-reset" class="quiet-button" type="button">Restore lesson defaults</button><button class="primary" type="submit">Save lesson settings</button></div>

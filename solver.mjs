@@ -1,6 +1,8 @@
 import { lessons, scoreLesson } from './lessons.mjs';
 import { bytes, indexEntry, lessonHTML, packetHTML } from './packet.mjs';
 
+export class SearchLimitError extends Error {}
+
 export function createSolver(curriculum, title = 'Linear relationships') {
   const shellSize = bytes(packetHTML([], title));
   const closures = [];
@@ -55,6 +57,7 @@ export function createSolver(curriculum, title = 'Linear relationships') {
       const groups = new Map();
       const priority = scoreLesson(item, goal, multiplier);
       function add(state) {
+        if (transitions >= 140000) throw new SearchLimitError('This curriculum is too interconnected to optimize in the studio.');
         const signature = state.mask & liveAfter[index];
         if (!groups.has(signature)) groups.set(signature, []);
         groups.get(signature).push(state);

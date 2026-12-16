@@ -1,6 +1,7 @@
 import { curricula, scoreLesson } from './lessons.mjs';
+import { curriculumDocument, maxLessons, readCurriculum } from './curriculum.mjs';
 import { bytes, escapeHTML, packetHTML } from './packet.mjs';
-import { createSolver } from './solver.mjs';
+import { createSolver, SearchLimitError } from './solver.mjs';
 
 const get = (id) => document.getElementById(id);
 const curriculum = get('curriculum');
@@ -14,11 +15,24 @@ const editor = get('editor');
 const editLesson = get('edit-lesson');
 const tabs = [get('path-tab'), get('preview-tab')];
 const fmt = (value) => `${value.toLocaleString('en-US')} B`;
+const lessonCount = (count) => `${count} ${count === 1 ? 'lesson' : 'lessons'}`;
 const savedPlans = new Map();
 const storageKey = 'fieldpack-curriculum-v1';
+const libraryKey = 'fieldpack-teacher-library-v1';
+const catalog = { ...curricula };
+const authorFields = ['title', 'group', 'concept', 'example', 'question', 'answer'];
+const choiceFields = ['choice-a', 'choice-b', 'choice-c'];
+const isCustom = () => !Object.hasOwn(curricula, curriculum.value);
 let overrides;
 try { overrides = JSON.parse(localStorage.getItem(storageKey)) ?? {}; }
 catch { overrides = {}; }
+try {
+  const stored = JSON.parse(localStorage.getItem(libraryKey)) ?? {};
+  for (const [id, data] of Object.entries(stored)) {
+    if (!/^teacher-[a-f0-9-]+$/.test(id)) continue;
+    try { catalog[id] = readCurriculum(data); } catch { /* Ignore a damaged saved curriculum. */ }
+  }
+} catch { /* Browser storage is optional. */ }
 let unit;
 let solver;
 let packet;
@@ -27,6 +41,37 @@ let html = '';
 let currentLesson = '';
 let view = 0;
 let limit = 0;
+let searchLimited = false;
+
+function saveLibrary() {
+  const documents = Object.entries(catalog).filter(([id, item]) => !Object.hasOwn(curricula, id) && item.lessons.length)
+    .map(([id, item]) => [id, curriculumDocument(item.title, item.lessons)]);
+  try { localStorage.setItem(libraryKey, JSON.stringify(Object.fromEntries(documents))); return true; }
+  catch { return false; }
+}
+
+function putCurriculum(item, id = `teacher-${crypto.randomUUID()}`) {
+  catalog[id] = item;
+  refreshCurricula(id);
+  loadUnit();
+  return saveLibrary();
+}
+
+function refreshCurricula(id) {
+  options(curriculum, Object.entries(catalog).map(([key, { title }]) => [key, title]));
+  if (id) curriculum.value = id;
+}
+
+function downloadBlob(file, filename) {
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(file);
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 function options(select, entries) {
   select.replaceChildren(...entries.map(([id, name]) => new Option(name, id)));
@@ -46,19 +91,19 @@ function instructorLessons() {
 }
 
 function loadUnit() {
-  unit = curricula[curriculum.value];
+  unit = catalog[curriculum.value];
   solver = createSolver(instructorLessons(), unit.title);
   const plan = savedPlans.get(curriculum.value);
   options(goal, Object.entries(unit.goals));
   options(target, [['', 'No required exercise'], ...solver.items.map(({ id, title }) => [id, title])]);
   goal.value = plan?.goal ?? unit.defaultGoal;
-  target.value = plan?.target ?? unit.targets[goal.value] ?? '';
+  target.value = plan?.target ?? unit.targets[goal.value] ?? (isCustom() ? unit.lessons.at(-1)?.id ?? '' : '');
   limit = plan?.limit ?? solver.fullSize;
   if (!plan && target.value) limit = Math.min(solver.fullSize, Math.ceil((solver.minimumPacket(target.value, goal.value).size + 750) / 500) * 500);
   Object.assign(range, { min: 1, max: solver.fullSize, step: 1 });
   currentLesson = target.value;
   get('studio-title').textContent = unit.title;
-  get('unit-count').textContent = `${unit.label} · ${solver.items.length} lessons`;
+  get('unit-count').textContent = `${unit.label} · ${lessonCount(solver.items.length)}`;
   render();
 }
 
@@ -78,11 +123,13 @@ function selectLesson(id, focusDetail = false) {
     button.setAttribute('aria-current', String(button.dataset.lesson === id));
   });
   const predecessors = lesson.dependencies.map((at) => solver.items[at]);
-  const next = solver.items.filter((item) => item.prerequisites.includes(id) && (packet?.selected ?? minimum?.selected ?? []).includes(item));
-  get('lesson-detail').innerHTML = `<p class="eyebrow">${lesson.id === target.value ? 'Required exercise' : escapeHTML(lesson.unit)} · ${fmt(lesson.size)}</p>
+  const next = solver.items.filter((item) => item.prerequisites.includes(id));
+  const packed = packet?.selected.includes(lesson);
+  get('lesson-detail').innerHTML = `<p class="eyebrow">${lesson.id === target.value ? 'Required exercise' : escapeHTML(lesson.unit)} · ${fmt(lesson.size)}${packet && !packed ? ' · outside packet' : ''}</p>
     <h3 id="lesson-title" tabindex="-1">${escapeHTML(lesson.title)}</h3><p>${escapeHTML(lesson.concept)}</p>
-    <dl><dt>Learn first</dt><dd>${predecessors.length ? predecessors.map(edgeLink).join('') : 'No earlier lesson needed'}</dd>
-    ${next.length ? `<dt>Used by</dt><dd>${next.map(edgeLink).join('')}</dd>` : ''}</dl>
+    <dl class="dependency-map"><div><dt>Direct prerequisites</dt><dd>${predecessors.length ? predecessors.map(edgeLink).join('') : 'No earlier lesson needed'}</dd></div>
+    <div class="map-selected"><dt>Selected lesson</dt><dd>${escapeHTML(lesson.title)}</dd></div>
+    <div><dt>Direct dependents</dt><dd>${next.length ? next.map(edgeLink).join('') : 'No later lesson directly requires it'}</dd></div></dl>
     <p><strong>Worked example</strong> ${escapeHTML(lesson.example)}</p>`;
   if (focusDetail) get('lesson-title').focus();
 }
@@ -99,7 +146,7 @@ function renderComparison() {
   if (!get('compare').open) return;
   const output = get('comparison');
   if (!packet) {
-    output.textContent = 'The required path is over budget for every method.';
+    output.textContent = searchLimited ? 'Comparison unavailable for this curriculum graph.' : 'The required path is over budget for every method.';
     return;
   }
   const run = (method) => solver[method](limit, goal.value, target.value).score;
@@ -113,24 +160,30 @@ function render() {
   range.value = Math.min(limit, solver.fullSize);
   range.setAttribute('aria-valuetext', fmt(Math.min(limit, solver.fullSize)));
   minimum = solver.minimumPacket(target.value, goal.value);
-  packet = solver.optimize(limit, goal.value, target.value);
+  searchLimited = false;
+  try { packet = minimum.size <= limit ? solver.optimize(limit, goal.value, target.value) : null; }
+  catch (error) {
+    if (!(error instanceof SearchLimitError)) throw error;
+    searchLimited = true;
+    packet = null;
+  }
   html = packet?.selected.length ? packetHTML(packet.selected, unit.title) : '';
   const essential = target.value ? minimum.size : 0;
   const optional = packet ? packet.size - essential : 0;
   const percent = (value) => `${Math.min(100, value / limit * 100)}%`;
   get('packet-label').textContent = packet ? 'Packed file' : 'Minimum to fit';
   get('packet-bytes').textContent = fmt(packet?.size ?? minimum.size);
-  get('fit-label').textContent = packet ? (html ? 'Within cap' : 'No lessons fit') : 'Over budget';
+  get('fit-label').textContent = searchLimited ? 'Search limit' : packet ? (html ? 'Within cap' : 'No lessons fit') : 'Over budget';
   get('fit-label').classList.toggle('blocked', !html);
-  get('mobile-fit').textContent = packet
+  get('mobile-fit').textContent = searchLimited ? 'Split this curriculum into smaller units.' : packet
     ? `${fmt(packet.size)} packed · ${fmt(limit - packet.size)} free`
     : `${fmt(minimum.size)} needed · ${fmt(minimum.size - limit)} over cap`;
   get('essential-bar').style.width = percent(essential);
   get('extra-bar').style.width = percent(optional);
-  get('summary').innerHTML = packet
-    ? `${essential ? `<span><i></i>${fmt(essential)} required path</span>` : ''}${optional ? `<span><i class="optional-dot"></i>${fmt(optional)} ${essential ? 'extra lessons' : 'file including reader'}</span>` : ''}<span>${fmt(limit - packet.size)} free</span><span>${packet.selected.length} lessons · ${packet.score} priority points</span>`
+  get('summary').innerHTML = searchLimited ? 'This graph exceeds the studio’s search limit. Split it into smaller curricula.' : packet
+    ? `${essential ? `<span><i></i>${fmt(essential)} required path</span>` : ''}${optional ? `<span><i class="optional-dot"></i>${fmt(optional)} ${essential ? 'extra lessons' : 'file including reader'}</span>` : ''}<span>${fmt(limit - packet.size)} free</span><span>${lessonCount(packet.selected.length)} · ${packet.score} priority points</span>`
     : `<span>Cap ${fmt(limit)} · short by ${fmt(minimum.size - limit)}</span>`;
-  fit.hidden = !!packet;
+  fit.hidden = !!packet || searchLimited;
   fit.textContent = `Use minimum · ${fmt(minimum.size)}`;
   download.disabled = !html;
   get('download-status').textContent = '';
@@ -145,7 +198,9 @@ function render() {
   get('extra-label').textContent = `${extra.length} extra ${extra.length === 1 ? 'lesson' : 'lessons'} in this packet`;
   get('optional').innerHTML = extra.map(pathButton).join('');
   if (currentLesson) selectLesson(currentLesson);
-  else get('lesson-detail').innerHTML = '<h3 id="lesson-title">No lesson fits yet</h3><p>Raise the byte cap to add a lesson.</p>';
+  else get('lesson-detail').innerHTML = unit.lessons.length
+    ? '<h3 id="lesson-title">No lesson fits yet</h3><p>Raise the byte cap to add a lesson.</p>'
+    : '<h3 id="lesson-title">Add your first lesson</h3><p>Open the curriculum editor to write an explanation, worked example and practice exercise.</p>';
   if (view === 1) renderPreview();
   renderComparison();
   savedPlans.set(curriculum.value, { goal: goal.value, target: target.value, limit });
@@ -164,13 +219,41 @@ function showView(index, focus = false) {
 
 function showEditorLesson(restore = false) {
   const at = solver.items.findIndex(({ id }) => id === editLesson.value);
-  const lesson = restore ? unit.lessons[at] : solver.items[at];
+  const lesson = (restore ? unit.lessons[at] : solver.items[at]) ?? { value: 5, prerequisites: [] };
   get('priority').value = lesson.value;
-  get('edit-deps').innerHTML = solver.items.slice(0, at).map(({ id, title }) =>
+  get('author').hidden = !isCustom();
+  get('author-unit').value = unit.title;
+  for (const key of authorFields) {
+    const field = get(`author-${key}`);
+    field.value = lesson[key === 'group' ? 'unit' : key] ?? (key === 'group' ? 'Lesson' : '');
+    field.required = isCustom();
+  }
+  get('author-unit').required = isCustom();
+  get('author-check').checked = !!lesson.quiz;
+  choiceFields.forEach((id, index) => { get(id).value = lesson.quiz?.choices[index] ?? ''; });
+  get('correct').value = lesson.quiz?.correct ?? 0;
+  toggleChoices();
+  get('edit-deps').innerHTML = solver.items.slice(0, at < 0 ? solver.items.length : at).map(({ id, title }) =>
     `<label><input type="checkbox" value="${id}"${lesson.prerequisites.includes(id) ? ' checked' : ''}> ${escapeHTML(title)}</label>`).join('') || '<p class="hint">This is the first lesson in the unit.</p>';
+  get('editor-reset').hidden = isCustom();
 }
 
-options(curriculum, Object.entries(curricula).map(([id, { title }]) => [id, title]));
+function editOptions(selected = currentLesson || solver.items[0]?.id) {
+  const entries = solver.items.map(({ id, title }) => [id, title]);
+  if (isCustom() && entries.length < maxLessons) entries.push(['', '+ Add lesson']);
+  options(editLesson, entries);
+  editLesson.value = selected ?? '';
+  showEditorLesson();
+  get('save-unit').disabled = !entries.length || !solver.items.length;
+}
+
+function toggleChoices() {
+  const show = isCustom() && get('author-check').checked;
+  get('author-choices').hidden = !show;
+  for (const id of choiceFields) get(id).required = show;
+}
+
+refreshCurricula();
 curriculum.addEventListener('change', loadUnit);
 goal.addEventListener('change', () => {
   target.value = unit.targets[goal.value] ?? '';
@@ -206,31 +289,74 @@ download.addEventListener('click', () => {
     get('download-status').textContent = 'The file could not be verified. Adjust the cap and try again.';
     return;
   }
-  const link = document.createElement('a');
-  const url = URL.createObjectURL(file);
-  link.href = url;
-  link.download = `fieldpack-${curriculum.value}.html`;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  get('download-status').textContent = `Downloaded ${fmt(file.size)} · ${packet.selected.length} lessons.`;
+  downloadBlob(file, `fieldpack-${curriculum.value}.html`);
+  get('download-status').textContent = `Downloaded ${fmt(file.size)} · ${lessonCount(packet.selected.length)}.`;
 });
 get('teacher').addEventListener('click', () => {
-  options(editLesson, solver.items.map(({ id, title }) => [id, title]));
-  editLesson.value = currentLesson || solver.items[0].id;
-  showEditorLesson();
+  get('editor-message').textContent = '';
+  editOptions();
   editor.showModal();
 });
 editLesson.addEventListener('change', () => showEditorLesson());
 get('editor-close').addEventListener('click', () => editor.close());
 get('editor-reset').addEventListener('click', () => showEditorLesson(true));
+get('author-check').addEventListener('change', toggleChoices);
+get('new-unit').addEventListener('click', () => {
+  putCurriculum(readCurriculum(curriculumDocument('Untitled curriculum', []), true));
+  editOptions('');
+  get('editor-message').textContent = 'Name your curriculum and add its first lesson.';
+  get('author-unit').focus();
+});
+get('copy-unit').addEventListener('click', () => {
+  const copy = curriculumDocument(`${unit.title.slice(0, 84)} copy`, instructorLessons());
+  if (!copy.lessons.length) return;
+  putCurriculum(readCurriculum(copy));
+  editOptions();
+  get('editor-message').textContent = 'Editable copy created. You can add lessons or change the content.';
+});
+get('save-unit').addEventListener('click', () => {
+  const document = curriculumDocument(unit.title, instructorLessons());
+  downloadBlob(new Blob([JSON.stringify(document, null, 2)], { type: 'application/json' }), 'fieldpack-curriculum.json');
+  get('editor-message').textContent = 'Curriculum downloaded. Share this JSON with teachers and the HTML packet with students.';
+});
+get('open-unit').addEventListener('change', async ({ target: input }) => {
+  const file = input.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 300000) throw new Error('Choose a Fieldpack JSON file smaller than 300 kB.');
+    const item = readCurriculum(JSON.parse(await file.text()));
+    const saved = putCurriculum(item);
+    editOptions();
+    get('editor-message').textContent = saved ? `Imported ${lessonCount(item.lessons.length)}.` : 'Imported for this session. Export JSON to keep a copy.';
+  } catch (error) {
+    get('editor-message').textContent = error instanceof SyntaxError ? 'This file is not valid JSON.' : error.message;
+  } finally { input.value = ''; }
+});
 get('edit-form').addEventListener('submit', (event) => {
   event.preventDefault();
   const id = editLesson.value;
   const value = get('priority').valueAsNumber;
   const prerequisites = [...get('edit-deps').querySelectorAll(':checked')].map((input) => input.value);
   const original = unit.lessons.find((lesson) => lesson.id === id);
+  if (isCustom()) {
+    const content = Object.fromEntries(authorFields.map((key) => [key === 'group' ? 'unit' : key, get(`author-${key}`).value]));
+    const quiz = get('author-check').checked ? { choices: choiceFields.map((key) => get(key).value), correct: Number(get('correct').value) } : undefined;
+    const lesson = { id: id || `lesson-${crypto.randomUUID()}`, prerequisites, value, ...content, quiz,
+      table: original?.example === content.example ? original?.table : undefined };
+    const edited = original ? unit.lessons.map((item) => item.id === id ? lesson : item) : [...unit.lessons, lesson];
+    try {
+      const updated = readCurriculum(curriculumDocument(get('author-unit').value, edited));
+      if (!id) savedPlans.set(curriculum.value, { goal: 'balanced', target: lesson.id, limit: solver.fullSize });
+      const saved = putCurriculum(updated, curriculum.value);
+      if (!id) {
+        limit = solver.minimumPacket(lesson.id, 'balanced').size;
+        render();
+      }
+      editOptions(lesson.id);
+      get('editor-message').textContent = saved ? 'Lesson saved. Preview or export the packet when ready.' : 'Lesson applied for this session. Export JSON to keep a copy.';
+    } catch (error) { get('editor-message').textContent = error.message; }
+    return;
+  }
   overrides[curriculum.value] ??= {};
   const entries = overrides[curriculum.value];
   if (value === original.value && prerequisites.length === original.prerequisites.length && prerequisites.every((need) => original.prerequisites.includes(need))) delete entries[id];
