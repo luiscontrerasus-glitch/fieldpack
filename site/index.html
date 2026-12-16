@@ -14,21 +14,17 @@
   <a class="skip" href="#builder">Skip to packet builder</a>
   <header class="masthead"><div class="wrap top">
     <a class="brand" href="./"><svg class="brand-symbol" viewBox="0 0 36 36" aria-hidden="true"><path d="M4 8c5-1 9 0 14 3 5-3 9-4 14-3v20c-5-1-9 0-14 3-5-3-9-4-14-3z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M18 11v20M7 13c3-.3 5 .1 8 1.7M21 14.7c3-1.6 5-2 8-1.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> Fieldpack</a>
-    <nav aria-label="Page"><a class="research-link" href="./method.html">Guide &amp; research <span aria-hidden="true">↗</span></a></nav>
+    <nav class="main-nav" aria-label="Main navigation"><div class="views" role="tablist" aria-label="Workspace views"><button id="path-tab" role="tab" aria-selected="true" aria-controls="path-panel">Build</button><button id="preview-tab" role="tab" aria-selected="false" aria-controls="preview-panel" tabindex="-1">Preview</button></div><button id="curriculum-nav" type="button">Curriculum</button><a href="./method.html">About</a></nav>
   </div></header>
   <main id="builder" class="studio" aria-labelledby="studio-title" tabindex="-1">
     <header class="studio-head">
       <div class="document-title"><h1 id="studio-title">Linear relationships</h1><span id="unit-count"></span></div>
-      <div class="views" role="tablist" aria-label="Packet views">
-        <button id="path-tab" role="tab" aria-selected="true" aria-controls="path-panel">Learning path</button>
-        <button id="preview-tab" role="tab" aria-selected="false" aria-controls="preview-panel" tabindex="-1">Export preview</button>
-      </div>
     </header>
     <div class="layout">
       <aside class="controls" aria-label="Packet controls">
-        <div class="packet-heading"><span aria-hidden="true" class="packet-icon">↓</span><h2>Build packet</h2></div>
+        <div class="packet-heading"><h2>Export packet</h2></div>
         <details id="settings" class="settings" open>
-          <summary>Packet settings</summary>
+          <summary>Lesson options</summary>
           <div class="settings-fields">
             <label for="curriculum">Curriculum</label><select id="curriculum"></select>
             <label for="goal">Learning objective</label><select id="goal"></select>
@@ -37,7 +33,7 @@
           </div>
         </details>
         <section class="export-tools" aria-labelledby="export-title">
-          <h3 id="export-title">Size and export</h3>
+          <h3 id="export-title">Packet size</h3>
           <div class="budget-head"><label for="cap">File-size cap</label><div><input id="cap" type="number" min="1" max="1000000" step="1" aria-describedby="cap-help"><span id="cap-help">bytes</span></div></div>
           <input id="budget" type="range" aria-label="Adjust file-size cap">
           <div class="readout">
@@ -54,10 +50,10 @@
         <section id="path-panel" role="tabpanel" aria-labelledby="path-tab" tabindex="0">
           <div class="path-layout">
             <section class="path-list" aria-labelledby="path-title">
-              <header class="canvas-head"><div><h2 id="path-title">Required route</h2><p id="route-count" class="hint"></p></div>
+              <header class="canvas-head"><div><h2 id="path-title">Lessons</h2><p id="route-count" class="hint"></p></div>
                 <div class="view-switch" role="group" aria-label="Learning path display">
-                  <button id="map-mode" type="button" aria-pressed="true">Map</button>
-                  <button id="list-mode" type="button" aria-pressed="false">List</button>
+                  <button id="list-mode" type="button" aria-pressed="true">Lessons</button>
+                  <button id="map-mode" type="button" aria-pressed="false">Full map</button>
                 </div>
               </header>
               <div id="route-map" class="route-map" aria-label="Dependency map">
@@ -78,7 +74,7 @@
     </div>
   </main>
   <footer class="workspace-footer">
-    <details id="compare"><summary>Compare packing methods</summary><div id="comparison"></div><a class="research-link" href="./method.html">Benchmark methodology ↗</a></details>
+    <details id="compare"><summary>Advanced comparison</summary><div id="comparison"></div><a class="research-link" href="./method.html">How packet selection works</a></details>
     <a href="https://github.com/luiscontrerasus-glitch/fieldpack">Source code ↗</a>
   </footer>
   <dialog id="editor" aria-labelledby="editor-title">

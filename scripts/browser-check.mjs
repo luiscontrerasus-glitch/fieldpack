@@ -179,7 +179,7 @@ try {
   await send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
   const before = requests.length;
   await navigate(pathToFileURL(downloaded).href);
-  await until(() => evaluate("document.querySelector('article h2')?.textContent === 'Signed numbers'"));
+  await until(() => evaluate("document.querySelector('article h2')?.textContent === 'Signed numbers'")).catch(async error => { console.error({offlineURL:await evaluate("location.href"),offlineTitle:await evaluate("document.title"),offlineFirst:await evaluate("document.querySelector('article h2')?.textContent")}); throw error; });
   assert.equal(await evaluate('navigator.onLine'), false);
   await evaluate("document.querySelector('nav details').open = true; document.querySelector('a[href=\"#plans\"]').focus()");
   await key('Enter', 'Enter', 13);
@@ -220,6 +220,7 @@ try {
   await until(() => evaluate("document.querySelector('#summary')?.textContent.includes('priority points')"));
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   await screenshot('mobile');
+  await evaluate("document.querySelector('#map-mode').click()");
   await evaluate("document.querySelector('.map-node[data-lesson=rate]').click()");
   assert.equal(await evaluate('document.activeElement.textContent'), 'Calculate slope');
   await evaluate("document.querySelector('#back-to-route').click()");

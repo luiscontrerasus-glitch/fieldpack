@@ -42,7 +42,7 @@ let currentLesson = '';
 let view = 0;
 let limit = 0;
 let searchLimited = false;
-let graphView = true;
+let graphView = false;
 let graphRoute = [];
 let canvasRequest;
 
@@ -219,7 +219,7 @@ function selectLesson(id, focusDetail = false) {
   const packed = packet?.selected.includes(lesson);
   get('lesson-detail').innerHTML = `<button id="back-to-route" class="back-to-route" type="button">↑ Back to route</button><div class="inspector-meta"><span>${lesson.id === target.value ? 'Required exercise' : escapeHTML(lesson.unit)}${packet && !packed ? ' · outside packet' : ''}</span><span>${fmt(lesson.size)}</span></div>
     <h2 id="lesson-title" tabindex="-1">${escapeHTML(lesson.title)}</h2><div class="lesson-sheet"><div><p>${escapeHTML(lesson.concept)}</p>
-    <div class="worked-example"><h3>Worked example</h3><p>${escapeHTML(lesson.example)}</p></div></div>
+    <div class="worked-example"><h3>Worked example</h3><p>${escapeHTML(lesson.example)}</p>${lesson.id === 'plans' ? '<svg class="example-plot" viewBox="0 0 210 105" role="img" aria-label="Example plan costs meet after six lessons at 22 dollars"><path d="M22 8V85H198" fill="none" stroke="#8d988d"/><path d="M22 58L190 20" fill="none" stroke="#467451" stroke-width="2"/><path d="M22 74L190 18" fill="none" stroke="#727c72" stroke-width="2"/><circle cx="166" cy="25" r="3.5" fill="#467451"/><text x="105" y="12">6 lessons · $22</text><text x="26" y="52">A</text><text x="26" y="72">B</text><text x="19" y="99">0</text><text x="168" y="99">Lessons</text></svg>' : ''}</div></div>
     <div class="lesson-context"><div class="practice-prompt"><h3>Practice question</h3><p>${escapeHTML(lesson.question)}</p></div>
     <dl class="dependency-map"><div><dt>Requires</dt><dd>${predecessors.length ? predecessors.map(edgeLink).join('') : 'No prerequisites'}</dd></div>
     <div><dt>Used by</dt><dd>${next.length ? next.map(edgeLink).join('') : 'No direct dependents'}</dd></div></dl></div></div>`;
@@ -285,8 +285,8 @@ function render() {
   const route = target.value ? minimum.selected : packet?.selected ?? [];
   const extra = target.value ? (packet?.selected ?? []).filter((lesson) => !route.includes(lesson)) : [];
   if (![...route, ...extra].some(({ id }) => id === currentLesson)) currentLesson = target.value || route[0]?.id || '';
-  get('path-title').textContent = target.value ? 'Required route' : 'Packed lessons';
-  get('route-count').textContent = route.length ? `${lessonCount(route.length)} · prerequisites first` : '';
+  get('path-title').textContent = 'Lessons';
+  get('route-count').textContent = route.length ? `${lessonCount(route.length)} in this learning path` : '';
   get('steps').innerHTML = route.map(pathButton).join('');
   renderGraph(route);
   get('extras').hidden = !extra.length;
@@ -383,7 +383,7 @@ for (const mode of ['map-mode', 'list-mode']) get(mode).addEventListener('click'
 });
 new ResizeObserver(scheduleConnections).observe(get('route-map'));
 const compact = matchMedia('(max-width: 760px)');
-function settingsLayout() { get('settings').open = !compact.matches; }
+function settingsLayout() { get('settings').open = false; }
 compact.addEventListener('change', settingsLayout);
 settingsLayout();
 tabs.forEach((tab, index) => {
@@ -406,6 +406,7 @@ download.addEventListener('click', () => {
   downloadBlob(file, `fieldpack-${curriculum.value}.html`);
   get('download-status').textContent = `Downloaded ${fmt(file.size)} · ${lessonCount(packet.selected.length)}.`;
 });
+get('curriculum-nav').addEventListener('click', () => get('teacher').click());
 get('teacher').addEventListener('click', () => {
   get('editor-message').textContent = '';
   editOptions();

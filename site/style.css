@@ -316,3 +316,114 @@ dialog::backdrop { background: #22382c80 }
   .practice-prompt { margin-bottom: 16px }
   .back-to-route { color: var(--accent) }
 }
+
+:root {
+  --ink: #303630;
+  --muted: #626962;
+  --paper: #fff;
+  --ground: #fff;
+  --rail: #f5f7f4;
+  --line: #e4e8e3;
+  --edge: #bdc8bb;
+  --accent: #467451;
+  --accent-light: #edf4ec;
+  --olive: #467451;
+  font: 15px/1.5 Arial, Helvetica, sans-serif;
+  background: #fff;
+}
+body,button,input,select,textarea { font-family: Arial, Helvetica, sans-serif }
+h1,h2,h3 { font-family: Arial, Helvetica, sans-serif !important; font-weight: 600 !important; letter-spacing: -.015em !important }
+.eyebrow,.inspector-meta,.readout-head strong,.map-node small,.steps .step::before { font-family: Arial, Helvetica, sans-serif }
+.masthead { border-bottom: 1px solid var(--line) }
+.top { min-height: 60px }
+.brand { font-size: 1.16rem; font-weight: 650; letter-spacing: -.015em }
+.brand-symbol { width: 25px; height: 25px }
+.main-nav { display:flex; align-items:center; gap: 24px; margin-left:auto }
+.main-nav .views { display:contents }
+.main-nav button,.main-nav a { display:inline-flex; align-items:center; height:60px; min-height:0; margin:0; padding:0 2px; color:var(--muted); font-size:.9rem; font-weight:500; border:0; background:none; text-decoration:none; white-space:nowrap }
+.main-nav #path-tab { order: 0 }
+.main-nav #curriculum-nav { order: 1 }
+.main-nav #preview-tab { order: 2 }
+.main-nav a { order: 3 }
+.main-nav button[aria-selected=true] { color:var(--accent); box-shadow:inset 0 -2px var(--accent) }
+.main-nav button:hover,.main-nav a:hover { color:var(--accent) }
+.studio-head { padding:26px 0 18px; border-bottom:1px solid var(--line) }
+.document-title { padding:0 }
+.document-title h1 { font-size: 1.8rem; line-height:1.2 }
+.document-title span { margin-top:3px }
+.layout { grid-template-columns:minmax(0,1fr) 250px; gap:28px; margin-top:22px }
+.controls { border:1px solid var(--line); border-radius:4px; padding:18px; background:#fff }
+.packet-heading { margin-bottom:11px }
+.packet-heading h2 { font-size:1.08rem; font-weight:600 }
+.settings { border-block:1px solid var(--line) }
+.settings>summary { color:var(--muted); font-size:.84rem; font-weight:500 }
+.export-tools { padding-top:14px; border-top:0 }
+.export-tools h3 { font-size:.86rem; font-weight:600 }
+.budget-head { align-items:baseline }
+.budget-head input { width:73px; font-family:Arial,Helvetica,sans-serif }
+.readout { border-top:0; padding-top:4px }
+.readout-head strong { font-size:1.35rem; font-weight:600; letter-spacing:0 }
+.readout .eyebrow { font-size:.72rem; letter-spacing:0; text-transform:none }
+.meter-key span:nth-last-child(-n+2) { display:none }
+.download { justify-content:center; margin-top:16px; min-height:41px; background:var(--accent); border-radius:4px }
+.download span { display:none }
+.fit { margin-top:10px }
+.path-layout { display:grid; grid-template-columns:238px minmax(0,1fr); gap:30px }
+.path-list { min-width:0 }
+.canvas-head { align-items:start; border-bottom:1px solid var(--line); padding:0 0 9px }
+.canvas-head h2 { font-size:1.08rem }
+.canvas-head p { font-size:.78rem }
+.view-switch { border:0 }
+.view-switch button { font-size:.76rem; padding:0 4px; min-height:30px; white-space:nowrap; border-bottom:1px solid transparent }
+.view-switch button[aria-pressed=true] { border-bottom-color:var(--accent) }
+.steps { border:0; margin-top:4px }
+.step { border-bottom:0; border-radius:4px; min-height:41px; padding:6px 8px; font-size:.84rem }
+.steps .step::before { width:22px; font-size:.77rem; color:var(--muted) }
+.step[aria-current=true] { color:var(--accent); background:var(--accent-light); font-weight:600 }
+.extras { border-top:1px solid var(--line); margin-top:10px }
+.lesson-detail { border-top:0; padding:0 0 25px }
+.lesson-detail h2 { font-size:1.63rem; margin:5px 0 12px }
+.inspector-meta { font-size:.75rem; text-transform:none }
+.inspector-meta span:first-child { color:var(--muted); text-transform:none; letter-spacing:0 }
+.lesson-sheet { display:block }
+.lesson-detail p { font-size:.94rem; line-height:1.55 }
+.worked-example,.practice-prompt { background:none; border:0; padding:0; margin:22px 0 0 }
+.worked-example h3,.practice-prompt h3 { font-size:.86rem; margin-bottom:6px }
+.practice-prompt { padding-top:18px; border-top:1px solid var(--line) }
+.lesson-context { border:0 }
+.dependency-map { border-top:1px solid var(--line); margin-top:22px; padding-top:5px }
+.dependency-map>div { border:0; padding:5px 0 }
+.dependency-map dt { font-size:.77rem }
+.edge-link { display:inline; margin-right:10px }
+#preview { background:#fff }
+.workspace-footer { margin-top:22px }
+dialog header h2,.preset-context h3 { font-size:1.45rem }
+@media (max-width:1000px) and (min-width:761px) {
+ .layout { grid-template-columns:minmax(0,1fr) 220px; gap:16px }
+ .path-layout { grid-template-columns:190px minmax(0,1fr); gap:17px }
+}
+@media (max-width:760px) {
+ .wrap,.studio,.workspace-footer,.foot { width:calc(100% - 30px) }
+ .top { min-height:54px; align-items:center; flex-wrap:wrap; gap:0 }
+ .brand { font-size:1.05rem }
+ .main-nav { gap:15px; width:100%; justify-content:space-between }
+ .main-nav button,.main-nav a { height:38px; font-size:.84rem }
+ .studio-head { padding:17px 0 13px }
+ .document-title h1 { font-size:1.5rem }
+ .layout { margin-top:17px }
+ .settings { order:-1; margin:0 0 15px; padding:0 10px }
+ .path-layout { grid-template-columns:1fr; gap:15px }
+ .path-list { max-height:284px; overflow:auto; border-bottom:1px solid var(--line) }
+ .canvas-head { position:sticky; top:0; background:#fff; z-index:1 }
+ .step { min-height:37px }
+ .lesson-detail { padding:0 0 15px }
+ .lesson-detail h2 { font-size:1.45rem }
+ .lesson-sheet { display:block }
+ .lesson-context { padding:0 }
+ .back-to-route { display:none }
+ .export-tools { padding:16px; margin:16px 0; display:block }
+ .export-tools h3 { display:block }
+ .download { width:100% }
+}
+.example-plot { display:block; width: min(210px,100%); height:auto; margin:12px 0 0; overflow:visible }
+.example-plot text { fill:#626962; font:10px Arial,Helvetica,sans-serif }
