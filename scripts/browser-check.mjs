@@ -128,10 +128,12 @@ try {
   await key(' ', 'Space', 32);
   assert.equal(await evaluate('document.activeElement.textContent'), 'Solve by substitution');
   await evaluate("document.querySelector('#path-tab').focus()");
+  await evaluate("window.packetPreviewReady = new Promise(resolve => document.querySelector('#preview').addEventListener('load', () => resolve(true), { once: true })); true");
   await key('ArrowRight', 'ArrowRight', 39);
   assert.equal(await evaluate('document.activeElement.id'), 'preview-tab');
   const preview = await evaluate("document.querySelector('#preview').srcdoc");
   assert.equal(preview, packetHTML(minimum.selected));
+  await evaluate('window.packetPreviewReady');
   await screenshot('preview');
   await evaluate("document.querySelector('#download').focus()");
   assert.equal(await evaluate('document.activeElement.id'), 'download');
