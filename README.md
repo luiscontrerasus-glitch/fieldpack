@@ -10,10 +10,12 @@ Fieldpack creates a prerequisite-complete study packet under an exact file-size 
 
 1. Open **Edit curriculum**. Start a new curriculum, make an editable copy of a starter unit, or import the [classroom mural example](site/mural.json).
 2. Write the explanation, worked example, practice question, and answer explanation. Add three choices for immediate feedback. Set priorities and link earlier lessons as prerequisites.
-3. Require a lesson and enter the cap. Select a lesson in the numbered route to see its worked example, practice question, prerequisites, and dependents. Open **Full map** when you want to inspect the complete dependency graph. If the required path does not fit, apply its exact minimum.
+3. Require a lesson and enter the cap. Select a lesson in the numbered route to see its worked example, practice question, prerequisites, and dependents. On phones, use the lesson selector and previous/next controls. Open **Full map** when you want to inspect the complete dependency graph. If the required path does not fit, apply its exact minimum.
 4. Try the packet in **Preview**, then download the HTML for students. Share **Export JSON** with teachers who need the editable source. A curriculum import validates lesson IDs, answer choices, and prerequisite order before opening it.
 
 The mural example and **Compare plans** both show the exact minimum file size for the current reader. The two built-in units contain 29 lessons between them. [Sample offline packet](redesign/sample-offline-packet.html) · [Standalone workspace](redesign/fieldpack-app.html) · [Redesign screenshots](redesign)
+
+The studio now lets learners practice without leaving the lesson: multiple-choice questions give immediate feedback, while written answers can be compared with a worked answer and self-assessed. Completion marks last for the current studio session. The plan-cost graph and signed-number line respond to learner input. The downloaded packet retains its own offline practice and portable progress workflow.
 
 ## Student progress
 

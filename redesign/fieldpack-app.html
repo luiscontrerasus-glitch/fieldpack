@@ -541,6 +541,46 @@ dialog .content-fields { background:var(--paper) }
 .practice-note { display:block; margin-top:12px; color:#655d73; font-size:.78rem }
 .download:hover:not(:disabled) { transform:translateY(-1px) }
 @media(prefers-reduced-motion:reduce) { .brand-symbol,.download { transition:none } .brand:hover .brand-symbol,.download:hover:not(:disabled) { transform:none } }
+
+/* Practice is usable in the studio; the exported packet keeps its own offline checks. */
+.mobile-lesson-nav { display:none }
+.step.done::after,.map-node.done::after { content:"✓"; margin-left:auto; color:#315c42; font-weight:800 }
+.practice-form { margin-top:13px }
+.practice-form fieldset { border:0; padding:0; margin:0; min-width:0 }
+.practice-choice { display:flex; align-items:center; gap:9px; min-height:40px; margin-top:5px; padding:8px 10px; border:1px solid #d8d1e5; border-radius:8px; background:#fffefa; font-size:.85rem; cursor:pointer }
+.practice-choice:hover,.practice-choice.selected { border-color:#8a78ae; background:#ebe4f7 }
+.practice-choice input { accent-color:#665480; flex:none }
+.practice-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px }
+.practice-action,.practice-secondary,.visual-control button { min-height:35px; padding:7px 12px; border-radius:8px; font-size:.78rem; font-weight:700 }
+.practice-action { margin-top:10px; background:#51456d; color:white }
+.practice-actions .practice-action { margin-top:0 }
+.practice-action:hover { background:#403652 }
+.practice-secondary { border:1px solid #c8bddc; background:#fffefa; color:#51456d }
+.practice-secondary:hover { background:#e8e0f5 }
+.answer-label { display:block; margin-bottom:5px; color:#51456d; font-size:.78rem; font-weight:700 }
+#written-answer { width:100%; min-height:41px; padding:8px 10px; border:1px solid #c8bddc; border-radius:8px; background:#fffefa; font-size:.9rem }
+.practice-answer { margin-top:12px; padding-top:10px; border-top:1px solid #d8d1e5; font-size:.85rem }
+.practice-answer strong { display:block; margin-bottom:3px }
+.practice-feedback { display:block; margin-top:9px; padding:8px 10px; border-radius:7px; background:#f8eadd; color:#624b42; font-size:.82rem; font-weight:650 }
+.practice-feedback:empty { display:none }
+.practice-feedback.correct { background:#e2efe4; color:#28553a }
+.visual-control { display:flex; flex-wrap:wrap; align-items:center; gap:7px 13px; margin-top:8px; font-size:.79rem }
+.visual-control label { font-weight:700; color:#315c42 }
+.visual-control input[type=range] { width:min(230px,100%); min-height:24px; margin:0; accent-color:#315c42 }
+.visual-control output { flex-basis:100%; color:#365441; font-weight:650 }
+.visual-control button { background:#fffefa; border:1px solid #aec4aa; color:#315c42 }
+.visual-control button:hover { background:#e1ecd8 }
+@media(max-width:760px) {
+ .path-list { max-height:none; overflow:visible }
+ .mobile-lesson-nav { display:grid; grid-template-columns:38px minmax(0,1fr) 38px; gap:7px; margin-top:12px }
+ .mobile-lesson-nav button,.mobile-lesson-nav select { min-width:0; min-height:43px; border:1px solid var(--edge); border-radius:8px; background:#fffefa; color:var(--ink) }
+ .mobile-lesson-nav button { font-size:1.18rem; font-weight:700 }
+ .mobile-lesson-nav button:disabled { opacity:.4; cursor:default }
+ .mobile-lesson-nav select { width:100%; padding:0 9px; font-size:.88rem; font-weight:650 }
+ .path-list .steps,.path-list .extras { display:none }
+ .path-list .route-map { margin-top:11px }
+ .lesson-detail { margin-top:0 }
+}
 </style>
   <script type="module">const goals = {
   balanced: 'Whole unit',
@@ -892,6 +932,16 @@ let searchLimited = false;
 let graphView = false;
 let graphRoute = [];
 let canvasRequest;
+let mobileRoute = [];
+let planValue = 6;
+let numberSteps = 0;
+const practiceStates = new Map();
+
+function practiceStateFor(id) {
+  const key = `${curriculum.value}:${id}`;
+  if (!practiceStates.has(key)) practiceStates.set(key, { choice: -1, typed: '', status: '', revealed: false, done: false });
+  return practiceStates.get(key);
+}
 
 function drawConnections() {
   const graph = get('route-map');
@@ -974,7 +1024,7 @@ function renderGraph(route) {
   }
   get('map-nodes').classList.toggle('across', rows.length > 1 && rows.length <= 6);
   get('map-nodes').innerHTML = rows.map((row) => `<div class="map-row">${row.map((lesson) =>
-    `<button class="map-node${lesson.id === target.value ? ' target' : ''}" type="button" data-lesson="${lesson.id}" aria-controls="lesson-detail" aria-current="${lesson.id === currentLesson}"><span>${escapeHTML(lesson.title)}</span>${lesson.id === target.value ? '<small>Required exercise</small>' : ''}</button>`).join('')}</div>`).join('');
+    `<button class="map-node${lesson.id === target.value ? ' target' : ''}${practiceStateFor(lesson.id).done ? ' done' : ''}" type="button" data-lesson="${lesson.id}" aria-controls="lesson-detail" aria-current="${lesson.id === currentLesson}"><span>${escapeHTML(lesson.title)}</span>${lesson.id === target.value ? '<small>Required exercise</small>' : ''}</button>`).join('')}</div>`).join('');
   get('route-map').hidden = !route.length || !graphView;
   get('steps').hidden = !route.length || graphView;
   get('map-mode').setAttribute('aria-pressed', String(graphView));
@@ -1047,7 +1097,7 @@ function loadUnit() {
 }
 
 function pathButton(lesson) {
-  return `<li><button class="step${lesson.id === target.value ? ' target' : ''}" type="button" data-lesson="${lesson.id}" aria-current="${lesson.id === currentLesson}">${escapeHTML(lesson.title)}${lesson.id === target.value ? ' <span class="sr-only">(required exercise)</span>' : ''}</button></li>`;
+  return `<li><button class="step${lesson.id === target.value ? ' target' : ''}${practiceStateFor(lesson.id).done ? ' done' : ''}" type="button" data-lesson="${lesson.id}" aria-current="${lesson.id === currentLesson}">${escapeHTML(lesson.title)}</button></li>`;
 }
 
 function edgeLink(lesson) {
@@ -1055,16 +1105,55 @@ function edgeLink(lesson) {
 }
 
 function lessonIllustration(id) {
-  if (id === 'plans') return `<svg class="lesson-illustration" viewBox="0 0 340 155" role="img" aria-label="Plan A and Plan B both cost 22 dollars after six lessons">
+  if (curriculum.value === 'algebra' && id === 'plans') return `<div class="plan-playground"><svg class="lesson-illustration" viewBox="0 0 340 155" role="img" aria-label="Graph of the costs of Plan A and Plan B from zero to eight lessons">
     <path d="M42 20V132H310" fill="none" stroke="#98aa9a" stroke-width="1.5"/><path d="M42 97L306 41" fill="none" stroke="#315c42" stroke-width="3" stroke-linecap="round"/><path d="M42 118L306 34" fill="none" stroke="#9b718b" stroke-width="3" stroke-linecap="round"/>
-    <path d="M240 55V132" stroke="#9aab9b" stroke-dasharray="3 4"/><circle cx="240" cy="55" r="5" fill="#fdfcf8" stroke="#315c42" stroke-width="3"/>
-    <text x="51" y="89">A</text><text x="51" y="114">B</text><text x="231" y="148">6 lessons</text><text x="249" y="50">$22</text><text x="20" y="136">0</text></svg>`;
-  if (id === 'integers') return `<svg class="lesson-illustration" viewBox="0 0 340 105" role="img" aria-label="Number line showing five steps right from negative three to positive two">
+    <path data-plan-guide d="M240 55V132" stroke="#9aab9b" stroke-dasharray="3 4"/><circle data-plan-a cx="240" cy="55" r="5" fill="#fffefa" stroke="#315c42" stroke-width="3"/><circle data-plan-b cx="240" cy="55" r="3" fill="#9b718b"/>
+    <text x="51" y="89">A</text><text x="51" y="114">B</text><text x="20" y="146">0</text><text x="287" y="146">8 lessons</text></svg>
+    <div class="visual-control"><label for="plan-slider">Explore lesson count</label><input id="plan-slider" type="range" min="0" max="8" value="${planValue}"><output id="plan-output" aria-live="polite"></output></div></div>`;
+  if (curriculum.value === 'algebra' && id === 'integers') return `<div class="number-playground"><svg class="lesson-illustration" viewBox="0 0 340 105" role="img" aria-label="Number line from negative four to positive three">
     <path d="M25 56H315" stroke="#98aa9a" stroke-width="2"/>${Array.from({ length: 8 }, (_, n) => `<path d="M${37 + n * 38} 50v12" stroke="#98aa9a"/><text x="${32 + n * 38}" y="83">${n - 4}</text>`).join('')}
-    <path d="M75 44Q170 -10 265 44" fill="none" stroke="#315c42" stroke-width="3" stroke-linecap="round"/><path d="M258 36l7 8-11 4" fill="none" stroke="#315c42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="75" cy="56" r="5" fill="#9b718b"/><circle cx="265" cy="56" r="5" fill="#315c42"/><text x="148" y="21">+5 steps</text></svg>`;
-  if (id === 'fractions') return `<svg class="lesson-illustration fraction-illustration" viewBox="0 0 340 112" role="img" aria-label="Two thirds and eight twelfths cover the same portion">
+    <path d="M75 44Q170 -10 265 44" fill="none" stroke="#315c42" stroke-width="3" stroke-linecap="round"/><path d="M258 36l7 8-11 4" fill="none" stroke="#315c42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="75" cy="56" r="5" fill="#9b718b"/><circle data-number-marker cx="75" cy="56" r="6" fill="#fffefa" stroke="#315c42" stroke-width="3"/><text x="148" y="21">+5 steps</text></svg>
+    <div class="visual-control"><button type="button" data-number-step>Move one step right</button><output data-number-output aria-live="polite"></output></div></div>`;
+  if (curriculum.value === 'proportion' && id === 'fractions') return `<svg class="lesson-illustration fraction-illustration" viewBox="0 0 340 112" role="img" aria-label="Two thirds and eight twelfths cover the same portion">
     <text x="10" y="36">2/3</text><text x="10" y="87">8/12</text>${Array.from({ length: 3 }, (_, n) => `<rect x="${60 + n * 86}" y="12" width="80" height="34" rx="5" fill="${n < 2 ? '#cce4bc' : '#fffefa'}" stroke="#83a28a"/>`).join('')}${Array.from({ length: 12 }, (_, n) => `<rect x="${60 + n * 21.5}" y="63" width="18.5" height="34" rx="3" fill="${n < 8 ? '#cce4bc' : '#fffefa'}" stroke="#83a28a"/>`).join('')}</svg>`;
   return '';
+}
+
+function updateVisual() {
+  const slider = get('plan-slider');
+  if (slider) {
+    const a = 10 + 2 * planValue;
+    const b = 4 + 3 * planValue;
+    const x = 42 + 33 * planValue;
+    const ay = 132 - 3.5 * a;
+    const by = 132 - 3.5 * b;
+    slider.value = planValue;
+    get('plan-output').textContent = `${planValue} ${planValue === 1 ? 'lesson' : 'lessons'}: A $${a}, B $${b}. ${a === b ? 'Same cost.' : a < b ? 'A costs less.' : 'B costs less.'}`;
+    get('lesson-detail').querySelector('[data-plan-guide]').setAttribute('d', `M${x} ${Math.min(ay, by)}V132`);
+    for (const [name, y] of [['a', ay], ['b', by]]) {
+      const marker = get('lesson-detail').querySelector(`[data-plan-${name}]`);
+      marker.setAttribute('cx', x);
+      marker.setAttribute('cy', y);
+    }
+  }
+  const marker = get('lesson-detail').querySelector('[data-number-marker]');
+  if (marker) {
+    marker.setAttribute('cx', 75 + 38 * numberSteps);
+    get('lesson-detail').querySelector('[data-number-output]').textContent = numberSteps
+      ? `−3 + ${numberSteps} = ${numberSteps - 3}` : 'Start at −3.';
+    get('lesson-detail').querySelector('[data-number-step]').textContent = numberSteps === 5 ? 'Start again' : 'Move one step right';
+  }
+}
+
+function practiceMarkup(lesson) {
+  const state = practiceStateFor(lesson.id);
+  const explanation = escapeHTML(lesson.answer);
+  if (lesson.quiz) return `<form class="practice-form" data-practice="choice"><fieldset><legend class="sr-only">Choose an answer</legend>${lesson.quiz.choices.map((choice, index) =>
+    `<label class="practice-choice${state.choice === index ? ' selected' : ''}"><input type="radio" name="studio-answer" value="${index}"${state.choice === index ? ' checked' : ''}><span>${escapeHTML(choice)}</span></label>`).join('')}</fieldset>
+    <div class="practice-actions"><button class="practice-action" type="submit">Check answer</button>${state.status === 'retry' ? '<button class="practice-secondary" type="button" data-reveal>Show explanation</button>' : ''}</div>
+    <output class="practice-feedback ${state.status}" tabindex="-1" aria-live="polite">${state.status === 'correct' ? `Correct! ${explanation}` : state.status === 'retry' ? 'Not quite. Try another answer.' : state.status === 'empty' ? 'Choose an answer first.' : ''}</output>${state.revealed && state.status !== 'correct' ? `<p class="practice-answer">${explanation}</p>` : ''}</form>`;
+  return `<form class="practice-form" data-practice="written"><label class="answer-label" for="written-answer">Your answer</label><input id="written-answer" type="text" autocomplete="off" required value="${escapeHTML(state.typed)}" placeholder="Work it out here"><button class="practice-action" type="submit">Compare answer</button>
+    ${state.revealed ? `<div class="practice-answer"><strong>Worked answer</strong><p>${explanation}</p><div class="practice-actions"><button class="practice-secondary" type="button" data-self="done">I got it</button><button class="practice-secondary" type="button" data-self="retry">Try again</button></div></div>` : ''}<output class="practice-feedback ${state.done ? 'correct' : ''}" tabindex="-1" aria-live="polite">${state.done ? 'Nice work. Practice complete.' : state.revealed ? 'Compare your answer with the worked answer.' : ''}</output></form>`;
 }
 
 function selectLesson(id, focusDetail = false) {
@@ -1072,17 +1161,27 @@ function selectLesson(id, focusDetail = false) {
   if (!lesson) return;
   currentLesson = id;
   get('path-panel').querySelectorAll('.step,.map-node').forEach((button) => {
+    const item = solver.items.find((entry) => entry.id === button.dataset.lesson);
+    const done = practiceStateFor(button.dataset.lesson).done;
     button.setAttribute('aria-current', String(button.dataset.lesson === id));
+    button.classList.toggle('done', done);
+    button.setAttribute('aria-label', `${item.title}${item.id === target.value ? ', required exercise' : ''}${done ? ', practice complete' : ''}`);
   });
+  for (const [index, item] of mobileRoute.entries()) get('mobile-lesson').options[index].textContent = `${index + 1}. ${item.title}${practiceStateFor(item.id).done ? ' ✓' : ''}`;
+  const at = mobileRoute.findIndex((item) => item.id === id);
+  get('mobile-lesson').value = id;
+  get('lesson-prev').disabled = at <= 0;
+  get('lesson-next').disabled = at < 0 || at >= mobileRoute.length - 1;
   const predecessors = lesson.dependencies.map((at) => solver.items[at]);
   const next = solver.items.filter((item) => item.prerequisites.includes(id));
   const packed = packet?.selected.includes(lesson);
   get('lesson-detail').innerHTML = `<button id="back-to-route" class="back-to-route" type="button">↑ Back to route</button><div class="inspector-meta"><span>${lesson.id === target.value ? 'Required exercise' : escapeHTML(lesson.unit)}${packet && !packed ? ' · outside packet' : ''}</span><span>${fmt(lesson.size)}</span></div>
     <h2 id="lesson-title" tabindex="-1">${escapeHTML(lesson.title)}</h2><div class="lesson-sheet"><div><p>${escapeHTML(lesson.concept)}</p>
     <div class="worked-example"><h3>See it worked out</h3><p>${escapeHTML(lesson.example)}</p>${lessonIllustration(lesson.id)}</div></div>
-    <div class="lesson-context"><div class="practice-prompt"><h3>Try one yourself</h3><p>${escapeHTML(lesson.question)}</p><span class="practice-note">${packed ? 'Open Preview for the answer and feedback.' : 'Add this lesson to the packet to try it.'}</span></div>
+    <div class="lesson-context"><div class="practice-prompt"><h3>Try one yourself</h3><p>${escapeHTML(lesson.question)}</p>${practiceMarkup(lesson)}</div>
     <dl class="dependency-map"><div><dt>Requires</dt><dd>${predecessors.length ? predecessors.map(edgeLink).join('') : 'No prerequisites'}</dd></div>
     <div><dt>Used by</dt><dd>${next.length ? next.map(edgeLink).join('') : 'No direct dependents'}</dd></div></dl></div></div>`;
+  updateVisual();
   if (focusDetail) {
     if (matchMedia('(max-width: 760px)').matches) get('lesson-detail').scrollIntoView({ block: 'start' });
     get('lesson-title').focus({ preventScroll: matchMedia('(max-width: 760px)').matches });
@@ -1144,6 +1243,9 @@ function render() {
 
   const route = target.value ? minimum.selected : packet?.selected ?? [];
   const extra = target.value ? (packet?.selected ?? []).filter((lesson) => !route.includes(lesson)) : [];
+  mobileRoute = [...route, ...extra];
+  options(get('mobile-lesson'), mobileRoute.map((lesson, at) => [lesson.id, `${at + 1}. ${lesson.title}${practiceStateFor(lesson.id).done ? ' ✓' : ''}`]));
+  get('mobile-lesson-nav').hidden = !mobileRoute.length;
   if (![...route, ...extra].some(({ id }) => id === currentLesson)) currentLesson = target.value || route[0]?.id || '';
   get('path-title').textContent = 'Lessons';
   get('route-count').textContent = route.length ? `${lessonCount(route.length)} in this learning path` : '';
@@ -1230,12 +1332,71 @@ fit.addEventListener('click', () => { limit = minimum.size; render(); cap.focus(
 get('path-panel').addEventListener('click', (event) => {
   if (event.target.id === 'back-to-route') {
     get('path-title').scrollIntoView({ block: 'start' });
-    const container = get(graphView ? 'map-nodes' : 'steps');
-    (container.querySelector('[aria-current=true]') || get(graphView ? 'map-mode' : 'list-mode')).focus({ preventScroll: true });
+    if (matchMedia('(max-width:760px)').matches && !graphView) get('mobile-lesson').focus({ preventScroll: true });
+    else {
+      const container = get(graphView ? 'map-nodes' : 'steps');
+      (container.querySelector('[aria-current=true]') || get(graphView ? 'map-mode' : 'list-mode')).focus({ preventScroll: true });
+    }
     return;
   }
   const button = event.target.closest('button[data-lesson]');
   if (button) selectLesson(button.dataset.lesson, button.classList.contains('edge-link') || matchMedia('(max-width: 760px)').matches);
+});
+get('mobile-lesson').addEventListener('change', (event) => selectLesson(event.target.value));
+for (const [id, offset] of [['lesson-prev', -1], ['lesson-next', 1]]) get(id).addEventListener('click', () => {
+  const at = mobileRoute.findIndex((lesson) => lesson.id === currentLesson) + offset;
+  if (mobileRoute[at]) selectLesson(mobileRoute[at].id);
+});
+get('lesson-detail').addEventListener('input', (event) => {
+  if (event.target.id === 'plan-slider') { planValue = event.target.valueAsNumber; updateVisual(); }
+  if (event.target.id === 'written-answer') practiceStateFor(currentLesson).typed = event.target.value;
+});
+get('lesson-detail').addEventListener('change', (event) => {
+  if (event.target.name !== 'studio-answer') return;
+  const state = practiceStateFor(currentLesson);
+  state.choice = Number(event.target.value);
+  state.status = '';
+  state.revealed = false;
+  const form = event.target.closest('.practice-form');
+  form.querySelectorAll('.practice-choice').forEach((label) => label.classList.toggle('selected', label.contains(event.target)));
+  form.querySelector('.practice-feedback').textContent = '';
+  form.querySelector('[data-reveal]')?.remove();
+  form.querySelector('.practice-answer')?.remove();
+});
+get('lesson-detail').addEventListener('submit', (event) => {
+  const form = event.target.closest('.practice-form');
+  if (!form) return;
+  event.preventDefault();
+  const lesson = solver.items.find((item) => item.id === currentLesson);
+  const state = practiceStateFor(currentLesson);
+  if (form.dataset.practice === 'choice') {
+    state.choice = Number(form.querySelector('input:checked')?.value ?? -1);
+    state.status = state.choice < 0 ? 'empty' : state.choice === lesson.quiz.correct ? 'correct' : 'retry';
+    if (state.status === 'correct') state.done = true;
+  } else {
+    state.typed = form.querySelector('#written-answer').value;
+    state.revealed = true;
+  }
+  selectLesson(currentLesson);
+  get('lesson-detail').querySelector('.practice-feedback').focus({ preventScroll: true });
+});
+get('lesson-detail').addEventListener('click', (event) => {
+  if (event.target.matches('[data-number-step]')) {
+    numberSteps = numberSteps === 5 ? 0 : numberSteps + 1;
+    updateVisual();
+  }
+  if (event.target.matches('[data-reveal]')) {
+    practiceStateFor(currentLesson).revealed = true;
+    selectLesson(currentLesson);
+  }
+  if (event.target.matches('[data-self]')) {
+    const state = practiceStateFor(currentLesson);
+    state.done = event.target.dataset.self === 'done';
+    state.revealed = state.done;
+    if (!state.done) state.typed = '';
+    selectLesson(currentLesson);
+    if (!state.done) get('written-answer').focus();
+  }
 });
 for (const mode of ['map-mode', 'list-mode']) get(mode).addEventListener('click', () => {
   graphView = mode === 'map-mode';
@@ -1394,6 +1555,11 @@ loadUnit();
                   <button id="map-mode" type="button" aria-pressed="false">Full map</button>
                 </div>
               </header>
+              <div id="mobile-lesson-nav" class="mobile-lesson-nav" aria-label="Browse lessons">
+                <button id="lesson-prev" type="button" aria-label="Previous lesson">←</button>
+                <label class="sr-only" for="mobile-lesson">Choose a lesson</label><select id="mobile-lesson" aria-label="Choose a lesson"></select>
+                <button id="lesson-next" type="button" aria-label="Next lesson">→</button>
+              </div>
               <div id="route-map" class="route-map" aria-label="Dependency map">
                 <canvas id="connections" aria-hidden="true"></canvas>
                 <div id="map-nodes"></div>

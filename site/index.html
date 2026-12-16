@@ -56,6 +56,11 @@
                   <button id="map-mode" type="button" aria-pressed="false">Full map</button>
                 </div>
               </header>
+              <div id="mobile-lesson-nav" class="mobile-lesson-nav" aria-label="Browse lessons">
+                <button id="lesson-prev" type="button" aria-label="Previous lesson">←</button>
+                <label class="sr-only" for="mobile-lesson">Choose a lesson</label><select id="mobile-lesson" aria-label="Choose a lesson"></select>
+                <button id="lesson-next" type="button" aria-label="Next lesson">→</button>
+              </div>
               <div id="route-map" class="route-map" aria-label="Dependency map">
                 <canvas id="connections" aria-hidden="true"></canvas>
                 <div id="map-nodes"></div>

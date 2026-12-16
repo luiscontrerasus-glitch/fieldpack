@@ -30,7 +30,7 @@ const origin = process.env.FIELDPACK_URL ?? (process.argv.includes('--local-file
   : `http://127.0.0.1:${server.address().port}/`);
 const verifyOnly = process.argv.includes('--verify-only');
 const captures = new URL('../redesign/', import.meta.url);
-const captureNames = new Set(['studio', 'budget', 'preview', 'author', 'offline', 'mobile', 'mobile-lesson', 'mobile-practice']);
+const captureNames = new Set(['studio', 'studio-practice', 'number-line', 'written-feedback', 'budget', 'preview', 'author', 'offline', 'mobile', 'mobile-lesson', 'mobile-practice', 'mobile-feedback']);
 if (!verifyOnly) await mkdir(captures, { recursive: true });
 const browser = spawn(edge, ['--headless=new', '--disable-gpu', '--remote-debugging-port=0', '--no-first-run', '--no-proxy-server', `--user-data-dir=${join(temporary, 'profile')}`, origin], { windowsHide: true, stdio: 'ignore' });
 
@@ -114,6 +114,24 @@ try {
   assert.equal(await evaluate('document.activeElement.className'), 'skip');
   await key('Enter', 'Enter', 13);
   assert.equal(await evaluate('location.hash'), '#builder');
+  await evaluate("document.querySelector('.practice-choice input[value=\"0\"]').click();document.querySelector('.practice-action').click()");
+  assert.match(await evaluate("document.querySelector('.practice-feedback').textContent"), /Not quite/);
+  await evaluate("document.querySelector('.practice-choice input[value=\"1\"]').click();document.querySelector('.practice-action').click()");
+  assert.match(await evaluate("document.querySelector('.practice-feedback').textContent"), /Correct/);
+  assert.equal(await evaluate("document.querySelector('.step[data-lesson=\"plans\"]').classList.contains('done')"), true);
+  await evaluate("document.querySelector('#plan-slider').value='8';document.querySelector('#plan-slider').dispatchEvent(new Event('input',{bubbles:true}))");
+  assert.match(await evaluate("document.querySelector('#plan-output').textContent"), /A costs less/);
+  await evaluate("document.querySelector('.practice-prompt').scrollIntoView({block:'center'})");
+  await screenshot('studio-practice');
+  await evaluate("document.querySelector('.step[data-lesson=\"integers\"]').click();for(let n=0;n<5;n++)document.querySelector('[data-number-step]').click()");
+  assert.equal(await evaluate("document.querySelector('[data-number-output]').textContent"), '−3 + 5 = 2');
+  await evaluate("document.querySelector('#lesson-detail').scrollIntoView({block:'start'})");
+  await screenshot('number-line');
+  await evaluate("document.querySelector('#written-answer').value='7';document.querySelector('#written-answer').dispatchEvent(new Event('input',{bubbles:true}));document.querySelector('.practice-action').click()");
+  await screenshot('written-feedback');
+  await evaluate("document.querySelector('[data-self=done]').click()");
+  assert.equal(await evaluate("document.querySelector('.step[data-lesson=\"integers\"]').classList.contains('done')"), true);
+  await evaluate("document.querySelector('.step[data-lesson=\"plans\"]').click()");
   const minimum = minimumPacket('plans', 'systems');
   await evaluate("document.querySelector('#cap').value = '3500'; document.querySelector('#cap').dispatchEvent(new Event('change'))");
   assert.match(await evaluate("document.querySelector('#summary').textContent"), /3,500 B/);
@@ -220,6 +238,13 @@ try {
   await until(() => evaluate("document.querySelector('#summary')?.textContent.includes('priority points')"));
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   await screenshot('mobile');
+  assert.equal(await evaluate("getComputedStyle(document.querySelector('#steps')).display"), 'none');
+  await evaluate("document.querySelector('#lesson-prev').click()");
+  assert.equal(await evaluate("document.querySelector('#mobile-lesson').value"), 'substitute');
+  await evaluate("document.querySelector('#lesson-next').click()");
+  assert.equal(await evaluate("document.querySelector('#mobile-lesson').value"), 'plans');
+  await evaluate("document.querySelector('.practice-choice input[value=\"1\"]').click();document.querySelector('.practice-action').click();document.querySelector('.practice-prompt').scrollIntoView({block:'center'})");
+  await screenshot('mobile-feedback');
   await evaluate("document.querySelector('#lesson-detail').scrollIntoView({block:'start'})");
   await screenshot('mobile-lesson');
   await evaluate("document.querySelector('.practice-prompt').scrollIntoView({block:'center'})");
@@ -237,7 +262,7 @@ try {
   await viewport(320, 720, true);
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   assert.deepEqual(errors, []);
-  console.log('Edge passed: responsive studio, keyboard path, exact preview/export, authoring and JSON round trip, offline feedback, progress export and restore.');
+  console.log('Edge passed: direct practice, interactive math visuals, mobile lesson navigation, exact preview/export, authoring, offline feedback, and portable progress.');
 } finally {
   socket?.close();
   server.close();
