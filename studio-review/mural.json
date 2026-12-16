@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "title": "Paint a classroom mural",
+  "lessons": [
+    {
+      "id": "area",
+      "unit": "Measure",
+      "title": "Find rectangular area",
+      "prerequisites": [],
+      "value": 4,
+      "concept": "Multiply the width by the height. When both lengths are in meters, the area is in square meters.",
+      "example": "A wall 5 meters wide and 3 meters high has an area of 15 square meters.",
+      "question": "How many square meters are in a rectangle 4 meters wide and 2 meters high?",
+      "answer": "8 square meters. Multiply 4 by 2.",
+      "quiz": { "choices": ["6 square meters", "8 square meters", "12 square meters"], "correct": 1 }
+    },
+    {
+      "id": "coverage",
+      "unit": "Estimate",
+      "title": "Convert area to liters of paint",
+      "prerequisites": ["area"],
+      "value": 6,
+      "concept": "Divide the area you need to paint by the area one liter will cover. Assume the coverage is for one coat.",
+      "example": "At 5 square meters per liter, a 20-square-meter wall needs 20 ? 5 = 4 liters for one coat.",
+      "question": "How much paint covers 18 square meters at 6 square meters per liter?",
+      "answer": "3 liters. Divide 18 by 6.",
+      "quiz": { "choices": ["2 liters", "3 liters", "4 liters"], "correct": 1 }
+    },
+    {
+      "id": "purchase",
+      "unit": "Plan",
+      "title": "Choose enough whole-liter cans",
+      "prerequisites": ["coverage"],
+      "value": 9,
+      "concept": "If stores only sell whole liters, round a fractional paint estimate up. Rounding down leaves part of the wall uncovered.",
+      "example": "A wall that needs 3.2 liters requires four one-liter cans. Three cans cover only 3 liters.",
+      "question": "A mural covers 22 square meters and one liter covers 5 square meters. How many one-liter cans are needed?",
+      "answer": "Five cans. The estimate is 22 ? 5 = 4.4 liters, and rounding up gives five.",
+      "quiz": { "choices": ["4 cans", "5 cans", "6 cans"], "correct": 1 }
+    }
+  ]
+}
