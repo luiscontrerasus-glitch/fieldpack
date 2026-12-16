@@ -1,40 +1,37 @@
 # Fieldpack
 
-**Tagline:** Build a complete study packet that fits your byte cap and works offline.
+**Tagline:** Author a complete study packet that fits your byte cap and works offline.
 
 **Category:** Accessible Education.
 
 ## Inspiration
 
-An assignment can reach a student while its explanations and answer checks remain behind links. Fieldpack lets an educator prepare one small file with the worked examples, practice and prerequisites a student will need after the connection drops.
+An assignment can reach a student while its explanations and answer checks remain behind links. Fieldpack lets a teacher build one portable file with practice, feedback and the earlier lessons a student will need after the connection drops.
 
 ## What it does
 
-Build a packet from 29 lessons across Linear relationships and Ratios and percents. Select an objective, require any exercise, and enter an exact file-size cap. Fieldpack shows how many bytes the required route takes, how many are used for extra lessons, and how much room is left. If the cap is too low, it gives you the exact minimum.
+Start a new curriculum, make an editable copy, or import a shared Fieldpack JSON file. Write the explanation, worked example, practice question, and answer explanation. Add an optional three-choice exercise and connect earlier lessons as prerequisites. Teachers share the editable source as JSON and give students one HTML file.
 
-Follow the prerequisite links to explore why earlier lessons are included. Teachers can edit lesson priorities and direct prerequisites. The live preview runs the same self-contained HTML file that you download. Students can use the lesson index, review worked examples, check answers with immediate feedback in 11 lessons, and open the explanations offline. Teacher edits stay in the current browser.
+Require any exercise and set an exact byte limit. A clickable dependency map shows its direct prerequisites and dependents. The studio shows the smallest complete path and uses spare bytes for extra practice. The live preview runs the actual export. In the downloaded file, students can check answers, mark lessons complete, and save a separate progress file to resume with the same packet on another device.
 
-Try Compare plans with a 3,500-byte cap. The studio reports an 8,324-byte minimum for the break-even exercise and its prerequisite route. Use the minimum, download, and open the packet offline. At four lessons, both sample plans cost twenty dollars.
+Try the classroom mural example in the educator guide. The three-lesson path teaches area, paint coverage, and rounding up to whole cans. The complete packet is 7,112 bytes.
 
 ## How we built it
 
-A dynamic program packs a prerequisite graph. It charges the shared HTML shell once, measures each lesson and index entry in UTF-8, and keeps the best size and score combinations among partial packets that have the same future prerequisite options. The export verifies the final byte count again.
+The dynamic program groups partial packets by future prerequisite options and prunes combinations that use more bytes for equal or lower priority. It charges the actual UTF-8 bytes of the shared reader, lesson cards, and index. The download checks the Blob against the predicted size and cap.
 
-## What we measured
+## Results
 
-We ran 1,155 fixed-budget scenarios across three curriculum graphs, with weighted and unweighted goals and optional required exercises. Among 217 feasible goal-weighted cases on the 19-lesson graph, exact won 204 times against syllabus order, 55 against one-pass greedy, and 14 against multi-start greedy. The other cases tied. Across all 971 feasible scenarios, multi-start greedy tied exact 944 times. These are author-assigned curriculum priorities. Learning gains remain unmeasured.
+An independent oracle checked 1,023 fixed-budget scenarios across three graphs. In 185 feasible goal-weighted cases for the 19-lesson Algebra I graph, exact won 129 times against syllabus order, 39 against one-pass greedy, and 7 against multi-start greedy. The rest tied. Across all 834 feasible comparisons, multi-start tied exact 824 times. These are author-assigned coverage scores. Learner outcomes have not been measured.
 
-In a 29-lesson scaling fixture, an independent oracle agreed with exact on coverage and smallest file size at all 69 budget-and-goal settings. For the balanced profile it found 24,660 legal complete combinations, while our search kept at most 653 partial states after any step. These figures describe search size, and we did not measure a speed-up. See the [full benchmark and limitations](https://github.com/luiscontrerasus-glitch/fieldpack/blob/main/submission/evaluation.md).
+The exact solver also matched the independent reference at all 81 goal-and-cap checks in a 29-lesson fixture. The balanced run had 24,660 legal complete packets and retained at most 681 partial states after a lesson. These counts describe search size. They do not establish a speed-up. Browser testing verified teacher authoring, JSON re-import, identical preview and download, and progress restoration with the browser offline.
 
 ## Built with and AI disclosure
 
-HTML, CSS, JavaScript, standard browser APIs, and GitHub Pages. Node and Microsoft Edge supported evaluation and testing. OpenAI Codex assisted with research, design, implementation, lesson writing, experiments, testing and submission materials. The builder and exported packets use no AI model at runtime, external runtime libraries, API calls, or telemetry. OpenStax Elementary Algebra 2e informed the curriculum sequence. Fieldpack's lessons and exercises are original.
+HTML, CSS, JavaScript, browser APIs, and GitHub Pages. Node and Microsoft Edge supported evaluation. OpenAI Codex assisted with research, design, implementation, lesson writing, experiments, testing, and submission materials. The builder and packet use no AI model at runtime, external runtime packages, API calls, or telemetry. OpenStax Elementary Algebra 2e informed the curriculum sequence. Fieldpack’s lessons and exercises are original.
 
 ## Try it
 
 - Live studio: https://luiscontrerasus-glitch.github.io/fieldpack/
-- Source and tests: https://github.com/luiscontrerasus-glitch/fieldpack
-
-## Draft status
-
-Product screenshots reflect the current release. The voiceover and video are paused while the team reviews the studio.
+- Educator guide and results: https://luiscontrerasus-glitch.github.io/fieldpack/method.html
+- Source: https://github.com/luiscontrerasus-glitch/fieldpack

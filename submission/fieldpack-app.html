@@ -20,6 +20,8 @@ dialog{width:min(510px,calc(100% - 24px));max-height:90vh;border:1px solid #8297
 
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.meter-key span i.optional-dot{background:#a4c299}
 .mobile-fit{display:none}@media(max-width:680px){.mobile-fit{display:block;padding:.38rem .5rem;background:#dfe8d4;color:var(--ink);font:700 .72rem/1.45 var(--mono)}}
+.library-tools{display:flex;flex-wrap:wrap;gap:.28rem;border-block:1px solid var(--line);padding:.45rem 0;margin:.65rem 0}.library-tools .quiet-button{font-size:.77rem;padding:.35rem}.library-tools button:disabled{opacity:.55;cursor:default}.import-control{position:relative;cursor:pointer;text-decoration:underline}.import-control:focus-within{outline:3px solid #a95130;outline-offset:2px}.import-control input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}#editor-message:not(:empty){background:#e8efdd;padding:.45rem}.author-pair,.choices{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}#author input:not([type=checkbox]),#author textarea{display:block;width:100%;padding:.4rem .5rem;border:1px solid #98aa99;border-radius:4px;background:var(--white);margin:.2rem 0 .6rem;font:inherit}#author input[type=checkbox]{accent-color:var(--forest)}.inline-check{display:flex!important;align-items:center;gap:.4rem;margin:.4rem 0}.dependency-map{position:relative;display:grid;gap:.38rem}.dependency-map>div{position:relative;border-left:2px solid #b3c5ad;background:#f1f3e9;padding:.38rem .52rem}.dependency-map>div.map-selected{background:#f5ebd7;border-color:#9f6741}.dependency-map dd{margin:0}.dependency-map dt{font:750 .64rem var(--mono);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.2rem}.dependency-map .edge-link{margin-bottom:.1rem}.research-body{max-width:900px;padding:2rem 0}.research-body h1{font-size:clamp(2.4rem,6vw,4rem);margin:.38rem 0 .85rem}.research-body h2{font-size:2rem;margin:1.6rem 0 .57rem}.research-body p{margin:.55rem 0;max-width:72ch}.research-body ol,.research-body ul{padding-left:1.45rem}.research-body li{margin:.25rem 0}.research-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.research-table th,.research-table td{border-bottom:1px solid var(--line);padding:.45rem .55rem;text-align:left}.research-table tbody th{font-weight:650}.research-table-wrap{overflow-x:auto;max-width:100%}.research-body .callout{background:#e5eadb;border-left:3px solid #466a50;padding:.65rem .85rem}.research-body code{font-size:.87em}@media(max-width:480px){.author-pair,.choices{grid-template-columns:1fr}.research-table{font-size:.79rem}.research-table th,.research-table td{padding:.32rem}}
+.dependency-map>div:not(:last-child)::after{content:"";position:absolute;bottom:-.39rem;left:1.15rem;height:.39rem;border-left:2px solid #829b80}.dependency-map>div.map-selected::after{border-color:#9f6741}dialog{scroll-padding-bottom:78px}.editor-actions{position:sticky;bottom:-1.25rem;background:var(--white);border-top:1px solid var(--line);padding:.65rem 0 .5rem;z-index:1}
 </style>
   <script type="module">const goals = {
   balanced: 'Whole unit',
@@ -42,7 +44,7 @@ const syllabus = [
   ['interpret', 'Graphs', 'Interpret rate and starting value', ['line'], 5, 'The slope gives change per unit of x. The intercept is the starting value when x = 0. Include units in both interpretations.', 'In C = 4h + 6, a machine costs $6 to start and $4 per hour. After 3 hours the total is $18.', 'In D = 2t + 10, with D in kilometers and t in hours, what does 2 represent?', '2 kilometers per hour'],
   ['substitute', 'Systems', 'Solve by substitution', ['multistep', 'line'], 6, 'If two formulas both equal y, set the right sides equal, solve for x, and substitute back to get y.', 'For y = 2x + 1 and y = x + 5, set 2x + 1 = x + 5. Then x = 4 and y = 9. Both equations give the same y.', 'Where do y = 3x and y = x + 8 meet?', '(4, 12)'],
   ['eliminate', 'Systems', 'Solve by elimination', ['multistep', 'coordinates'], 4, 'Add or subtract equations to cancel a variable. Multiply an entire equation first if the coefficients do not yet match.', 'For x + y = 9 and x − y = 1, add the rows to get 2x = 10, so x = 5 and y = 4.', 'Solve x + y = 10 and x − y = 4.', 'x = 7, y = 3'],
-  ['parallel', 'Systems', 'Predict how many intersections', ['line'], 4, 'Different slopes meet once. Equal slopes with different intercepts never meet. Identical lines overlap everywhere.', 'y = 3x + 2 and y = 3x − 7 both rise by three for each step right. Their vertical gap stays constant.', 'How many solutions do y = 4x + 2 and y = 4x − 1 have?', 'Zero'],
+  ['parallel', 'Systems', 'Predict how many intersections', ['line'], 4, 'For lines written as y = mx + b, different slopes meet once. Equal slopes with different intercepts never meet. Identical lines overlap everywhere.', 'y = 3x + 2 and y = 3x − 7 both rise by three for each step right. Their vertical gap stays constant.', 'How many solutions do y = 4x + 2 and y = 4x − 1 have?', 'Zero'],
   ['plans', 'Systems', 'Find the break-even point', ['substitute', 'interpret'], 8, 'Write a line for each plan. Solve for the intersection, then compare a value on either side of it to decide which plan is cheaper.', 'Plan A costs $10 plus $2 per lesson. Plan B costs $4 plus $3 per lesson. Set 10 + 2x = 4 + 3x to find six lessons at $22. At seven lessons, A costs $24 and B costs $25.', 'Plan A costs 12 + 2x dollars. Plan B costs 4 + 4x dollars. When do they cost the same?', 'At 4 lessons, both cost $20'],
 ];
 
@@ -50,7 +52,7 @@ const originalCount = syllabus.length;
 syllabus.push(
   ['clear', 'Equations', 'Clear denominators', ['multistep'], 4, 'Multiply every term on both sides by a common denominator.', 'For x/3 + 1/2 = 5/6, multiply every term by 6. You get 2x + 3 = 5, so x = 1.', 'Solve x/4 + 1/2 = 2.', 'x = 6'],
   ['table', 'Graphs', 'Build a table of values', ['line'], 4, 'Choose x-values, substitute each into the equation, and record the matching y-values.', 'For y = 2x + 1, x-values −1, 0, and 1 give y-values −1, 1, and 3. Each row describes a point on the line.', 'For y = 3x − 2, find y when x is 2.', 'y = 4'],
-  ['intercepts', 'Graphs', 'Find both intercepts', ['line', 'multistep'], 4, 'At the x-intercept, y = 0. At the y-intercept, x = 0.', 'For y = 2x − 6, substitute x = 0 to get (0, −6). Set y = 0 and solve 2x = 6 to get (3, 0).', 'Find the intercepts of y = 4x − 8.', 'x-intercept (2, 0). y-intercept (0, −8).'],
+  ['intercepts', 'Graphs', 'Find both intercepts', ['line', 'multistep'], 4, 'Set y = 0 to find x-intercepts and x = 0 to find the y-intercept. A horizontal line may have no x-intercepts or lie along the x-axis.', 'For y = 2x − 6, substitute x = 0 to get (0, −6). Set y = 0 and solve 2x = 6 to get (3, 0).', 'Find the intercepts of y = 4x − 8.', 'x-intercept (2, 0). y-intercept (0, −8).'],
   ['graph-system', 'Systems', 'Check an intersection from a table', ['table', 'parallel'], 5, 'A row where both equations give the same y shows a shared point. A short table can miss an intersection between rows.', 'At x = 2, y = 2x + 1 and y = 3x − 1 both give y = 5. Substitute (2, 5) to verify the intersection in both equations.', 'Check whether (3, 7) solves y = 2x + 1 and y = x + 4.', 'Yes. At x = 3, both formulas give 7.'],
   ['plan-choice', 'Systems', 'Account for a whole-number limit', ['plans', 'inequalities'], 5, 'A calculated threshold may be fractional. Read the inequality before deciding which whole number works.', 'A costs 12 + 2x. B costs 3 + 4x. A is cheaper when 12 + 2x < 3 + 4x, so x > 4.5. Five is the first qualifying whole number.', 'For A = 15 + 2x and B = 4 + 4x, how many whole visits are needed before A is cheaper?', 'Six visits. A is cheaper for x > 5.5.'],
 );
@@ -78,13 +80,16 @@ const proportionLessons = [
   ['hundred', 'Percents', 'Convert a percent to a decimal', ['fractions'], 4, 'Percent means per hundred. Divide the percent by 100 to get its decimal form.', '37% means 37/100, or 0.37. A percent above 100 becomes a decimal greater than one.', 'Write 8% as a decimal.', '0.08. Divide 8 by 100.', ['0.8', '0.08', '0.008'], 1],
   ['portion', 'Percents', 'Find a percent of an amount', ['hundred'], 5, 'Write the percent as a decimal and multiply by the whole amount.', 'Thirty percent of 80 is 0.30 × 80 = 24.', 'What is 15% of 60?', '9. Multiply 0.15 by 60.', ['4', '9', '15'], 1],
   ['discount', 'Percents', 'Calculate a sale price', ['portion'], 8, 'Find the discount amount and subtract it from the original price.', 'A 25% discount on $40 takes off $10, leaving a $30 sale price.', 'What is the sale price of a $36 item at 20% off?', '$28.80. The discount is $7.20.', ['$7.20', '$27.00', '$28.80'], 2],
-  ['change', 'Percents', 'Calculate percent change', ['hundred', 'unit-rate'], 5, 'Divide the absolute change by the original amount, then multiply by 100. State whether it increased or decreased.', 'A drop from 40 to 30 is a decrease of 10. The decrease is 10 ÷ 40 = 25%.', 'A cost rises from $20 to $26. What is the percent increase?', '30%. Divide the increase of 6 by the original 20.', ['6%', '23%', '30%'], 2],
+  ['change', 'Percents', 'Calculate percent change', ['hundred', 'unit-rate'], 5, 'For a positive original amount, divide the absolute change by the original amount, then multiply by 100. State whether it increased or decreased.', 'A drop from 40 to 30 is a decrease of 10. The decrease is 10 ÷ 40 = 25%.', 'A cost rises from $20 to $26. What is the percent increase?', '30%. Divide the increase of 6 by the original 20.', ['6%', '23%', '30%'], 2],
   ['compare-sale', 'Applications', 'Compare sale prices per unit', ['best-buy', 'discount'], 9, 'Apply each discount before comparing the prices per unit.', 'Ten ounces reduced from $8 by 25% costs $6, or $0.60 per ounce. Twelve ounces for $6.60 costs $0.55 per ounce.', 'Which is cheaper per ounce, 8 ounces at $6 with 20% off or 12 ounces at $6.60?', 'The 12-ounce pack. It costs $0.55 per ounce, versus $0.60 after the discount on the 8-ounce pack.', ['8-ounce pack', '12-ounce pack', 'They have the same unit price'], 1],
 ].map(([id, unit, title, prerequisites, value, concept, example, question, answer, choices, correct]) => ({
   id, unit, title, prerequisites, value, concept, example, question, answer, quiz: { choices, correct },
 }));
 
-lessons.find(({ id }) => id === 'plans').quiz = { choices: ['3 lessons', '4 lessons', '6 lessons'], correct: 1 };
+Object.assign(lessons.find(({ id }) => id === 'plans'), {
+  quiz: { choices: ['3 lessons', '4 lessons', '6 lessons'], correct: 1 },
+  table: rateTable,
+});
 
 const curricula = {
   algebra: { title: 'Linear relationships', label: 'Algebra I', lessons, defaultGoal: 'systems', goals, targets },
@@ -93,6 +98,61 @@ const curricula = {
     targets: { rates: 'best-buy', percent: 'discount', applied: 'compare-sale' } },
 };
 
+const curriculumVersion = 1;
+const maxLessons = 30;
+const fields = { unit: 48, title: 90, concept: 1200, example: 2000, question: 900, answer: 1400 };
+const idPattern = /^[a-z][a-z0-9-]{0,49}$/;
+
+function plain(value, label, limit) {
+  if (typeof value !== 'string' || !value.trim() || value.length > limit) {
+    throw new Error(`${label} must contain 1–${limit} characters.`);
+  }
+  return value.trim();
+}
+
+function cleanTable(table) {
+  if (!table) return undefined;
+  const { caption, headers, rows } = table;
+  if (!Array.isArray(headers) || headers.length < 2 || headers.length > 6 || !Array.isArray(rows)
+    || !rows.length || rows.length > 12 || rows.some((row) => !Array.isArray(row) || row.length !== headers.length)) {
+    throw new Error('A worked-example table must be rectangular, with 2–6 columns and 1–12 rows.');
+  }
+  return { caption: plain(caption, 'Table caption', 90), headers: headers.map((cell) => plain(cell, 'Column heading', 64)),
+    rows: rows.map((row) => row.map((cell) => plain(typeof cell === 'number' ? String(cell) : cell, 'Table cell', 64))) };
+}
+
+function readCurriculum(data, allowEmpty = false) {
+  if (!data || data.version !== curriculumVersion || !Array.isArray(data.lessons)
+    || data.lessons.length > maxLessons || (!allowEmpty && !data.lessons.length)) {
+    throw new Error(`Use a version ${curriculumVersion} Fieldpack curriculum with 1–${maxLessons} lessons.`);
+  }
+  const seen = new Set();
+  const lessons = data.lessons.map((raw, index) => {
+    const label = `Lesson ${index + 1}`;
+    if (!raw || typeof raw.id !== 'string' || !idPattern.test(raw.id) || seen.has(raw.id)) throw new Error(`${label} has an invalid or duplicate ID.`);
+    if (!Array.isArray(raw.prerequisites) || raw.prerequisites.some((id) => !seen.has(id))) {
+      throw new Error(`${label} needs a missing or later lesson. Prerequisites must appear earlier in the file.`);
+    }
+    seen.add(raw.id);
+    if (!Number.isInteger(raw.value) || raw.value < 1 || raw.value > 99) throw new Error(`${label} needs 1–99 priority points.`);
+    const text = Object.fromEntries(Object.entries(fields).map(([key, limit]) => [key, plain(raw[key], `${label} ${key}`, limit)]));
+    let quiz;
+    if (raw.quiz) {
+      const { choices, correct } = raw.quiz;
+      if (!Array.isArray(choices) || choices.length !== 3 || ![0, 1, 2].includes(correct)) throw new Error(`${label} needs three choices and one correct answer.`);
+      const safe = choices.map((choice) => plain(choice, `${label} choice`, 160));
+      if (new Set(safe.map((choice) => choice.toLowerCase())).size !== safe.length) throw new Error(`${label} choices must be different.`);
+      quiz = { choices: safe, correct };
+    }
+    return { id: raw.id, prerequisites: [...new Set(raw.prerequisites)], value: raw.value, ...text, quiz, table: cleanTable(raw.table) };
+  });
+  return { title: plain(data.title, 'Curriculum title', 90), label: 'Teacher curriculum', lessons,
+    goals: { balanced: 'Teacher priorities' }, defaultGoal: 'balanced', targets: {} };
+}
+
+function curriculumDocument(title, lessons) {
+  return { version: curriculumVersion, title, lessons };
+}
 
 const encoder = new TextEncoder();
 const bytes = (value) => encoder.encode(value).length;
@@ -102,15 +162,27 @@ const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({
 
 const packetStart = (title) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'"><title>${escapeHTML(title)} · Fieldpack</title><style>
 :root{color-scheme:light;font:16px/1.58 system-ui;color:#192f27;background:#f7f4e9}body{max-width:39rem;margin:auto;padding:1.35rem}header{border-bottom:2px solid #284e3d;margin-bottom:1.4rem}h1,h2{font-family:Georgia,serif;line-height:1.13}h1{font-size:2.35rem;margin:.35em 0}h2{margin:.25em 0 .55em}article{padding:1rem 0;margin:1rem 0;border-top:1px solid #9baea1}article:target{border-top:3px solid #245c49}small{color:#426255}details,fieldset{background:#edf3e9;padding:.75rem;border:0;margin:.6rem 0}summary{cursor:pointer;font-weight:650}a{color:#245c49}:focus-visible{outline:3px solid #245c49;outline-offset:3px}table{border-collapse:collapse;text-align:left;margin:1rem 0}caption{font-weight:700;text-align:left}th,td{padding:.3rem .55rem;border-bottom:1px solid #9baea1}fieldset label{display:block;padding:.25rem}button{font:inherit;color:white;background:#284e3d;border:0;padding:.3rem .65rem;cursor:pointer}output{display:block;font-weight:650}output:empty{display:none}@media print{article{break-inside:avoid}}
-</style><header><p><strong>Fieldpack</strong> · Offline study packet</p><h1>${escapeHTML(title)}</h1><p>Read the worked examples and try the exercises. Answer checks work offline.</p></header><main>`;
-const packetEnd = `</main><script>document.querySelectorAll('[data-quiz]').forEach(q=>{q.querySelector('button').onclick=()=>{const c=q.querySelector('input:checked'),o=q.querySelector('output');o.textContent=!c?'Choose an answer first.':c.hasAttribute('data-correct')?'Correct. Open the explanation to check your reasoning.':'Try again, or open the explanation for a worked answer.'}})<\/script></html>`;
+</style><header><p><strong>Fieldpack</strong> · Offline study packet</p><h1>${escapeHTML(title)}</h1><p>Read the worked examples and try the exercises. Answer checks work offline.</p><details><summary>Study progress · <span id="count"></span></summary><p>Browser storage varies for local files. Save a progress file to resume on another device or browser.</p><button id="save" type="button">Save progress file</button><p><label>Load progress file <input id="load" type="file" accept=".json,application/json"></label></p><output id="notice" aria-live="polite"></output></details></header><main>`;
+const packetEnd = `</main><script>
+const main=document.querySelector('main'), marks=[...main.querySelectorAll('[data-done]')], count=document.querySelector('#count'), notice=document.querySelector('#notice');
+let hash=2166136261;for(const c of document.title+main.innerHTML)hash=Math.imul(hash^c.codePointAt(0),16777619);
+const key='fieldpack-progress-'+(hash>>>0).toString(16);
+const snapshot=()=>({version:1,packet:key,done:marks.filter(x=>x.checked).map(x=>x.closest('article').id)});
+function refresh(){const state=snapshot();count.textContent=state.done.length+' / '+marks.length+' complete';try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+function restore(state){if(state?.version!==1||state.packet!==key||!Array.isArray(state.done)||state.done.some(id=>!marks.some(x=>x.closest('article').id===id)))throw Error();for(const x of marks)x.checked=state.done.includes(x.closest('article').id);refresh()}
+try{const state=localStorage.getItem(key);if(state)restore(JSON.parse(state))}catch{}refresh();
+for(const x of marks)x.addEventListener('change',refresh);
+document.querySelector('#save').onclick=()=>{const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(snapshot())],{type:'application/json'}));a.href=url;a.download='fieldpack-progress.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+document.querySelector('#load').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>32768)throw Error();restore(JSON.parse(await file.text()));notice.textContent='Progress restored.'}catch{notice.textContent='Choose a progress file saved from this exact packet.'}e.target.value=''};
+for(const q of main.querySelectorAll('[data-quiz]'))q.querySelector('button').onclick=()=>{const c=q.querySelector('input:checked'),o=q.querySelector('output');if(!c){o.textContent='Choose an answer first.';return}const correct=c.hasAttribute('data-correct');o.textContent=correct?'Correct. Open the explanation to check your reasoning.':'Try again, or open the explanation for a worked answer.';if(correct){q.closest('article').querySelector('[data-done]').checked=true;refresh()}};
+<\/script></html>`;
 
 function lessonHTML(lesson) {
   const { unit, title, concept, example, question, answer } = Object.fromEntries(
     ['unit', 'title', 'concept', 'example', 'question', 'answer'].map((key) => [key, escapeHTML(lesson[key])]),
   );
   const quiz = lesson.quiz && `<fieldset data-quiz><legend>${question}</legend>${lesson.quiz.choices.map((choice, index) => `<label><input type="radio" name="${lesson.id}"${index === lesson.quiz.correct ? ' data-correct' : ''}> ${escapeHTML(choice)}</label>`).join('')}<button type="button">Check answer</button><output aria-live="polite"></output></fieldset>`;
-  return `<article id="${lesson.id}"><small>${unit}</small><h2>${title}</h2><p>${concept}</p><p><strong>Worked example</strong> ${example}</p>${lesson.id === 'plans' ? tableHTML(rateTable) : ''}${quiz || `<p><strong>Try it</strong> ${question}</p>`}<details><summary>${quiz ? 'Show explanation' : 'Reveal answer'}</summary><p>${answer}</p></details></article>`;
+  return `<article id="${lesson.id}"><small>${unit}</small><h2>${title}</h2><p>${concept}</p><p><strong>Worked example</strong> ${example}</p>${lesson.table ? tableHTML(lesson.table) : ''}${quiz || `<p><strong>Try it</strong> ${question}</p>`}<details><summary>${quiz ? 'Show explanation' : 'Reveal answer'}</summary><p>${answer}</p></details><p><label><input type="checkbox" data-done> Mark lesson complete</label></p></article>`;
 }
 
 function tableHTML({ caption, headers, rows }) {
@@ -122,6 +194,8 @@ const indexOpen = '<nav aria-label="Lessons"><details><summary>Jump to a lesson<
 const indexClose = '</ol></details></nav>';
 const packetHTML = (selected, title = 'Linear relationships') => packetStart(title) + indexOpen + selected.map(indexEntry).join('') + indexClose + selected.map(lessonHTML).join('') + packetEnd;
 
+
+class SearchLimitError extends Error {}
 
 function createSolver(curriculum, title = 'Linear relationships') {
   const shellSize = bytes(packetHTML([], title));
@@ -177,6 +251,7 @@ function createSolver(curriculum, title = 'Linear relationships') {
       const groups = new Map();
       const priority = scoreLesson(item, goal, multiplier);
       function add(state) {
+        if (transitions >= 140000) throw new SearchLimitError('This curriculum is too interconnected to optimize in the studio.');
         const signature = state.mask & liveAfter[index];
         if (!groups.has(signature)) groups.set(signature, []);
         groups.get(signature).push(state);
@@ -268,11 +343,24 @@ const editor = get('editor');
 const editLesson = get('edit-lesson');
 const tabs = [get('path-tab'), get('preview-tab')];
 const fmt = (value) => `${value.toLocaleString('en-US')} B`;
+const lessonCount = (count) => `${count} ${count === 1 ? 'lesson' : 'lessons'}`;
 const savedPlans = new Map();
 const storageKey = 'fieldpack-curriculum-v1';
+const libraryKey = 'fieldpack-teacher-library-v1';
+const catalog = { ...curricula };
+const authorFields = ['title', 'group', 'concept', 'example', 'question', 'answer'];
+const choiceFields = ['choice-a', 'choice-b', 'choice-c'];
+const isCustom = () => !Object.hasOwn(curricula, curriculum.value);
 let overrides;
 try { overrides = JSON.parse(localStorage.getItem(storageKey)) ?? {}; }
 catch { overrides = {}; }
+try {
+  const stored = JSON.parse(localStorage.getItem(libraryKey)) ?? {};
+  for (const [id, data] of Object.entries(stored)) {
+    if (!/^teacher-[a-f0-9-]+$/.test(id)) continue;
+    try { catalog[id] = readCurriculum(data); } catch { /* Ignore a damaged saved curriculum. */ }
+  }
+} catch { /* Browser storage is optional. */ }
 let unit;
 let solver;
 let packet;
@@ -281,6 +369,37 @@ let html = '';
 let currentLesson = '';
 let view = 0;
 let limit = 0;
+let searchLimited = false;
+
+function saveLibrary() {
+  const documents = Object.entries(catalog).filter(([id, item]) => !Object.hasOwn(curricula, id) && item.lessons.length)
+    .map(([id, item]) => [id, curriculumDocument(item.title, item.lessons)]);
+  try { localStorage.setItem(libraryKey, JSON.stringify(Object.fromEntries(documents))); return true; }
+  catch { return false; }
+}
+
+function putCurriculum(item, id = `teacher-${crypto.randomUUID()}`) {
+  catalog[id] = item;
+  refreshCurricula(id);
+  loadUnit();
+  return saveLibrary();
+}
+
+function refreshCurricula(id) {
+  options(curriculum, Object.entries(catalog).map(([key, { title }]) => [key, title]));
+  if (id) curriculum.value = id;
+}
+
+function downloadBlob(file, filename) {
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(file);
+  link.href = url;
+  link.download = filename;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 function options(select, entries) {
   select.replaceChildren(...entries.map(([id, name]) => new Option(name, id)));
@@ -300,19 +419,19 @@ function instructorLessons() {
 }
 
 function loadUnit() {
-  unit = curricula[curriculum.value];
+  unit = catalog[curriculum.value];
   solver = createSolver(instructorLessons(), unit.title);
   const plan = savedPlans.get(curriculum.value);
   options(goal, Object.entries(unit.goals));
   options(target, [['', 'No required exercise'], ...solver.items.map(({ id, title }) => [id, title])]);
   goal.value = plan?.goal ?? unit.defaultGoal;
-  target.value = plan?.target ?? unit.targets[goal.value] ?? '';
+  target.value = plan?.target ?? unit.targets[goal.value] ?? (isCustom() ? unit.lessons.at(-1)?.id ?? '' : '');
   limit = plan?.limit ?? solver.fullSize;
   if (!plan && target.value) limit = Math.min(solver.fullSize, Math.ceil((solver.minimumPacket(target.value, goal.value).size + 750) / 500) * 500);
   Object.assign(range, { min: 1, max: solver.fullSize, step: 1 });
   currentLesson = target.value;
   get('studio-title').textContent = unit.title;
-  get('unit-count').textContent = `${unit.label} · ${solver.items.length} lessons`;
+  get('unit-count').textContent = `${unit.label} · ${lessonCount(solver.items.length)}`;
   render();
 }
 
@@ -332,11 +451,13 @@ function selectLesson(id, focusDetail = false) {
     button.setAttribute('aria-current', String(button.dataset.lesson === id));
   });
   const predecessors = lesson.dependencies.map((at) => solver.items[at]);
-  const next = solver.items.filter((item) => item.prerequisites.includes(id) && (packet?.selected ?? minimum?.selected ?? []).includes(item));
-  get('lesson-detail').innerHTML = `<p class="eyebrow">${lesson.id === target.value ? 'Required exercise' : escapeHTML(lesson.unit)} · ${fmt(lesson.size)}</p>
+  const next = solver.items.filter((item) => item.prerequisites.includes(id));
+  const packed = packet?.selected.includes(lesson);
+  get('lesson-detail').innerHTML = `<p class="eyebrow">${lesson.id === target.value ? 'Required exercise' : escapeHTML(lesson.unit)} · ${fmt(lesson.size)}${packet && !packed ? ' · outside packet' : ''}</p>
     <h3 id="lesson-title" tabindex="-1">${escapeHTML(lesson.title)}</h3><p>${escapeHTML(lesson.concept)}</p>
-    <dl><dt>Learn first</dt><dd>${predecessors.length ? predecessors.map(edgeLink).join('') : 'No earlier lesson needed'}</dd>
-    ${next.length ? `<dt>Used by</dt><dd>${next.map(edgeLink).join('')}</dd>` : ''}</dl>
+    <dl class="dependency-map"><div><dt>Direct prerequisites</dt><dd>${predecessors.length ? predecessors.map(edgeLink).join('') : 'No earlier lesson needed'}</dd></div>
+    <div class="map-selected"><dt>Selected lesson</dt><dd>${escapeHTML(lesson.title)}</dd></div>
+    <div><dt>Direct dependents</dt><dd>${next.length ? next.map(edgeLink).join('') : 'No later lesson directly requires it'}</dd></div></dl>
     <p><strong>Worked example</strong> ${escapeHTML(lesson.example)}</p>`;
   if (focusDetail) get('lesson-title').focus();
 }
@@ -353,7 +474,7 @@ function renderComparison() {
   if (!get('compare').open) return;
   const output = get('comparison');
   if (!packet) {
-    output.textContent = 'The required path is over budget for every method.';
+    output.textContent = searchLimited ? 'Comparison unavailable for this curriculum graph.' : 'The required path is over budget for every method.';
     return;
   }
   const run = (method) => solver[method](limit, goal.value, target.value).score;
@@ -367,24 +488,30 @@ function render() {
   range.value = Math.min(limit, solver.fullSize);
   range.setAttribute('aria-valuetext', fmt(Math.min(limit, solver.fullSize)));
   minimum = solver.minimumPacket(target.value, goal.value);
-  packet = solver.optimize(limit, goal.value, target.value);
+  searchLimited = false;
+  try { packet = minimum.size <= limit ? solver.optimize(limit, goal.value, target.value) : null; }
+  catch (error) {
+    if (!(error instanceof SearchLimitError)) throw error;
+    searchLimited = true;
+    packet = null;
+  }
   html = packet?.selected.length ? packetHTML(packet.selected, unit.title) : '';
   const essential = target.value ? minimum.size : 0;
   const optional = packet ? packet.size - essential : 0;
   const percent = (value) => `${Math.min(100, value / limit * 100)}%`;
   get('packet-label').textContent = packet ? 'Packed file' : 'Minimum to fit';
   get('packet-bytes').textContent = fmt(packet?.size ?? minimum.size);
-  get('fit-label').textContent = packet ? (html ? 'Within cap' : 'No lessons fit') : 'Over budget';
+  get('fit-label').textContent = searchLimited ? 'Search limit' : packet ? (html ? 'Within cap' : 'No lessons fit') : 'Over budget';
   get('fit-label').classList.toggle('blocked', !html);
-  get('mobile-fit').textContent = packet
+  get('mobile-fit').textContent = searchLimited ? 'Split this curriculum into smaller units.' : packet
     ? `${fmt(packet.size)} packed · ${fmt(limit - packet.size)} free`
     : `${fmt(minimum.size)} needed · ${fmt(minimum.size - limit)} over cap`;
   get('essential-bar').style.width = percent(essential);
   get('extra-bar').style.width = percent(optional);
-  get('summary').innerHTML = packet
-    ? `${essential ? `<span><i></i>${fmt(essential)} required path</span>` : ''}${optional ? `<span><i class="optional-dot"></i>${fmt(optional)} ${essential ? 'extra lessons' : 'file including reader'}</span>` : ''}<span>${fmt(limit - packet.size)} free</span><span>${packet.selected.length} lessons · ${packet.score} priority points</span>`
+  get('summary').innerHTML = searchLimited ? 'This graph exceeds the studio’s search limit. Split it into smaller curricula.' : packet
+    ? `${essential ? `<span><i></i>${fmt(essential)} required path</span>` : ''}${optional ? `<span><i class="optional-dot"></i>${fmt(optional)} ${essential ? 'extra lessons' : 'file including reader'}</span>` : ''}<span>${fmt(limit - packet.size)} free</span><span>${lessonCount(packet.selected.length)} · ${packet.score} priority points</span>`
     : `<span>Cap ${fmt(limit)} · short by ${fmt(minimum.size - limit)}</span>`;
-  fit.hidden = !!packet;
+  fit.hidden = !!packet || searchLimited;
   fit.textContent = `Use minimum · ${fmt(minimum.size)}`;
   download.disabled = !html;
   get('download-status').textContent = '';
@@ -399,7 +526,9 @@ function render() {
   get('extra-label').textContent = `${extra.length} extra ${extra.length === 1 ? 'lesson' : 'lessons'} in this packet`;
   get('optional').innerHTML = extra.map(pathButton).join('');
   if (currentLesson) selectLesson(currentLesson);
-  else get('lesson-detail').innerHTML = '<h3 id="lesson-title">No lesson fits yet</h3><p>Raise the byte cap to add a lesson.</p>';
+  else get('lesson-detail').innerHTML = unit.lessons.length
+    ? '<h3 id="lesson-title">No lesson fits yet</h3><p>Raise the byte cap to add a lesson.</p>'
+    : '<h3 id="lesson-title">Add your first lesson</h3><p>Open the curriculum editor to write an explanation, worked example and practice exercise.</p>';
   if (view === 1) renderPreview();
   renderComparison();
   savedPlans.set(curriculum.value, { goal: goal.value, target: target.value, limit });
@@ -418,13 +547,41 @@ function showView(index, focus = false) {
 
 function showEditorLesson(restore = false) {
   const at = solver.items.findIndex(({ id }) => id === editLesson.value);
-  const lesson = restore ? unit.lessons[at] : solver.items[at];
+  const lesson = (restore ? unit.lessons[at] : solver.items[at]) ?? { value: 5, prerequisites: [] };
   get('priority').value = lesson.value;
-  get('edit-deps').innerHTML = solver.items.slice(0, at).map(({ id, title }) =>
+  get('author').hidden = !isCustom();
+  get('author-unit').value = unit.title;
+  for (const key of authorFields) {
+    const field = get(`author-${key}`);
+    field.value = lesson[key === 'group' ? 'unit' : key] ?? (key === 'group' ? 'Lesson' : '');
+    field.required = isCustom();
+  }
+  get('author-unit').required = isCustom();
+  get('author-check').checked = !!lesson.quiz;
+  choiceFields.forEach((id, index) => { get(id).value = lesson.quiz?.choices[index] ?? ''; });
+  get('correct').value = lesson.quiz?.correct ?? 0;
+  toggleChoices();
+  get('edit-deps').innerHTML = solver.items.slice(0, at < 0 ? solver.items.length : at).map(({ id, title }) =>
     `<label><input type="checkbox" value="${id}"${lesson.prerequisites.includes(id) ? ' checked' : ''}> ${escapeHTML(title)}</label>`).join('') || '<p class="hint">This is the first lesson in the unit.</p>';
+  get('editor-reset').hidden = isCustom();
 }
 
-options(curriculum, Object.entries(curricula).map(([id, { title }]) => [id, title]));
+function editOptions(selected = currentLesson || solver.items[0]?.id) {
+  const entries = solver.items.map(({ id, title }) => [id, title]);
+  if (isCustom() && entries.length < maxLessons) entries.push(['', '+ Add lesson']);
+  options(editLesson, entries);
+  editLesson.value = selected ?? '';
+  showEditorLesson();
+  get('save-unit').disabled = !entries.length || !solver.items.length;
+}
+
+function toggleChoices() {
+  const show = isCustom() && get('author-check').checked;
+  get('author-choices').hidden = !show;
+  for (const id of choiceFields) get(id).required = show;
+}
+
+refreshCurricula();
 curriculum.addEventListener('change', loadUnit);
 goal.addEventListener('change', () => {
   target.value = unit.targets[goal.value] ?? '';
@@ -460,31 +617,74 @@ download.addEventListener('click', () => {
     get('download-status').textContent = 'The file could not be verified. Adjust the cap and try again.';
     return;
   }
-  const link = document.createElement('a');
-  const url = URL.createObjectURL(file);
-  link.href = url;
-  link.download = `fieldpack-${curriculum.value}.html`;
-  document.body.append(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  get('download-status').textContent = `Downloaded ${fmt(file.size)} · ${packet.selected.length} lessons.`;
+  downloadBlob(file, `fieldpack-${curriculum.value}.html`);
+  get('download-status').textContent = `Downloaded ${fmt(file.size)} · ${lessonCount(packet.selected.length)}.`;
 });
 get('teacher').addEventListener('click', () => {
-  options(editLesson, solver.items.map(({ id, title }) => [id, title]));
-  editLesson.value = currentLesson || solver.items[0].id;
-  showEditorLesson();
+  get('editor-message').textContent = '';
+  editOptions();
   editor.showModal();
 });
 editLesson.addEventListener('change', () => showEditorLesson());
 get('editor-close').addEventListener('click', () => editor.close());
 get('editor-reset').addEventListener('click', () => showEditorLesson(true));
+get('author-check').addEventListener('change', toggleChoices);
+get('new-unit').addEventListener('click', () => {
+  putCurriculum(readCurriculum(curriculumDocument('Untitled curriculum', []), true));
+  editOptions('');
+  get('editor-message').textContent = 'Name your curriculum and add its first lesson.';
+  get('author-unit').focus();
+});
+get('copy-unit').addEventListener('click', () => {
+  const copy = curriculumDocument(`${unit.title.slice(0, 84)} copy`, instructorLessons());
+  if (!copy.lessons.length) return;
+  putCurriculum(readCurriculum(copy));
+  editOptions();
+  get('editor-message').textContent = 'Editable copy created. You can add lessons or change the content.';
+});
+get('save-unit').addEventListener('click', () => {
+  const document = curriculumDocument(unit.title, instructorLessons());
+  downloadBlob(new Blob([JSON.stringify(document, null, 2)], { type: 'application/json' }), 'fieldpack-curriculum.json');
+  get('editor-message').textContent = 'Curriculum downloaded. Share this JSON with teachers and the HTML packet with students.';
+});
+get('open-unit').addEventListener('change', async ({ target: input }) => {
+  const file = input.files[0];
+  if (!file) return;
+  try {
+    if (file.size > 300000) throw new Error('Choose a Fieldpack JSON file smaller than 300 kB.');
+    const item = readCurriculum(JSON.parse(await file.text()));
+    const saved = putCurriculum(item);
+    editOptions();
+    get('editor-message').textContent = saved ? `Imported ${lessonCount(item.lessons.length)}.` : 'Imported for this session. Export JSON to keep a copy.';
+  } catch (error) {
+    get('editor-message').textContent = error instanceof SyntaxError ? 'This file is not valid JSON.' : error.message;
+  } finally { input.value = ''; }
+});
 get('edit-form').addEventListener('submit', (event) => {
   event.preventDefault();
   const id = editLesson.value;
   const value = get('priority').valueAsNumber;
   const prerequisites = [...get('edit-deps').querySelectorAll(':checked')].map((input) => input.value);
   const original = unit.lessons.find((lesson) => lesson.id === id);
+  if (isCustom()) {
+    const content = Object.fromEntries(authorFields.map((key) => [key === 'group' ? 'unit' : key, get(`author-${key}`).value]));
+    const quiz = get('author-check').checked ? { choices: choiceFields.map((key) => get(key).value), correct: Number(get('correct').value) } : undefined;
+    const lesson = { id: id || `lesson-${crypto.randomUUID()}`, prerequisites, value, ...content, quiz,
+      table: original?.example === content.example ? original?.table : undefined };
+    const edited = original ? unit.lessons.map((item) => item.id === id ? lesson : item) : [...unit.lessons, lesson];
+    try {
+      const updated = readCurriculum(curriculumDocument(get('author-unit').value, edited));
+      if (!id) savedPlans.set(curriculum.value, { goal: 'balanced', target: lesson.id, limit: solver.fullSize });
+      const saved = putCurriculum(updated, curriculum.value);
+      if (!id) {
+        limit = solver.minimumPacket(lesson.id, 'balanced').size;
+        render();
+      }
+      editOptions(lesson.id);
+      get('editor-message').textContent = saved ? 'Lesson saved. Preview or export the packet when ready.' : 'Lesson applied for this session. Export JSON to keep a copy.';
+    } catch (error) { get('editor-message').textContent = error.message; }
+    return;
+  }
   overrides[curriculum.value] ??= {};
   const entries = overrides[curriculum.value];
   if (value === original.value && prerequisites.length === original.prerequisites.length && prerequisites.every((need) => original.prerequisites.includes(need))) delete entries[id];
@@ -505,7 +705,7 @@ loadUnit();
   <a class="skip" href="#builder">Skip to packet builder</a>
   <header class="masthead"><div class="wrap top">
     <a class="brand" href="#"><span class="mark" aria-hidden="true">≋</span> Fieldpack</a>
-    <nav aria-label="Page"><a href="#builder">Build</a><a href="#method">Method</a></nav>
+    <nav aria-label="Page"><a href="#builder">Build</a><a class="research-link" href="https://luiscontrerasus-glitch.github.io/fieldpack/method.html">Method</a></nav>
     <span class="edition">Offline study studio</span>
   </div></header>
   <main class="wrap">
@@ -552,7 +752,7 @@ loadUnit();
           </section>
           <section id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" hidden>
             <div class="preview-meta"><span id="preview-note"></span><button id="preview-reset" class="quiet-button" type="button">Reset preview</button></div>
-            <iframe id="preview" title="Interactive preview of exported study packet" sandbox="allow-scripts"></iframe>
+            <iframe id="preview" title="Interactive preview of exported study packet" sandbox="allow-scripts allow-downloads"></iframe>
           </section>
         </div>
       </div>
@@ -561,15 +761,37 @@ loadUnit();
     <section class="method" id="method" aria-labelledby="method-title">
       <div><p class="eyebrow">How packing works</p><h2 id="method-title">Keep the path intact.</h2>
       <p>Fieldpack counts the actual bytes in the export. It keeps the required exercise and every prerequisite, then uses any remaining room to maximize curriculum priority. Equal scores favor the smaller file.</p></div>
-      <details id="compare"><summary>Compare packing methods</summary><p class="hint">Every method gets the same priorities, prerequisites and byte cap.</p><div id="comparison"></div><a href="https://github.com/luiscontrerasus-glitch/fieldpack/blob/main/submission/evaluation.md">Read the benchmark</a></details>
+      <details id="compare"><summary>Compare packing methods</summary><p class="hint">Every method gets the same priorities, prerequisites and byte cap.</p><div id="comparison"></div><a class="research-link" href="https://luiscontrerasus-glitch.github.io/fieldpack/method.html">Read the methodology and benchmark</a></details>
     </section>
   </main>
   <footer class="wrap foot"><span>Fieldpack · Ryze Hacks 2026</span><a href="https://github.com/luiscontrerasus-glitch/fieldpack">Source and evaluation ↗</a></footer>
   <dialog id="editor" aria-labelledby="editor-title">
     <form id="edit-form">
       <header><div><p class="eyebrow">Teacher tools</p><h2 id="editor-title">Customize curriculum</h2></div><button id="editor-close" class="quiet-button" type="button" aria-label="Close curriculum editor">×</button></header>
-      <p class="hint">Change lesson priorities and prerequisites. Your saved changes stay in this browser. The quiz content remains the same.</p>
+      <div class="library-tools" aria-label="Curriculum files">
+        <button id="new-unit" class="quiet-button" type="button">New curriculum</button>
+        <button id="copy-unit" class="quiet-button" type="button">Make editable copy</button>
+        <button id="save-unit" class="quiet-button" type="button">Export JSON</button>
+        <label class="quiet-button import-control" for="open-unit">Import JSON<input id="open-unit" type="file" accept=".json,application/json"></label>
+      </div>
+      <p id="editor-message" class="hint" role="status"></p>
+      <p id="editor-help" class="hint">Your edits stay in this browser. Export the curriculum to share an editable copy with another teacher.</p>
       <label for="edit-lesson">Lesson</label><select id="edit-lesson"></select>
+      <div id="author" hidden>
+        <label for="author-unit">Curriculum title</label><input id="author-unit" maxlength="90">
+        <div class="author-pair"><div><label for="author-title">Lesson title</label><input id="author-title" maxlength="90"></div><div><label for="author-group">Section</label><input id="author-group" maxlength="48"></div></div>
+        <label for="author-concept">Explanation</label><textarea id="author-concept" rows="2" maxlength="1200"></textarea>
+        <label for="author-example">Worked example</label><textarea id="author-example" rows="2" maxlength="2000"></textarea>
+        <label for="author-question">Practice question</label><textarea id="author-question" rows="2" maxlength="900"></textarea>
+        <label for="author-answer">Answer explanation</label><textarea id="author-answer" rows="2" maxlength="1400"></textarea>
+        <label class="inline-check"><input id="author-check" type="checkbox"> Add interactive answer choices</label>
+        <fieldset id="author-choices" hidden><legend>Answer choices</legend><div class="choices">
+          <div><label for="choice-a">Choice A</label><input id="choice-a" maxlength="160"></div>
+          <div><label for="choice-b">Choice B</label><input id="choice-b" maxlength="160"></div>
+          <div><label for="choice-c">Choice C</label><input id="choice-c" maxlength="160"></div>
+          <div><label for="correct">Correct choice</label><select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option></select></div>
+        </div></fieldset>
+      </div>
       <label for="priority">Priority points</label><input id="priority" type="number" min="1" max="99" step="1" required>
       <fieldset><legend>Direct prerequisites</legend><p class="hint">Choose earlier lessons. Their own prerequisites are included automatically.</p><div id="edit-deps"></div></fieldset>
       <div class="editor-actions"><button id="editor-reset" class="quiet-button" type="button">Restore lesson defaults</button><button class="primary" type="submit">Save lesson settings</button></div>

@@ -1,33 +1,32 @@
 # Fieldpack
 
-Fieldpack turns a curriculum into one small HTML file. Choose an objective, require an exercise, and enter an exact byte cap. The builder shows the complete prerequisite route, the smallest file that can hold it, and how much room is left. The live preview uses the exact HTML the download button writes.
+Fieldpack creates a prerequisite-complete study packet under an exact file-size cap. Teachers can author their own materials, share editable curricula, and distribute an interactive HTML file to students. The studio previews the exact file it downloads.
 
-[Open the studio](https://luiscontrerasus-glitch.github.io/fieldpack/) · [Sample offline packet](submission/sample-offline-packet.html) · [Standalone studio](submission/fieldpack-app.html) · [Benchmark](submission/evaluation.md)
+[Open the studio](https://luiscontrerasus-glitch.github.io/fieldpack/) · [Educator guide and methodology](https://luiscontrerasus-glitch.github.io/fieldpack/method.html) · [Devpost copy](submission/devpost.md) · [Screenshots](submission/product)
 
-[Current product screenshots](submission/product) · [Product review](submission/product-review.md). The existing demo cut shows the previous build and is paused pending a new recording.
+## Educator workflow
 
-## Build and use a packet
+1. Open **Customize curriculum**. Start a new curriculum, make an editable copy of a starter unit, or import the [classroom mural example](site/mural.json).
+2. Write the explanation, worked example, practice question, and answer explanation. Add three choices for immediate feedback. Set priorities and link earlier lessons as prerequisites.
+3. Require a lesson and enter the cap. Follow the dependency map to see the lesson's direct prerequisites and dependents. If the required path does not fit, apply its exact minimum.
+4. Try the packet in **Export preview**, then download the HTML for students. Share **Export JSON** with teachers who need the editable source. A curriculum import validates lesson IDs, answer choices, and prerequisite order before opening it.
 
-- Choose **Linear relationships** for 19 Algebra I lessons or **Ratios and percents** for 10 pre-algebra lessons.
-- Explore a learning objective or select any lesson as the required exercise. Follow the prerequisite links to see what each lesson needs and what it supports.
-- Set the file-size cap in bytes. The builder shows the bytes allocated to the required path and additional lessons. **Use minimum** sets the exact feasible cap if the prerequisite path is too large.
-- An educator can adjust a lesson's priority and direct prerequisites. Edits are stored in the current browser. Selecting only earlier prerequisites keeps the graph acyclic.
-- Preview the actual file, download it, and open it with the connection off. Use the lesson index, worked examples and answer explanations. Eleven lessons include offline multiple-choice feedback. The learner's answers stay in the open document.
+The mural example exports as 7,112 bytes with all three lessons. The two built-in units contain 29 lessons between them. In Linear relationships, **Compare plans** requires an 11,353-byte packet with 11 lessons. [Sample offline packet](submission/sample-offline-packet.html) · [Standalone studio](submission/fieldpack-app.html)
 
-For a quick walkthrough, select **Compare plans** in Linear relationships and set the cap to **3,500 bytes**. Fieldpack shows an **8,324-byte** minimum. Use that exact cap and download. In the offline file, jump to **Find the break-even point**, answer **4 lessons**, and check the explanation.
+## Student progress
 
-## Exact optimization
+The exported file runs without connectivity or an account. Each lesson can be marked complete. Correct interactive answers also mark their lesson complete. The browser attempts to remember progress from the same packet. Local HTML storage support varies, so **Save progress file** and **Load progress file** let students carry completion to another browser or device using the same packet. These files contain only completion IDs and a packet match key.
 
-Each candidate has an exact UTF-8 cost derived from its serialized lesson and index entry. The export pays the shared reader shell once. Fieldpack visits lessons in prerequisite order and retains Pareto-efficient partial packets within each set of earlier lessons that later lessons can still reference. Two partial packets with the same set have the same future choices. The solver can safely discard one with no more priority and no fewer bytes. The final frontier favors higher priority and then fewer bytes. Required exercises seed the full prerequisite closure. The builder verifies the final Blob against the computed size and cap.
+## Technical results
 
-On the 29-lesson two-unit fixture, the balanced pass produced 5,857 transitions and kept at most 653 states after any lesson. Independent enumeration found 24,660 legal packets and agreed with the solver wherever checked. The approach benefits from narrow prerequisite graphs. Its worst-case state count can still grow exponentially.
+The solver builds an exact size-and-priority frontier, grouping partial packets by the prerequisite choices that are still relevant. It uses the real UTF-8 byte cost of the reader, lesson, and index markup. A dense graph can still exhaust the bounded search. Fieldpack stops and explains that condition rather than exporting an unverified result.
 
-Across 1,155 comparisons, exact packing gave only marginal priority gains over the stronger multi-start greedy heuristic. In the 217 feasible goal-weighted scenarios on the 19-lesson graph, exact won 14 and tied 203 against it, with a mean advantage of 0.06 percentage points of total available priority. The benchmark evaluates authored priority and exact bytes. Real distribution conditions and learner outcomes remain untested. [Full methodology and results](submission/evaluation.md)
+An independent oracle checked 1,023 fixed-budget scenarios across three graphs. Multi-start greedy tied exact in 824 of the 834 feasible cases. Exact additionally matched an independent reference on all 81 checks of a 29-lesson scaling fixture. In its balanced profile the search retained at most 681 partial states after a step. The result measures authored priority coverage, and learner outcomes remain untested. [Full results](submission/evaluation.md) · [Math audit](submission/math-audit.md)
 
-## Verify locally
+## Reproducibility
 
-Run `python -m http.server 8000 --directory site` to serve the app. Node 24 runs `node scripts/evaluate.mjs --write` to reproduce the comparisons and scaling checks. Run `node scripts/portable.mjs` and `node scripts/browser-check.mjs` for Edge checks and product screenshots. Set `FIELDPACK_BROWSER` to use a different Chromium executable.
+Run `python -m http.server 8000 --directory site` for the studio. Node 24 runs `node scripts/evaluate.mjs --write` for the benchmark. Run `node scripts/portable.mjs` and `node scripts/browser-check.mjs` for the browser verification and product captures. Set `FIELDPACK_BROWSER` to use another Chromium executable.
 
 ## Credits
 
-OpenAI Codex assisted with research, concept and interface design, lesson writing, implementation, benchmarking, testing, and submission materials. The app uses HTML, CSS, JavaScript, and browser APIs without a runtime model, external packages, API services, or telemetry. OpenStax informed the curriculum sequence. Fieldpack's exercises are original. GitHub Pages hosts the builder.
+OpenAI Codex assisted with research, concept and interface design, lesson writing, implementation, evaluation, testing, and submission materials. Fieldpack uses HTML, CSS, JavaScript, and browser APIs without a runtime model, external packages, API calls, or telemetry. OpenStax informed the curriculum sequence. The exercises are original. GitHub Pages hosts the builder.

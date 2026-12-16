@@ -82,6 +82,11 @@ try {
   };
   const viewport = (width, height, mobile = false) => send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
   const navigate = (url) => send('Page.navigate', { url });
+  const setFile = async (selector, path) => {
+    const { root } = await send('DOM.getDocument');
+    const { nodeId } = await send('DOM.querySelector', { nodeId: root.nodeId, selector });
+    await send('DOM.setFileInputFiles', { nodeId, files: [path] });
+  };
   const screenshot = async (filename) => {
     if (verifyOnly) return;
     const { data } = await send('Page.captureScreenshot', { format: 'png' });
@@ -152,6 +157,22 @@ try {
   assert.notEqual(await evaluate("document.querySelector('#summary').textContent"), oldMin);
   await evaluate("document.querySelector('#curriculum').value = 'algebra'; document.querySelector('#curriculum').dispatchEvent(new Event('change')); document.querySelector('#curriculum').value = 'proportion'; document.querySelector('#curriculum').dispatchEvent(new Event('change'))");
   assert.equal(await evaluate("document.querySelector('#steps').textContent.includes('Calculate a unit rate')"), true);
+
+  await evaluate("document.querySelector('#teacher').click();document.querySelector('#new-unit').click()");
+  await evaluate(`Object.entries({'author-unit':'Garden mathematics','author-title':'Find the bed area','author-group':'Area','author-concept':'Length times width gives area.','author-example':'Three by four is twelve square meters.','author-question':'What is 4 × 5?','author-answer':'20 square meters.','choice-a':'9','choice-b':'20','choice-c':'25','correct':'1'}).forEach(([id,value])=>document.getElementById(id).value=value);document.querySelector('#author-check').click();document.querySelector('#edit-form').requestSubmit();`);
+  await until(() => evaluate("document.querySelector('#editor-message').textContent.includes('Lesson saved')"));
+  await screenshot('author');
+  await evaluate("document.querySelector('#save-unit').click()");
+  const exportedCurriculum = join(downloadDir, 'fieldpack-curriculum.json');
+  const authored = await until(async () => { try { return JSON.parse(await readFile(exportedCurriculum, 'utf8')); } catch { return null; } });
+  assert.equal(authored.lessons[0].quiz.correct, 1);
+  await setFile('#open-unit', exportedCurriculum);
+  await until(() => evaluate("document.querySelector('#editor-message').textContent.includes('Imported 1 lesson.')"));
+  await setFile('#open-unit', fileURLToPath(new URL('../site/mural.json', import.meta.url)));
+  await until(() => evaluate("document.querySelector('#editor-message').textContent.includes('Imported 3 lessons')"));
+  await evaluate("document.querySelector('#editor-close').click();document.querySelector('#builder').scrollIntoView()");
+  assert.match(await evaluate("document.querySelector('#steps').textContent"), /Find rectangular area.*liters of paint.*whole-liter cans/);
+  await screenshot('shared-curriculum');
   await send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
   const before = requests.length;
   await navigate(pathToFileURL(downloaded).href);
@@ -174,8 +195,22 @@ try {
   await key(' ', 'Space', 32);
   assert.equal(await evaluate("document.querySelector('#plans details').open"), true);
   assert.match(await evaluate("document.querySelector('#plans details p').textContent"), /both cost \$20/);
+  assert.equal(await evaluate("document.querySelector('#count').textContent"), '1 / 11 complete');
+  await evaluate("document.querySelector('#save').click()");
+  const progressFile = join(downloadDir, 'fieldpack-progress.json');
+  const progress = await until(async () => { try { return JSON.parse(await readFile(progressFile, 'utf8')); } catch { return null; } });
+  assert.deepEqual(progress.done, ['plans']);
+  await evaluate("document.querySelector('#plans [data-done]').click()");
+  assert.equal(await evaluate("document.querySelector('#count').textContent"), '0 / 11 complete');
+  await setFile('#load', progressFile);
+  await until(() => evaluate("document.querySelector('#notice').textContent === 'Progress restored.'"));
+  assert.equal(await evaluate("document.querySelector('#count').textContent"), '1 / 11 complete');
   assert.equal(requests.slice(before).some((url) => url.startsWith('http')), false);
   await screenshot('offline');
+  await evaluate("document.querySelector('header details').open=true;scrollTo(0,0)");
+  await screenshot('progress');
+  await viewport(320, 720, true);
+  assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
 
   await viewport(390, 844, true);
   await navigate(pathToFileURL(fileURLToPath(new URL('../submission/fieldpack-app.html', import.meta.url))).href);
@@ -189,7 +224,7 @@ try {
   await viewport(320, 720, true);
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   assert.deepEqual(errors, []);
-  console.log('Edge passed: desktop and mobile, keyboard path, accessibility names, exact download bytes, offline file and keyboard self-check, portable builder.');
+  console.log('Edge passed: responsive studio, keyboard path, exact preview/export, authoring and JSON round trip, offline feedback, progress export and restore.');
 } finally {
   socket?.close();
   server.close();

@@ -4,8 +4,8 @@ import { curricula, lessons, originalCount, scoreLesson } from '../site/lessons.
 import { bytes, packetHTML } from '../site/packet.mjs';
 import { createSolver } from '../site/solver.mjs';
 
-// Fixed budgets span short and near-complete packets, in 250-byte increments.
-const budgets = Array.from({ length: 35 }, (_, index) => 3500 + index * 250);
+// Fixed budgets span shell-only to complete packets with the interactive progress reader.
+const budgets = Array.from({ length: 31 }, (_, index) => 4000 + index * 500);
 const rows = [];
 const catalog = [
   ['original-14', { ...curricula.algebra, lessons: lessons.slice(0, originalCount) }],
@@ -86,7 +86,7 @@ const scaleTitle = 'Combined curriculum';
 const algebra = legalSubsets(curricula.algebra.lessons);
 const proportion = legalSubsets(curricula.proportion.lessons);
 const combined = createSolver([...curricula.algebra.lessons, ...curricula.proportion.lessons], scaleTitle);
-const scaleBudgets = Array.from({ length: 23 }, (_, index) => 3000 + index * 1000);
+const scaleBudgets = Array.from({ length: 27 }, (_, index) => 4000 + index * 1000);
 const scaleRows = [];
 for (const [goal, target] of [['balanced', ''], ['systems', 'plans'], ['applied', 'compare-sale']]) {
   const reference = [];

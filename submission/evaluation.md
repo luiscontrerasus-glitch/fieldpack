@@ -1,40 +1,34 @@
 # Fieldpack optimization benchmark
 
-## What we compared
+Each solver uses the same exact UTF-8 packet costs, author-assigned priorities, prerequisite graph, and required exercise where applicable. The original 14-lesson graph is a subset of the shipped 19-lesson Algebra I unit. A separate 10-lesson ratios and percents graph adds rate and discount branches. The audit uses the reader with offline feedback and progress, so its sizes differ from earlier builds.
 
-Each solver receives the same exact serialized HTML costs, author-assigned priority scores, prerequisite graph, and required exercise when applicable. The original 14-lesson graph is a subset of the current 19-lesson Algebra I unit. A separate 10-lesson ratios and percents unit adds shared arithmetic foundations and a project that combines unit pricing with discounts. [OpenStax Elementary Algebra 2e](https://openstax.org/books/elementary-algebra-2e/pages/preface) informed the general sequence. The graph, weights, and content are authored for Fieldpack.
+The 31 fixed caps range from 4,000 to 19,000 bytes in 500-byte increments. Each graph runs four free-packing and three required-exercise cases with triple goal weighting. Removing goal weighting gives one free-packing and three required-exercise cases. There are 1,023 attempts and 834 feasible outcomes. Infeasible cases remain in the CSV.
 
-The 35 fixed caps range from 3,500 to 12,000 bytes in 250-byte increments. Each unit is tested in seven weighted scenarios per cap (four objective profiles and three required-exercise cases) and four unweighted scenarios per cap (whole unit and the three required exercises). There are 1,155 attempts and 971 feasible scenarios. The fixed caps are test settings, and the full 19-lesson unit is larger than the upper cap.
+- **Exact** groups partial packets by future-relevant prerequisites and keeps only non-dominated byte and priority combinations. It maximizes priority and minimizes size on ties.
+- **One-pass greedy** repeatedly inserts the feasible bundle with the highest marginal priority per byte.
+- **Multi-start greedy** retains the best of the unseeded greedy run and the runs seeded by every feasible individual lesson closure.
+- **Syllabus order** starts from the required closure where applicable and adds sequential lessons until the next one exceeds the cap.
+- **Independent oracle** checks prerequisites for every subset, serializes the complete file, and verifies optimal scores and minimum sizes. Each required path is checked immediately below and at its exact minimum.
 
-- **Exact** uses a dynamic program that groups partial solutions by which dependencies remain relevant. It retains the smallest file for each equal-priority result.
-- **One-pass greedy** repeatedly adds the feasible prerequisite bundle with the highest marginal priority per byte.
-- **Multi-start greedy** tries the unseeded greedy solution and reruns it from every feasible lesson closure, keeping the best. It uses the same mandatory closure as exact.
-- **Syllabus order** adds sequential lessons until the next one exceeds the cap, starting with the required exercise closure when applicable.
-- **Independent oracle** walks every subset for each single-unit graph and verifies the score, exact HTML bytes, and minimum size. It also checks both sides of each exact feasibility boundary.
-
-## Results
-
-Each method cell reports exact wins / ties and the mean gain in percentage points of total available priority. Every group had zero exact losses.
-
-| Curriculum and weighting | Feasible / attempted | One-pass greedy | Multi-start greedy | Syllabus order |
+| Graph and weighting | Feasible / attempted | Syllabus wins / ties · mean | One-pass wins / ties · mean | Multi-start wins / ties · mean |
 | --- | ---: | ---: | ---: | ---: |
-| 14 lessons, 3× | 217 / 245 | 22 / 195 · 0.27 pp | 1 / 216 · 0.01 pp | 113 / 104 · 4.44 pp |
-| 14 lessons, 1× | 112 / 140 | 15 / 97 · 0.40 pp | 3 / 109 · 0.09 pp | 62 / 50 · 2.25 pp |
-| 19 lessons, 3× | 217 / 245 | 55 / 162 · 0.54 pp | 14 / 203 · 0.06 pp | 204 / 13 · 7.96 pp |
-| 19 lessons, 1× | 112 / 140 | 34 / 78 · 0.43 pp | 9 / 103 · 0.10 pp | 101 / 11 · 3.54 pp |
-| 10 lessons, 3× | 209 / 245 | 13 / 196 · 0.17 pp | 0 / 209 · 0.00 pp | 95 / 114 · 5.05 pp |
-| 10 lessons, 1× | 104 / 140 | 7 / 97 · 0.25 pp | 0 / 104 · 0.00 pp | 43 / 61 · 2.19 pp |
+| 14 lessons, 3× | 185 / 217 | 67 / 118 · 3.11 pp | 14 / 171 · 0.14 pp | 0 / 185 · 0.00 pp |
+| 14 lessons, 1× | 95 / 124 | 37 / 58 · 1.53 pp | 12 / 83 · 0.25 pp | 0 / 95 · 0.00 pp |
+| 19 lessons, 3× | 185 / 217 | 129 / 56 · 5.46 pp | 39 / 146 · 0.43 pp | 7 / 178 · 0.03 pp |
+| 19 lessons, 1× | 95 / 124 | 64 / 31 · 2.32 pp | 27 / 68 · 0.55 pp | 3 / 92 · 0.04 pp |
+| 10 lessons, 3× | 182 / 217 | 53 / 129 · 3.13 pp | 6 / 176 · 0.07 pp | 0 / 182 · 0.00 pp |
+| 10 lessons, 1× | 92 / 124 | 26 / 66 · 1.39 pp | 4 / 88 · 0.13 pp | 0 / 92 · 0.00 pp |
 
-Multi-start greedy tied in 944 of 971 feasible scenarios. The largest individual advantage over it was 3.23 pp. Exact search provides a verifiable optimum, with small observed coverage gains against a strong heuristic. Coverage scores are proxies. The project has yet to measure classroom adoption, learner outcomes, or usability with assistive-technology participants. [Complete sweep](evaluation.csv)
+Cells count **exact** wins and ties against the given baseline. Mean differences are percentage points of all available priority. There were zero exact losses. The largest single gain over multi-start was 1.19 pp. Benchmarks cover two authored units and one subset. They do not measure learning gains, field connectivity or assistive-technology use.
 
-## Scaling fixture
+## Scaling
 
-The two shipped units were combined into a 29-lesson fixture with independent components. For each of three profiles, we checked 23 caps from 3,000 to 25,000 bytes in 1,000-byte increments. An independent reference enumerated the Cartesian product of each unit's legal subsets and serialized each eligible combination. Exact score and smallest size agreed at all 69 caps.
+For a 29-lesson fixture combining the two units, independent Cartesian enumeration checked all eligible complete subsets. Across three profiles and 27 fixed caps from 4,000 through 30,000 bytes, exact matched optimal score and smallest file on all 81 checks.
 
-| Profile | Legal full combinations | DP transitions | Peak retained states after a step |
+| Profile | Legal complete packets | DP transitions | Peak partial states retained after a lesson |
 | --- | ---: | ---: | ---: |
-| Balanced | 24,660 | 5,857 | 653 |
-| Compare plans required | 5,400 | 1,709 | 219 |
-| Compare sale prices required | 2,192 | 2,209 | 192 |
+| Balanced | 24,660 | 6,008 | 681 |
+| Break-even required | 5,400 | 1,768 | 229 |
+| Sale price comparison required | 2,192 | 2,221 | 184 |
 
-Transition counts and full-packet counts are different work measures. The table supports fewer retained partial packets on this graph. It gives no wall-clock speed-up estimate or general scaling guarantee. Highly connected prerequisite graphs can still be expensive. Reproduce both fixtures with `node scripts/evaluate.mjs --write`. [Scaling data](scaling.csv)
+Transitions, retained states, and enumerated complete packets are different quantities. No speed-up factor is claimed. The studio stops at 140,000 transitions for a requested search if a dense custom graph gets too expensive. It reports the limit to the teacher and withholds the optimizer's result. Run `node scripts/evaluate.mjs --write`. [Budget sweep](evaluation.csv) · [Scaling CSV](scaling.csv)
