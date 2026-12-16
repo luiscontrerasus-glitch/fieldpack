@@ -1,39 +1,40 @@
 # Fieldpack
 
-**Tagline:** Pack the algebra exercise you need into one tiny file that works offline.
+**Tagline:** Build a complete study packet that fits your byte cap and works offline.
 
-**Category:** Accessible Education. Opt into Best Accessible Education and Best Design where available.
+**Category:** Accessible Education.
 
 ## Inspiration
 
-A student can leave school with a worksheet and still lose access to the examples and answer checks it links to. Fieldpack puts the practice, the worked example, and the earlier lessons it depends on into one file the student can open later.
+An assignment can reach a student while its explanations and answer checks remain behind links. Fieldpack lets an educator prepare one small file with the worked examples, practice and prerequisites a student will need after the connection drops.
 
 ## What it does
 
-Choose a learning goal, require its exercise, and give Fieldpack a file-size limit. If the complete prerequisite path cannot fit, Fieldpack shows the exact minimum and offers the nearest supported cap. The export includes a lesson index, worked examples, practice questions, and keyboard-operated answer controls. Open it directly in a browser with the connection off.
+Build a packet from 29 lessons across Linear relationships and Ratios and percents. Select an objective, require any exercise, and enter an exact file-size cap. Fieldpack shows how many bytes the required route takes, how many are used for extra lessons, and how much room is left. If the cap is too low, it gives you the exact minimum.
 
-The Compare plans exercise and its prerequisites take 7,262 bytes. It fits a 7,300-byte cap, and the full 19-lesson unit takes 11,569 bytes.
+Follow the prerequisite links to explore why earlier lessons are included. Teachers can edit lesson priorities and direct prerequisites. The live preview runs the same self-contained HTML file that you download. Students can use the lesson index, review worked examples, check answers with immediate feedback in 11 lessons, and open the explanations offline. Teacher edits stay in the current browser.
+
+Try Compare plans with a 3,500-byte cap. The studio reports an 8,324-byte minimum for the break-even exercise and its prerequisite route. Use the minimum, download, and open the packet offline. At four lessons, both sample plans cost twenty dollars.
 
 ## How we built it
 
-We modeled lessons as a prerequisite graph and measured the actual UTF-8 bytes of the HTML shell, lesson cards and index entries. The solver enumerates prerequisite-complete sets, builds a Pareto frontier and chooses the highest-priority set within the cap. Equal scores favor smaller files. Requiring an exercise enforces that exercise and all earlier dependencies.
+A dynamic program packs a prerequisite graph. It charges the shared HTML shell once, measures each lesson and index entry in UTF-8, and keeps the best size and score combinations among partial packets that have the same future prerequisite options. The export verifies the final byte count again.
 
-## Results
+## What we measured
 
-An independent subset oracle checked 770 budget and curriculum scenarios, including infeasible ones, across the original 14-lesson graph and the expanded 19-lesson graph. We used a fixed 3,500–12,000-byte sweep and ran both goal-weighted and unweighted settings. Within the 227 feasible goal-weighted scenarios on the expanded graph, exact beat syllabus order 203 times, one-pass greedy 65 times, and multi-start greedy 21 times. It tied in the other comparisons. Over multi-start greedy, its mean gain was 0.09 percentage points of available priority coverage. The unweighted expanded run had 17 wins and 105 ties against multi-start, with a mean gain of 0.17 percentage points.
+We ran 1,155 fixed-budget scenarios across three curriculum graphs, with weighted and unweighted goals and optional required exercises. Among 217 feasible goal-weighted cases on the 19-lesson graph, exact won 204 times against syllabus order, 55 against one-pass greedy, and 14 against multi-start greedy. The other cases tied. Across all 971 feasible scenarios, multi-start greedy tied exact 944 times. These are author-assigned curriculum priorities. Learning gains remain unmeasured.
 
-Fieldpack's advantage is a checkable guarantee. The benchmark measures author-assigned coverage on two curriculum graphs. Learner outcomes remain untested.
+In a 29-lesson scaling fixture, an independent oracle agreed with exact on coverage and smallest file size at all 69 budget-and-goal settings. For the balanced profile it found 24,660 legal complete combinations, while our search kept at most 653 partial states after any step. These figures describe search size, and we did not measure a speed-up. See the [full benchmark and limitations](https://github.com/luiscontrerasus-glitch/fieldpack/blob/main/submission/evaluation.md).
 
 ## Built with and AI disclosure
 
-HTML, CSS, JavaScript and browser APIs. GitHub Pages hosts the app. We used Node and Microsoft Edge for evaluation and verification, and Pillow and FFmpeg to prepare the demo. OpenAI Codex assisted with research, concept and visual design, implementation, lesson writing, evaluation, testing and submission materials. The application has no AI model at runtime, third-party runtime packages, analytics or API services. All Fieldpack code and original lesson content were created during Ryze Hacks 2026. OpenStax Elementary Algebra 2e informed the curriculum structure.
+HTML, CSS, JavaScript, standard browser APIs, and GitHub Pages. Node and Microsoft Edge supported evaluation and testing. OpenAI Codex assisted with research, design, implementation, lesson writing, experiments, testing and submission materials. The builder and exported packets use no AI model at runtime, external runtime libraries, API calls, or telemetry. OpenStax Elementary Algebra 2e informed the curriculum sequence. Fieldpack's lessons and exercises are original.
 
 ## Try it
 
-- Live app: https://luiscontrerasus-glitch.github.io/fieldpack/
-- Source: https://github.com/luiscontrerasus-glitch/fieldpack
-- Method and full results: https://github.com/luiscontrerasus-glitch/fieldpack/blob/main/submission/evaluation.md
+- Live studio: https://luiscontrerasus-glitch.github.io/fieldpack/
+- Source and tests: https://github.com/luiscontrerasus-glitch/fieldpack
 
-## Final entry checklist
+## Draft status
 
-Add the narrated YouTube or Vimeo link, private Ryze Submission ID, and any required participant acknowledgments. Confirm team membership and age division. Submit only after the team leader approves. The deadline is Dec 17 at 11:45 p.m. PST, or Dec 18 at 2:45 a.m. EST.
+Product screenshots reflect the current release. The voiceover and video are paused while the team reviews the studio.

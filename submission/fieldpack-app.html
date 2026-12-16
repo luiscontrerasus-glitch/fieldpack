@@ -3,18 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Build a complete algebra lesson packet for any file-size budget. Study offline with one self-contained HTML file.">
-  <meta name="theme-color" content="#173d32">
-  <title>Fieldpack — Offline Algebra</title>
-  <style>:root{color-scheme:light;--ink:#173d32;--muted:#49635a;--paper:#f8f6ed;--border:#d8dfd1;--lime:#dcf58c;--white:#fffefa;font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
-*{box-sizing:border-box}body{margin:0}a{color:inherit}button,input,select{font:inherit}button,select,summary,input[type=range]{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #126451;outline-offset:4px}.skip{position:absolute;left:1rem;top:-10rem;z-index:2;background:white;padding:.55rem}.skip:focus{top:1rem}.wrap{width:min(1180px,calc(100% - 76px));margin-inline:auto}
-.masthead{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:78px}.brand{text-decoration:none;font-size:1.5rem;letter-spacing:-.065em;font-weight:850;display:flex;align-items:center;gap:.45rem}.brand-period{color:#41825a;margin-left:-.42rem}.mark{display:grid;place-items:center;width:31px;height:31px;border-radius:9px;background:var(--ink);color:var(--lime);font-size:1rem;letter-spacing:0}.masthead nav{display:flex;gap:1.6rem;font-size:.86rem;font-weight:650}.masthead nav a{text-decoration:none}.masthead nav a:hover{text-decoration:underline}.offline-tag{display:flex;align-items:center;gap:.5rem;color:var(--muted);font-size:.78rem;font-weight:650}.offline-tag span{width:8px;height:8px;border-radius:50%;background:#498353}
-.hero{border-radius:25px;overflow:hidden;background:#173d32;color:#fffdf1;display:grid;grid-template-columns:1.13fr .87fr;min-height:395px}.hero-copy{padding:clamp(2rem,5vw,4.25rem);align-self:center}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;font-weight:800;margin:0 0 .65rem}.hero .eyebrow{color:var(--lime)}h1,h2,h3,p{margin-top:0}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.055em;line-height:1.02}h1{font-size:clamp(3rem,6.1vw,6rem);margin-bottom:1.05rem}h1 em{font-weight:inherit;color:var(--lime)}h2{font-size:clamp(2rem,4vw,3.25rem);margin-bottom:0}h3{font-size:1.02rem;letter-spacing:-.02em;margin-bottom:0}.intro{max-width:38ch;color:#edf0df;font-size:clamp(.95rem,1.35vw,1.1rem);margin-bottom:1.4rem}.hero-link{display:inline-flex;align-items:center;gap:.75rem;padding:.65rem 1rem;border-radius:7px;background:var(--lime);color:#173d32;text-decoration:none;font-weight:800;font-size:.9rem}.hero-link:focus-visible{outline-color:white}
-.hero-art{position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#426949,#244c3d 69%);isolation:isolate}.hero-art::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 31px,#fff1 31px 32px),repeating-linear-gradient(90deg,transparent 0 31px,#fff1 31px 32px);z-index:-1}.envelope{width:252px;height:259px;position:relative;transform:rotate(-8deg);margin-top:7px;filter:drop-shadow(0 17px 18px #091c1660)}.art-sheet{position:absolute;width:178px;height:189px;left:39px;top:2px;border-radius:7px;border:1px solid #254935}.sheet-back{background:#acbe93;transform:rotate(19deg) translate(10px,4px)}.sheet-middle{background:#e1e9a8;transform:rotate(6deg) translate(7px,-4px)}.sheet-front{background:#fff8dd;padding:13px;color:#214539;transform:rotate(-6deg)}.sheet-heading{display:flex;justify-content:space-between;font-size:.61rem;font-weight:850;border-bottom:1px solid #829a7c;padding-bottom:5px}.sheet-caption{font:italic .83rem Georgia,serif;margin-top:5px}.graph{height:93px;margin-top:8px;position:relative;overflow:hidden;background:repeating-linear-gradient(0deg,transparent 0 14px,#9aaf9170 14px 15px),repeating-linear-gradient(90deg,transparent 0 14px,#9aaf9170 14px 15px)}.axis,.line,.meet{position:absolute;display:block}.axis-x{top:78px;width:100%;border-top:2px solid #456956}.axis-y{left:15px;height:100%;border-left:2px solid #456956}.line{width:145px;height:3px;left:10px;top:43px;background:#447353;transform:rotate(-27deg)}.line-b{background:#a14832;transform:rotate(18deg)}.meet{top:38px;left:76px;border:3px solid #fff8dd;background:#244b38;width:13px;height:13px;border-radius:50%}.envelope-front{position:absolute;bottom:0;inset-inline:0;height:109px;background:#deeea7;color:#1b4734;border-radius:5px 5px 13px 13px;border-top:2px solid #eef8c6;display:flex;justify-content:space-between;align-items:center;padding:1rem 1.25rem;font-weight:950;font-size:1.6rem;letter-spacing:-.08em;line-height:.85}.stamp{border:1px dashed #598052;border-radius:5px;padding:10px;font-size:1.25rem}.art-label{position:absolute;right:1.3rem;bottom:1.1rem;font:650 .65rem system-ui;letter-spacing:.14em;color:#f2f4da}
-.workspace{padding-top:48px;scroll-margin-top:16px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:1rem;margin-bottom:1.2rem}.section-head>span,.hint{color:var(--muted);font-size:.83rem}.workspace-grid{display:grid;grid-template-columns:minmax(235px,.72fr) minmax(0,1.55fr);gap:1.1rem;align-items:start}.panel{background:var(--white);border:1px solid var(--border);border-radius:15px;padding:1.25rem;box-shadow:0 3px 0 #203d1f07}.settings h3{margin-bottom:1.1rem}.settings label{display:block;font-size:.83rem;font-weight:730}.settings select{margin:.38rem 0 1.1rem;width:100%;padding:.57rem .65rem;border:1px solid #91a798;background:#f6f8ef;border-radius:7px;color:var(--ink)}.budget-label,.range-label,.panel-heading{display:flex;justify-content:space-between;gap:.7rem;align-items:center}.range-label{font-size:.73rem;color:var(--muted)}#budget-display{font:700 .84rem ui-monospace,monospace}input[type=range]{width:100%;margin:.62rem 0 .15rem;accent-color:#276849;min-height:24px}.settings .hint{margin:.55rem 0 1rem}.download{display:flex;justify-content:space-between;width:100%;border:0;border-radius:7px;background:var(--ink);color:#fff;padding:.73rem .9rem;font-weight:760}.download:disabled{background:#d9dfd3;color:#46594c;cursor:default}.download-status{font-size:.82rem;margin:0}.download-status:empty{display:none}.export-help{margin-bottom:0!important}#size-badge{background:#e4f0d3;border-radius:20px;padding:.26rem .6rem;font:750 .77rem ui-monospace,monospace;white-space:nowrap}.metrics{font-size:.84rem;color:var(--muted);margin:.6rem 0 1rem}.group-title{margin:.75rem 0 .15rem;font-weight:790;text-transform:uppercase;letter-spacing:.10em;font-size:.68rem;color:#426255}.lesson{border-top:1px solid #dfe5db}.lesson summary{padding:.52rem 0;font-size:.88rem;font-weight:680;min-height:36px}.lesson[open] summary{color:#1b6544}.lesson-body{padding:.15rem .8rem .8rem;font-size:.88rem}.lesson-body p{margin-bottom:.6rem}.answer{padding:.5rem .75rem;background:#eaf0df;border-radius:6px}.answer summary{padding:.22rem 0}.answer p{margin:.35rem 0}.omitted{margin-top:1rem;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);padding-top:.55rem}.omitted summary{min-height:28px}.omitted ul{padding-left:1.2rem}.method{scroll-margin-top:16px;padding:3.25rem 0;display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}.method h2{font-size:clamp(2rem,3.5vw,3rem);margin-bottom:.9rem}.method p{max-width:54ch}.comparison>.hint{margin:.35rem 0 .9rem}.compare-row{margin-top:.68rem}.compare-label{display:flex;justify-content:space-between;gap:1rem;font-size:.83rem}.compare-track{display:block;background:#e6ede1;border-radius:4px;height:7px;margin-top:.28rem;overflow:hidden}.compare-track span{display:block;background:#739780;height:100%}.compare-row:first-child .compare-track span{background:#27754e}.foot{display:flex;justify-content:space-between;gap:1rem;padding:1rem 0 1.5rem;border-top:1px solid var(--border);color:var(--muted);font-size:.76rem}
-@media(max-width:760px){.wrap{width:calc(100% - 32px)}.hero{grid-template-columns:1fr}.hero-art{min-height:235px}.envelope{transform:scale(.68) rotate(-8deg);margin-top:-14px}.workspace-grid,.method{grid-template-columns:1fr}.workspace{padding-top:32px}.method{padding:2.3rem 0;gap:1rem}.section-head{align-items:start;flex-direction:column;gap:.3rem}.masthead{min-height:65px}.offline-tag{display:none}.hero-copy{padding:2rem}.art-label{font-size:.58rem}}
-@media(max-width:365px){.wrap{width:calc(100% - 22px)}.hero-copy,.panel{padding:1rem}.masthead nav{gap:.8rem}}
-[hidden]{display:none!important}.pin-choice{display:flex!important;align-items:center;gap:.55rem;margin:-.3rem 0 1.15rem;min-height:30px}.pin-choice input{accent-color:#276849;width:1rem;height:1rem}.fit-goal{width:100%;padding:.55rem;margin-bottom:.65rem;border:1px solid #79916e;border-radius:7px;background:#edf5d7;color:var(--ink);font-weight:700}.budget-meter{height:6px;background:#e3e9d9;border-radius:5px;overflow:hidden;margin:-.45rem 0 1rem}.budget-meter i{display:block;height:100%;background:#3d7759}.goal-route{border:1px solid #c1d391;background:#f0f5e1;border-radius:10px;padding:.7rem .9rem;margin-bottom:1rem}.route-title{display:flex;gap:.25rem .75rem;flex-wrap:wrap;align-items:center}.route-title span,.required-label{font-size:.67rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.goal-route details{font-size:.8rem;margin-top:.28rem}.goal-route ol{columns:2;padding-left:1.3rem;margin-bottom:0}.goal-route li{break-inside:avoid}.required-label{display:inline-block;margin-left:.55rem;padding:.05rem .45rem;background:#e4f0d3;border-radius:5px}.lesson-body table{border-collapse:collapse;text-align:left;margin:.4rem 0 1rem}.lesson-body caption{text-align:left;font-weight:750}.lesson-body th,.lesson-body td{padding:.28rem .65rem;border-bottom:1px solid var(--border)}@media(max-width:600px){.goal-route ol{columns:1}}
+  <meta name="description" content="Build a prerequisite-complete lesson packet for your exact file-size budget. Preview it, download it, and study offline.">
+  <meta name="theme-color" content="#1b3026">
+  <title>Fieldpack — Offline Study Studio</title>
+  <style>:root{color-scheme:light;--paper:#f4f1e6;--white:#fdfcf5;--ink:#1b3026;--muted:#4d6154;--line:#cdd3c6;--forest:#234b38;--sage:#dbe6ce;--gold:#efbc73;--clay:#7c3e25;--mono:ui-monospace,Consolas,monospace;font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}button,input,select{font:inherit;color:inherit}button,summary,select,input[type=range]{cursor:pointer}a{color:inherit;text-underline-offset:.2em}:focus-visible{outline:3px solid #a95130;outline-offset:3px}button{border:0}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.05em;line-height:1.03}h1{font-size:clamp(2.5rem,6vw,5.15rem)}h1 em{font-weight:inherit;color:var(--forest)}h2{font-size:clamp(1.8rem,3vw,2.75rem)}h3{font-size:.96rem;line-height:1.3}.wrap{width:min(1260px,calc(100% - 80px));margin-inline:auto}.skip{position:absolute;z-index:3;left:1rem;top:-5rem;background:white;padding:.65rem}.skip:focus{top:1rem}.hint{font-size:.8rem;color:var(--muted)}.eyebrow,.edition{font:700 .69rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.12em}
+.masthead{background:var(--ink);color:#fffdf0}.top{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:1rem}.top nav{display:flex;gap:1.4rem;font-size:.84rem}.top a{text-decoration:none}.top a:hover{text-decoration:underline}.brand{display:flex;align-items:center;gap:.57rem;font-weight:790;letter-spacing:-.055em;font-size:1.4rem}.mark{display:grid;place-items:center;color:var(--ink);background:var(--gold);width:28px;height:28px;border-radius:4px;line-height:1;font-family:var(--mono)}.edition{color:#e2e9d9}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 250px;align-items:center;gap:2rem;padding:2.2rem 0 2.65rem}.intro .eyebrow{margin-bottom:.6rem;color:var(--clay)}.intro p:last-child{color:var(--muted);margin-top:.75rem;max-width:64ch}.fieldnote{background:#e7eadb;border:1px solid #aab8a4;padding:1rem 1.12rem;display:grid;grid-template-columns:auto 1fr auto;gap:.4rem;align-items:center;font:750 .62rem var(--mono);letter-spacing:.1em;transform:rotate(2deg)}.note-line{border-top:1px dashed #597060}.fieldnote div{grid-column:1/-1;margin-top:.9rem;font:italic 1.5rem/1.08 Georgia,serif;letter-spacing:0;color:var(--forest)}
+.studio{background:var(--white);border:1px solid #aab9a6;scroll-margin-top:1rem}.studio-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;padding:1.1rem 1.4rem;border-bottom:1px solid var(--line)}.studio-head .eyebrow{color:var(--muted);margin-bottom:.35rem}.unit-count{font:700 .72rem var(--mono);color:var(--muted);white-space:nowrap}.layout{display:grid;grid-template-columns:minmax(230px,.69fr) minmax(0,2fr)}.controls{padding:1.15rem 1.3rem;background:#eeefe3;border-right:1px solid var(--line)}.controls label,dialog label{display:block;font-size:.83rem;font-weight:750}.controls select,dialog select{width:100%;background:var(--white);border:1px solid #98aa99;padding:.5rem .6rem;border-radius:4px;margin:.28rem 0 .78rem}.budget-head{display:flex;align-items:center;justify-content:space-between;gap:.4rem;margin-top:.33rem}.budget-head div{display:flex;align-items:center;gap:.25rem;font:700 .76rem var(--mono)}input[type=number]{width:5.6rem;padding:.34rem;border:1px solid #98aa99;border-radius:4px;background:var(--white);font-family:var(--mono)}input[type=range]{width:100%;margin:.4rem 0 0;min-height:26px;accent-color:var(--forest)}.controls .hint{margin:.35rem 0 .65rem}.download,.primary,.fit{display:flex;justify-content:space-between;background:var(--forest);color:white;width:100%;padding:.65rem .8rem;border-radius:4px;font-weight:750;margin-top:.65rem}.download:disabled{background:#d9e0d2;color:#4d6154;cursor:default}.fit{background:var(--sage);color:var(--ink);border:1px solid #aab9a6}.teacher-link{margin-top:.35rem;min-height:37px;border-top:1px solid var(--line);background:none;padding:.55rem 0;text-align:left;width:100%;color:var(--forest);text-decoration:underline;text-underline-offset:.2em;font-size:.84rem;font-weight:650}
+.readout{padding:1rem 1.4rem .85rem;background:#243c30;color:#fffdf3}.readout-head{display:flex;justify-content:space-between;align-items:end;gap:.6rem}.readout-head strong{display:block;font:650 clamp(1.55rem,3vw,2rem)/1.25 var(--mono);margin:.2rem 0}.readout .eyebrow{color:#d9e6d0}.fit-label{font:700 .72rem var(--mono);background:#dce9d0;color:var(--ink);padding:.3rem .45rem;border-radius:3px}.fit-label.blocked{background:#ffd4b4;color:#5a2c1a}.meter{height:7px;background:#5d7163;display:flex;margin:.62rem 0;border-radius:2px;overflow:hidden}.meter span:first-child{background:#efbc73}.meter span:last-child{background:#a4c299}.meter-key{display:flex;flex-wrap:wrap;gap:.2rem 1rem;font-size:.76rem;color:#f0f3e8}.meter-key span{display:flex;gap:.35rem;align-items:center}.meter-key i{width:.55rem;height:.55rem;background:#a4c299}.meter-key span:first-child i{background:var(--gold)}
+.views{display:flex;gap:.5rem;border-bottom:1px solid var(--line);padding:0 1.1rem}.views button{background:none;min-height:46px;padding:.45rem .55rem;border-bottom:3px solid transparent;font-size:.85rem;font-weight:740}.views button[aria-selected=true]{border-color:#8d4629;color:#773e27}.path-layout{display:grid;grid-template-columns:minmax(172px,.86fr) minmax(0,1.17fr)}.path-list{padding:.95rem .9rem .95rem 1.2rem;border-right:1px solid var(--line)}.steps,.path-list ul{margin:.45rem 0 0;padding:0;list-style:none}.steps{counter-reset:lesson}.steps li{counter-increment:lesson;position:relative}.steps li:not(:last-child)::before{content:"";position:absolute;left:15px;top:25px;bottom:-8px;border-left:1px solid #aebcaa}.step{display:flex;position:relative;align-items:center;gap:.52rem;width:100%;min-height:37px;text-align:left;padding:.29rem .25rem;background:none;font-size:.8rem;line-height:1.32}.steps .step::before{content:counter(lesson,decimal-leading-zero);display:grid;place-items:center;flex:0 0 24px;height:24px;border:1px solid #aab9a6;background:var(--white);border-radius:3px;font:700 .64rem var(--mono)}.step[aria-current=true]{background:#e9efdd;font-weight:750}.steps .step.target::before{background:#f2d2a2;border-color:#a47248}.step:hover,.quiet-button:hover{background:#f0f1e4}.path-list details{margin-top:.6rem;border-top:1px solid var(--line);padding-top:.5rem;font-size:.81rem}.lesson-detail{padding:1.2rem 1.25rem;align-self:start}.lesson-detail .eyebrow{color:var(--clay);margin-bottom:.35rem}.lesson-detail h3{font:500 clamp(1.3rem,2.25vw,2rem)/1.12 Georgia,serif;letter-spacing:-.025em;margin-bottom:.72rem}.lesson-detail p{font-size:.89rem;margin-bottom:.65rem}.lesson-detail dl{margin:.75rem 0;font-size:.77rem}.lesson-detail dt{font-weight:750}.lesson-detail dd{margin:.2rem 0 .55rem}.edge-link,.quiet-button{background:transparent;text-decoration:underline;text-underline-offset:.16em;font-weight:700;padding:.2rem .35rem;margin:.1rem .28rem .1rem 0;text-align:left}.edge-link{background:#e7eddf;border-radius:4px;font-size:.77rem}.lesson-detail .hint{margin-top:.9rem}.preview-meta{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem 1.25rem;background:#e9ecdf;font-size:.76rem}.preview-meta button{font-size:.76rem;white-space:nowrap}.preview-meta + iframe{display:block;width:100%;height:590px;border:0;background:var(--paper)}
+.method{display:grid;grid-template-columns:1fr .8fr;gap:2.1rem;padding:2.2rem 0;align-items:start}.method h2{margin:.32rem 0 .55rem}.method p{max-width:58ch;color:var(--muted)}.method details{background:#e7ebde;padding:.85rem 1rem;border:1px solid var(--line);font-size:.83rem}.method summary{font-weight:750}.method details p,.method details a{display:block;margin:.5rem 0}.compare-row{display:flex;justify-content:space-between;gap:1rem;padding:.2rem 0}.foot{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding:1rem 0 1.4rem;font-size:.78rem;color:var(--muted)}
+dialog{width:min(510px,calc(100% - 24px));max-height:90vh;border:1px solid #829783;background:var(--white);color:var(--ink);padding:1.25rem}dialog::backdrop{background:#1b3026aa}dialog header{display:flex;justify-content:space-between;gap:.5rem;align-items:start;margin-bottom:.7rem}dialog h2{font-size:1.85rem}dialog header button{font-size:1.25rem;min-width:36px;text-align:center}dialog .hint{margin:0 0 .5rem}dialog fieldset{margin:.8rem 0;border:1px solid var(--line);max-height:265px;overflow:auto}dialog legend{font-size:.86rem;font-weight:750}#edit-deps label{min-height:30px;font-size:.84rem;font-weight:500}.editor-actions{display:flex;gap:.5rem;justify-content:space-between;align-items:center;flex-wrap:wrap}.editor-actions .primary{width:auto;margin:0}
+@media(max-width:900px){.wrap{width:calc(100% - 40px)}.intro{grid-template-columns:1fr 185px}.layout{grid-template-columns:222px minmax(0,1fr)}.controls{padding:1rem}.path-layout{grid-template-columns:minmax(142px,.9fr) minmax(0,1.1fr)}.path-list,.lesson-detail{padding:.9rem}}
+@media(max-width:680px){.wrap{width:calc(100% - 26px)}.top{min-height:54px}.top nav{gap:.8rem}.edition,.fieldnote{display:none}.intro{display:block;padding:1.3rem 0 1.5rem}.intro p:last-child{font-size:.91rem}.studio-head{padding:.9rem;flex-wrap:wrap;gap:.4rem}.layout,.method{grid-template-columns:1fr}.controls{border-right:0;border-bottom:1px solid var(--line)}.method{gap:1rem;padding:1.55rem 0}.readout{padding:.9rem 1rem}.path-layout{grid-template-columns:1fr}.path-list{border-right:0;border-bottom:1px solid var(--line)}.preview-meta{padding:.45rem .55rem;gap:.4rem}.preview-meta+iframe{height:490px}.foot{flex-wrap:wrap}}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.meter-key span i.optional-dot{background:#a4c299}
+.mobile-fit{display:none}@media(max-width:680px){.mobile-fit{display:block;padding:.38rem .5rem;background:#dfe8d4;color:var(--ink);font:700 .72rem/1.45 var(--mono)}}
 </style>
   <script type="module">const goals = {
   balanced: 'Whole unit',
@@ -54,7 +59,7 @@ const lessons = syllabus.map(([id, unit, title, prerequisites, value, concept, e
   id, unit, title, prerequisites, value, concept, example, question, answer,
 }));
 
-const priority = { equations: 'Equations', graphs: 'Graphs', systems: 'Systems' };
+const priority = { equations: 'Equations', graphs: 'Graphs', systems: 'Systems', rates: 'Rates', percent: 'Percents', applied: 'Applications' };
 const scoreLesson = (lesson, goal, multiplier = 3) => lesson.value * (lesson.unit === priority[goal] ? multiplier : 1);
 const targets = { equations: 'multistep', graphs: 'line', systems: 'plans' };
 
@@ -64,6 +69,30 @@ const rateTable = {
   rows: [[5, '$20', '$19'], [6, '$22', '$22'], [7, '$24', '$25']],
 };
 
+const proportionLessons = [
+  ['fractions', 'Foundations', 'Find equivalent fractions', [], 3, 'Multiply or divide the numerator and denominator by the same nonzero number.', 'Multiply both parts of 2/3 by 4 to get 8/12. They represent the same share.', 'Which fraction equals 3/5?', '9/15. Multiply both parts by 3.', ['6/15', '9/15', '9/10'], 1],
+  ['ratios', 'Foundations', 'Read a ratio in order', ['fractions'], 4, 'A ratio compares quantities in a stated order. Preserve the labels when writing a fraction or using a colon.', 'If there are 2 red tiles and 5 blue tiles, red to blue is 2:5. Red to all tiles is 2:7.', 'A mix uses 3 cups of oats and 2 cups of nuts. What is the oats-to-nuts ratio?', '3:2, because oats are listed first.', ['2:3', '3:5', '3:2'], 2],
+  ['unit-rate', 'Rates', 'Calculate a unit rate', ['ratios'], 5, 'Divide the first quantity by the second to find how much goes with one unit.', 'Five notebooks cost $15, so the unit rate is $15 ÷ 5 = $3 per notebook.', 'Four granola bars cost $6. What is the price per bar?', '$1.50 per bar. Divide 6 by 4.', ['$1.50', '$2', '$2.50'], 0],
+  ['scale', 'Rates', 'Scale a recipe', ['ratios'], 6, 'Find the scale factor by dividing the new serving count by the original. Multiply each ingredient by that same factor.', 'Going from 4 to 10 servings means multiplying by 2.5. If the original uses 2 cups of flour, use 5 cups.', 'A recipe serves 6 and uses 3 cups of rice. How much rice is needed for 15 servings?', '7.5 cups. Multiply 3 by 15 ÷ 6.', ['5 cups', '6 cups', '7.5 cups'], 2],
+  ['best-buy', 'Rates', 'Compare two unit prices', ['unit-rate'], 8, 'Convert both offers to the same unit before comparing. A lower unit price means less cost for the same quantity.', 'An 8-ounce pack at $4 is $0.50 per ounce. An 18-ounce pack at $8.10 is $0.45 per ounce.', 'Which costs less per ounce, 10 ounces for $6 or 15 ounces for $8.25?', 'The 15-ounce pack costs $0.55 per ounce. The 10-ounce pack costs $0.60.', ['10 ounces for $6', '15 ounces for $8.25', 'Same unit price'], 1],
+  ['hundred', 'Percents', 'Convert a percent to a decimal', ['fractions'], 4, 'Percent means per hundred. Divide the percent by 100 to get its decimal form.', '37% means 37/100, or 0.37. A percent above 100 becomes a decimal greater than one.', 'Write 8% as a decimal.', '0.08. Divide 8 by 100.', ['0.8', '0.08', '0.008'], 1],
+  ['portion', 'Percents', 'Find a percent of an amount', ['hundred'], 5, 'Write the percent as a decimal and multiply by the whole amount.', 'Thirty percent of 80 is 0.30 × 80 = 24.', 'What is 15% of 60?', '9. Multiply 0.15 by 60.', ['4', '9', '15'], 1],
+  ['discount', 'Percents', 'Calculate a sale price', ['portion'], 8, 'Find the discount amount and subtract it from the original price.', 'A 25% discount on $40 takes off $10, leaving a $30 sale price.', 'What is the sale price of a $36 item at 20% off?', '$28.80. The discount is $7.20.', ['$7.20', '$27.00', '$28.80'], 2],
+  ['change', 'Percents', 'Calculate percent change', ['hundred', 'unit-rate'], 5, 'Divide the absolute change by the original amount, then multiply by 100. State whether it increased or decreased.', 'A drop from 40 to 30 is a decrease of 10. The decrease is 10 ÷ 40 = 25%.', 'A cost rises from $20 to $26. What is the percent increase?', '30%. Divide the increase of 6 by the original 20.', ['6%', '23%', '30%'], 2],
+  ['compare-sale', 'Applications', 'Compare sale prices per unit', ['best-buy', 'discount'], 9, 'Apply each discount before comparing the prices per unit.', 'Ten ounces reduced from $8 by 25% costs $6, or $0.60 per ounce. Twelve ounces for $6.60 costs $0.55 per ounce.', 'Which is cheaper per ounce, 8 ounces at $6 with 20% off or 12 ounces at $6.60?', 'The 12-ounce pack. It costs $0.55 per ounce, versus $0.60 after the discount on the 8-ounce pack.', ['8-ounce pack', '12-ounce pack', 'They have the same unit price'], 1],
+].map(([id, unit, title, prerequisites, value, concept, example, question, answer, choices, correct]) => ({
+  id, unit, title, prerequisites, value, concept, example, question, answer, quiz: { choices, correct },
+}));
+
+lessons.find(({ id }) => id === 'plans').quiz = { choices: ['3 lessons', '4 lessons', '6 lessons'], correct: 1 };
+
+const curricula = {
+  algebra: { title: 'Linear relationships', label: 'Algebra I', lessons, defaultGoal: 'systems', goals, targets },
+  proportion: { title: 'Ratios and percents', label: 'Pre-algebra', lessons: proportionLessons, defaultGoal: 'percent',
+    goals: { balanced: 'Whole unit', rates: 'Compare unit prices', percent: 'Calculate a sale price', applied: 'Find the better deal' },
+    targets: { rates: 'best-buy', percent: 'discount', applied: 'compare-sale' } },
+};
+
 
 const encoder = new TextEncoder();
 const bytes = (value) => encoder.encode(value).length;
@@ -71,17 +100,17 @@ const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[char]);
 
-const packetStart = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linear relationships · Fieldpack</title><style>
-:root{color-scheme:light;font:17px/1.55 system-ui;color:#183730;background:#f6f3e9}body{max-width:43rem;margin:auto;padding:1.3rem}header{border-bottom:3px solid #245c49;margin-bottom:1.4rem}h1,h2{line-height:1.15}article{background:#fff;padding:1.1rem 1.3rem;margin:1rem 0;border:1px solid #9baea1;border-radius:.6rem}article:target{outline:2px solid #245c49}small{color:#426255}details{background:#edf3e9;padding:.7rem}summary{cursor:pointer;font-weight:650}a{color:#245c49}:focus-visible{outline:3px solid #245c49;outline-offset:4px}table{border-collapse:collapse;text-align:left;margin:1rem 0}caption{font-weight:700;text-align:left}th,td{padding:.3rem .6rem;border-bottom:1px solid #9baea1}@media print{article{break-inside:avoid}}
-</style><header><p><strong>Fieldpack</strong> · Offline Algebra I</p><h1>Linear relationships</h1><p>Work from top to bottom. Read each example, try the question, then reveal the answer.</p></header><main>`;
-const packetEnd = '</main></html>';
-const overhead = bytes(packetStart + packetEnd);
+const packetStart = (title) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline'"><title>${escapeHTML(title)} · Fieldpack</title><style>
+:root{color-scheme:light;font:16px/1.58 system-ui;color:#192f27;background:#f7f4e9}body{max-width:39rem;margin:auto;padding:1.35rem}header{border-bottom:2px solid #284e3d;margin-bottom:1.4rem}h1,h2{font-family:Georgia,serif;line-height:1.13}h1{font-size:2.35rem;margin:.35em 0}h2{margin:.25em 0 .55em}article{padding:1rem 0;margin:1rem 0;border-top:1px solid #9baea1}article:target{border-top:3px solid #245c49}small{color:#426255}details,fieldset{background:#edf3e9;padding:.75rem;border:0;margin:.6rem 0}summary{cursor:pointer;font-weight:650}a{color:#245c49}:focus-visible{outline:3px solid #245c49;outline-offset:3px}table{border-collapse:collapse;text-align:left;margin:1rem 0}caption{font-weight:700;text-align:left}th,td{padding:.3rem .55rem;border-bottom:1px solid #9baea1}fieldset label{display:block;padding:.25rem}button{font:inherit;color:white;background:#284e3d;border:0;padding:.3rem .65rem;cursor:pointer}output{display:block;font-weight:650}output:empty{display:none}@media print{article{break-inside:avoid}}
+</style><header><p><strong>Fieldpack</strong> · Offline study packet</p><h1>${escapeHTML(title)}</h1><p>Read the worked examples and try the exercises. Answer checks work offline.</p></header><main>`;
+const packetEnd = `</main><script>document.querySelectorAll('[data-quiz]').forEach(q=>{q.querySelector('button').onclick=()=>{const c=q.querySelector('input:checked'),o=q.querySelector('output');o.textContent=!c?'Choose an answer first.':c.hasAttribute('data-correct')?'Correct. Open the explanation to check your reasoning.':'Try again, or open the explanation for a worked answer.'}})<\/script></html>`;
 
 function lessonHTML(lesson) {
   const { unit, title, concept, example, question, answer } = Object.fromEntries(
     ['unit', 'title', 'concept', 'example', 'question', 'answer'].map((key) => [key, escapeHTML(lesson[key])]),
   );
-  return `<article id="${lesson.id}"><small>${unit}</small><h2>${title}</h2><p>${concept}</p><p><strong>Worked example</strong> ${example}</p>${lesson.id === 'plans' ? tableHTML(rateTable) : ''}<p><strong>Try it</strong> ${question}</p><details><summary>Reveal answer</summary><p>${answer}</p></details></article>`;
+  const quiz = lesson.quiz && `<fieldset data-quiz><legend>${question}</legend>${lesson.quiz.choices.map((choice, index) => `<label><input type="radio" name="${lesson.id}"${index === lesson.quiz.correct ? ' data-correct' : ''}> ${escapeHTML(choice)}</label>`).join('')}<button type="button">Check answer</button><output aria-live="polite"></output></fieldset>`;
+  return `<article id="${lesson.id}"><small>${unit}</small><h2>${title}</h2><p>${concept}</p><p><strong>Worked example</strong> ${example}</p>${lesson.id === 'plans' ? tableHTML(rateTable) : ''}${quiz || `<p><strong>Try it</strong> ${question}</p>`}<details><summary>${quiz ? 'Show explanation' : 'Reveal answer'}</summary><p>${answer}</p></details></article>`;
 }
 
 function tableHTML({ caption, headers, rows }) {
@@ -91,13 +120,11 @@ function tableHTML({ caption, headers, rows }) {
 const indexEntry = (lesson) => `<li><a href="#${lesson.id}">${escapeHTML(lesson.title)}</a></li>`;
 const indexOpen = '<nav aria-label="Lessons"><details><summary>Jump to a lesson</summary><ol>';
 const indexClose = '</ol></details></nav>';
-const indexOverhead = bytes(indexOpen + indexClose);
-const packetHTML = (selected) => packetStart + indexOpen + selected.map(indexEntry).join('') + indexClose + selected.map(lessonHTML).join('') + packetEnd;
+const packetHTML = (selected, title = 'Linear relationships') => packetStart(title) + indexOpen + selected.map(indexEntry).join('') + indexClose + selected.map(lessonHTML).join('') + packetEnd;
 
 
-const shellSize = overhead + indexOverhead;
-
-function createSolver(curriculum) {
+function createSolver(curriculum, title = 'Linear relationships') {
+  const shellSize = bytes(packetHTML([], title));
   const closures = [];
   const items = curriculum.map((lesson, index) => {
     const dependencies = lesson.prerequisites.map((id) => {
@@ -105,7 +132,7 @@ function createSolver(curriculum) {
       if (position < 0 || position >= index) throw new Error(`Invalid prerequisite for ${lesson.id}`);
       return position;
     });
-    const bit = 1 << index;
+    const bit = 1n << BigInt(index);
     closures.push(dependencies.reduce((mask, at) => mask | closures[at], bit));
     return { ...lesson, bit, dependencies, size: bytes(lessonHTML(lesson) + indexEntry(lesson)) };
   });
@@ -119,37 +146,59 @@ function createSolver(curriculum) {
   }
 
   const better = (a, b) => a.score > b.score || (a.score === b.score && a.size < b.size);
-  const requiredMask = (id) => id ? closures[items.findIndex((item) => item.id === id)] : 0;
+  const requiredMask = (id) => id ? closures[items.findIndex((item) => item.id === id)] : 0n;
+  const bySize = (a, b) => a.size - b.size || b.score - a.score || Number(a.mask > b.mask) - Number(a.mask < b.mask);
+  const direct = items.map((item) => item.dependencies.reduce((mask, at) => mask | items[at].bit, 0n));
+  const liveAfter = [];
+  let live = 0n;
+  for (let index = items.length - 1; index >= 0; index -= 1) {
+    liveAfter[index] = live;
+    live |= direct[index];
+  }
 
-  function frontier(goal, id, multiplier) {
-    const key = `${goal}/${id}/${multiplier}`;
-    if (cache.has(key)) return cache.get(key);
-    const candidates = [];
-    const initial = requiredMask(id);
-    function enumerate(index, mask) {
-      if (index === items.length) {
-        candidates.push(measure(mask, goal, multiplier));
-        return;
-      }
-      const { bit } = items[index];
-      enumerate(index + 1, mask);
-      const required = closures[index] ^ bit;
-      if (!(mask & bit) && (mask & required) === required) enumerate(index + 1, mask | bit);
-    }
-    enumerate(0, initial);
-    candidates.sort((a, b) => a.size - b.size || b.score - a.score || a.mask - b.mask);
+  function prune(candidates) {
+    candidates.sort(bySize);
     let best = -1;
-    const efficient = candidates.filter(({ score }) => {
+    return candidates.filter(({ score }) => {
       if (score <= best) return false;
       best = score;
       return true;
     });
+  }
+
+  function frontier(goal, id, multiplier) {
+    const key = `${goal}/${id}/${multiplier}`;
+    if (cache.has(key)) return cache.get(key);
+    const initial = requiredMask(id);
+    let states = [{ mask: 0n, size: shellSize, score: 0 }];
+    let transitions = 0;
+    let peakStates = 1;
+    for (const [index, item] of items.entries()) {
+      const groups = new Map();
+      const priority = scoreLesson(item, goal, multiplier);
+      function add(state) {
+        const signature = state.mask & liveAfter[index];
+        if (!groups.has(signature)) groups.set(signature, []);
+        groups.get(signature).push(state);
+        transitions += 1;
+      }
+      for (const state of states) {
+        if (!(initial & item.bit)) add(state);
+        if ((state.mask & direct[index]) === direct[index]) {
+          add({ mask: state.mask | item.bit, size: state.size + item.size, score: state.score + priority });
+        }
+      }
+      states = [...groups.values()].flatMap(prune);
+      peakStates = Math.max(peakStates, states.length);
+    }
+    const efficient = { states, transitions, peakStates };
     cache.set(key, efficient);
     return efficient;
   }
 
   function optimize(budget, goal, id = '', multiplier = 3) {
-    return frontier(goal, id, multiplier).findLast((candidate) => candidate.size <= budget) ?? null;
+    const result = frontier(goal, id, multiplier).states.findLast((candidate) => candidate.size <= budget);
+    return result ? { ...result, selected: items.filter(({ bit }) => result.mask & bit) } : null;
   }
 
   function syllabusOrder(budget, goal, id = '', multiplier = 3) {
@@ -197,190 +246,334 @@ function createSolver(curriculum) {
   }
 
   return { items, fullSize, optimize, syllabusOrder, greedy, multiStart,
-    minimumPacket: (id, goal) => measure(requiredMask(id), goal, 3) };
+    minimumPacket: (id, goal) => measure(requiredMask(id), goal, 3),
+    searchStats: (goal, id = '', multiplier = 3) => {
+      const { transitions, peakStates } = frontier(goal, id, multiplier);
+      return { transitions, peakStates };
+    } };
 }
 
 const { items, fullSize, optimize, syllabusOrder, greedy, multiStart, minimumPacket } = createSolver(lessons);
 
 
 const get = (id) => document.getElementById(id);
+const curriculum = get('curriculum');
 const goal = get('goal');
-const budget = get('budget');
-const pin = get('pin');
-const fit = get('fit-goal');
+const target = get('target');
+const cap = get('cap');
+const range = get('budget');
+const fit = get('fit');
 const download = get('download');
-const min = 3500;
-const step = 50;
-const max = Math.ceil(fullSize / step) * step;
-const format = (size) => `${size.toLocaleString('en-US')} B`;
-const short = (size) => `${(size / 1000).toFixed(2)} kB`;
-
-for (const [value, title] of Object.entries(goals)) goal.add(new Option(title, value));
-goal.value = 'systems';
-Object.assign(budget, { min, max, step, value: 8500 });
-get('lesson-count').textContent = `${items.length} lessons · Algebra I`;
-get('min').textContent = short(min);
-get('max').textContent = short(max);
-
+const editor = get('editor');
+const editLesson = get('edit-lesson');
+const tabs = [get('path-tab'), get('preview-tab')];
+const fmt = (value) => `${value.toLocaleString('en-US')} B`;
+const savedPlans = new Map();
+const storageKey = 'fieldpack-curriculum-v1';
+let overrides;
+try { overrides = JSON.parse(localStorage.getItem(storageKey)) ?? {}; }
+catch { overrides = {}; }
+let unit;
+let solver;
 let packet;
+let minimum;
+let html = '';
+let currentLesson = '';
+let view = 0;
+let limit = 0;
 
-function render() {
-  const limit = budget.valueAsNumber;
-  const focus = goal.value;
-  pin.disabled = !targets[focus];
-  const targetId = pin.checked ? targets[focus] : '';
-  const target = items.find(({ id }) => id === targetId);
-  const minimum = target ? minimumPacket(targetId, focus) : null;
-  packet = optimize(limit, focus, targetId);
-  const { selected, score, size } = packet ?? { selected: [], score: 0, size: 0 };
-  const selectedIds = new Set(selected.map(({ id }) => id));
-  const possible = items.reduce((sum, item) => sum + scoreLesson(item, focus), 0);
-  const excluded = items.filter(({ id }) => !selectedIds.has(id));
-
-  budget.setAttribute('aria-valuetext', `${limit} bytes`);
-  get('budget-display').textContent = short(limit);
-  get('size-badge').textContent = packet ? format(size) : 'Over budget';
-  get('summary').textContent = packet
-    ? `${selected.length} of ${items.length} lessons · ${score} of ${possible} priority points · ${format(limit - size)} free`
-    : `${target.title} and its prerequisites need ${format(minimum.size)}. The current budget is ${format(limit)}.`;
-  get('budget-fill').style.width = `${size / limit * 100}%`;
-  get('goal-route').hidden = !target;
-  if (target) {
-    const required = minimum.selected.filter(({ id }) => id !== targetId);
-    get('goal-route').innerHTML = `<div class="route-title"><span>Required exercise</span><strong>${escapeHTML(target.title)}</strong></div><details><summary>${required.length} earlier lessons · ${format(minimum.size)} minimum</summary><ol>${required.map(({ title }) => `<li>${escapeHTML(title)}</li>`).join('')}</ol></details>`;
-  }
-  fit.hidden = !!packet;
-  if (!packet) fit.textContent = `Raise limit to ${format(Math.ceil(minimum.size / step) * step)}`;
-  get('download-status').textContent = '';
-  download.disabled = selected.length === 0;
-
-  const grouped = new Map();
-  for (const lesson of selected) {
-    if (!grouped.has(lesson.unit)) grouped.set(lesson.unit, []);
-    grouped.get(lesson.unit).push(lesson);
-  }
-  const previous = new Set([...get('lessons').querySelectorAll('details[open][id]')].map(({ id }) => id));
-  get('lessons').innerHTML = [...grouped].map(([unit, lessons]) => `
-    <section aria-label="${unit}"><h4 class="group-title">${unit}</h4>
-      ${lessons.map((lesson) => {
-        const requires = lesson.dependencies.map((index) => items[index].title).join(', ');
-        const preview = `preview-${lesson.id}`;
-        const answer = `answer-${lesson.id}`;
-        return `<details class="lesson" id="${preview}"${previous.has(preview) ? ' open' : ''}>
-          <summary>${escapeHTML(lesson.title)}${lesson.id === targetId ? ' <span class="required-label">Required</span>' : ''}</summary><div class="lesson-body">
-          ${requires ? `<p class="hint">Uses ${escapeHTML(requires)}</p>` : ''}
-          <p>${escapeHTML(lesson.concept)}</p><p><strong>Worked example</strong> ${escapeHTML(lesson.example)}</p>
-          ${lesson.id === 'plans' ? tableHTML(rateTable) : ''}<p><strong>Try it</strong> ${escapeHTML(lesson.question)}</p>
-          <details class="answer" id="${answer}"${previous.has(answer) ? ' open' : ''}><summary>Reveal answer</summary><p>${escapeHTML(lesson.answer)}</p></details></div></details>`;
-      }).join('')}
-    </section>`).join('');
-  get('omitted-title').parentElement.hidden = !packet;
-  get('omitted-title').textContent = `Lessons left out (${excluded.length})`;
-  get('omitted-list').innerHTML = excluded.length ? excluded.map(({ id, title }) => {
-    const item = items.find((candidate) => candidate.id === id);
-    const missing = item.dependencies.filter((index) => !selectedIds.has(items[index].id));
-    const note = missing.length ? ` · needs ${missing.map((index) => items[index].title).join(', ')}` : '';
-    return `<li>${escapeHTML(title + note)}</li>`;
-  }).join('') : '<li>All lessons fit at this budget.</li>';
-
-  const comparison = packet ? [['Exact optimizer', packet], ['Multi-start greedy', multiStart(limit, focus, targetId)], ['Greedy points per byte', greedy(limit, focus, targetId)], ['Syllabus order', syllabusOrder(limit, focus, targetId)]] : [];
-  get('comparison').innerHTML = comparison.map(([name, result]) => `<div class="compare-row">
-    <div class="compare-label"><strong>${name}</strong><span>${result.score} / ${possible} points</span></div>
-    <span class="compare-track" aria-hidden="true"><span style="width:${result.score / possible * 100}%"></span></span></div>`).join('') || '<p>No method can fit the required exercise at this budget.</p>';
+function options(select, entries) {
+  select.replaceChildren(...entries.map(([id, name]) => new Option(name, id)));
 }
 
-goal.addEventListener('change', render);
-pin.addEventListener('change', render);
-budget.addEventListener('input', render);
-fit.addEventListener('click', () => {
-  budget.value = Math.ceil(minimumPacket(targets[goal.value], goal.value).size / step) * step;
-  budget.focus();
+function instructorLessons() {
+  const entries = overrides[curriculum.value] ?? {};
+  return unit.lessons.map((lesson, at) => {
+    const edit = entries[lesson.id];
+    if (!edit) return lesson;
+    const allowed = unit.lessons.slice(0, at).map(({ id }) => id);
+    const validPriority = Number.isInteger(edit.value) && edit.value >= 1 && edit.value <= 99;
+    const prerequisites = Array.isArray(edit.prerequisites)
+      ? [...new Set(edit.prerequisites.filter((id) => allowed.includes(id)))] : lesson.prerequisites;
+    return { ...lesson, prerequisites, value: validPriority ? edit.value : lesson.value };
+  });
+}
+
+function loadUnit() {
+  unit = curricula[curriculum.value];
+  solver = createSolver(instructorLessons(), unit.title);
+  const plan = savedPlans.get(curriculum.value);
+  options(goal, Object.entries(unit.goals));
+  options(target, [['', 'No required exercise'], ...solver.items.map(({ id, title }) => [id, title])]);
+  goal.value = plan?.goal ?? unit.defaultGoal;
+  target.value = plan?.target ?? unit.targets[goal.value] ?? '';
+  limit = plan?.limit ?? solver.fullSize;
+  if (!plan && target.value) limit = Math.min(solver.fullSize, Math.ceil((solver.minimumPacket(target.value, goal.value).size + 750) / 500) * 500);
+  Object.assign(range, { min: 1, max: solver.fullSize, step: 1 });
+  currentLesson = target.value;
+  get('studio-title').textContent = unit.title;
+  get('unit-count').textContent = `${unit.label} · ${solver.items.length} lessons`;
   render();
-});
-download.addEventListener('click', () => {
-  if (!packet) return;
-  const file = new Blob([packetHTML(packet.selected)], { type: 'text/html;charset=utf-8' });
-  if (file.size !== packet.size || file.size > budget.valueAsNumber) {
-    get('download-status').textContent = 'The file size changed. Adjust the budget and try again.';
+}
+
+function pathButton(lesson) {
+  return `<li><button class="step${lesson.id === target.value ? ' target' : ''}" type="button" data-lesson="${lesson.id}" aria-current="${lesson.id === currentLesson}">${escapeHTML(lesson.title)}${lesson.id === target.value ? ' <span class="sr-only">(required exercise)</span>' : ''}</button></li>`;
+}
+
+function edgeLink(lesson) {
+  return `<button class="edge-link" type="button" data-lesson="${lesson.id}">${escapeHTML(lesson.title)}</button>`;
+}
+
+function selectLesson(id, focusDetail = false) {
+  const lesson = solver.items.find((item) => item.id === id);
+  if (!lesson) return;
+  currentLesson = id;
+  get('path-panel').querySelectorAll('.step').forEach((button) => {
+    button.setAttribute('aria-current', String(button.dataset.lesson === id));
+  });
+  const predecessors = lesson.dependencies.map((at) => solver.items[at]);
+  const next = solver.items.filter((item) => item.prerequisites.includes(id) && (packet?.selected ?? minimum?.selected ?? []).includes(item));
+  get('lesson-detail').innerHTML = `<p class="eyebrow">${lesson.id === target.value ? 'Required exercise' : escapeHTML(lesson.unit)} · ${fmt(lesson.size)}</p>
+    <h3 id="lesson-title" tabindex="-1">${escapeHTML(lesson.title)}</h3><p>${escapeHTML(lesson.concept)}</p>
+    <dl><dt>Learn first</dt><dd>${predecessors.length ? predecessors.map(edgeLink).join('') : 'No earlier lesson needed'}</dd>
+    ${next.length ? `<dt>Used by</dt><dd>${next.map(edgeLink).join('')}</dd>` : ''}</dl>
+    <p><strong>Worked example</strong> ${escapeHTML(lesson.example)}</p>`;
+  if (focusDetail) get('lesson-title').focus();
+}
+
+function renderPreview(reset = false) {
+  const frame = get('preview');
+  get('preview-note').textContent = packet ? `Same file as download · ${fmt(packet.size)}` : 'Raise the cap to preview this packet.';
+  get('preview-reset').hidden = !packet;
+  frame.hidden = !packet;
+  if (reset || frame.srcdoc !== html) frame.srcdoc = html;
+}
+
+function renderComparison() {
+  if (!get('compare').open) return;
+  const output = get('comparison');
+  if (!packet) {
+    output.textContent = 'The required path is over budget for every method.';
     return;
   }
-  const url = URL.createObjectURL(file);
+  const run = (method) => solver[method](limit, goal.value, target.value).score;
+  output.innerHTML = [['Exact optimizer', packet.score], ['Multi-start greedy', run('multiStart')],
+    ['One-pass greedy', run('greedy')], ['Syllabus order', run('syllabusOrder')]].map(([name, points]) =>
+    `<div class="compare-row"><strong>${name}</strong><span>${points} points</span></div>`).join('');
+}
+
+function render() {
+  cap.value = limit;
+  range.value = Math.min(limit, solver.fullSize);
+  range.setAttribute('aria-valuetext', fmt(Math.min(limit, solver.fullSize)));
+  minimum = solver.minimumPacket(target.value, goal.value);
+  packet = solver.optimize(limit, goal.value, target.value);
+  html = packet?.selected.length ? packetHTML(packet.selected, unit.title) : '';
+  const essential = target.value ? minimum.size : 0;
+  const optional = packet ? packet.size - essential : 0;
+  const percent = (value) => `${Math.min(100, value / limit * 100)}%`;
+  get('packet-label').textContent = packet ? 'Packed file' : 'Minimum to fit';
+  get('packet-bytes').textContent = fmt(packet?.size ?? minimum.size);
+  get('fit-label').textContent = packet ? (html ? 'Within cap' : 'No lessons fit') : 'Over budget';
+  get('fit-label').classList.toggle('blocked', !html);
+  get('mobile-fit').textContent = packet
+    ? `${fmt(packet.size)} packed · ${fmt(limit - packet.size)} free`
+    : `${fmt(minimum.size)} needed · ${fmt(minimum.size - limit)} over cap`;
+  get('essential-bar').style.width = percent(essential);
+  get('extra-bar').style.width = percent(optional);
+  get('summary').innerHTML = packet
+    ? `${essential ? `<span><i></i>${fmt(essential)} required path</span>` : ''}${optional ? `<span><i class="optional-dot"></i>${fmt(optional)} ${essential ? 'extra lessons' : 'file including reader'}</span>` : ''}<span>${fmt(limit - packet.size)} free</span><span>${packet.selected.length} lessons · ${packet.score} priority points</span>`
+    : `<span>Cap ${fmt(limit)} · short by ${fmt(minimum.size - limit)}</span>`;
+  fit.hidden = !!packet;
+  fit.textContent = `Use minimum · ${fmt(minimum.size)}`;
+  download.disabled = !html;
+  get('download-status').textContent = '';
+  get('teacher').querySelector('span').textContent = Object.keys(overrides[curriculum.value] ?? {}).length ? 'Edited ↗' : '↗';
+
+  const route = target.value ? minimum.selected : packet?.selected ?? [];
+  const extra = target.value ? (packet?.selected ?? []).filter((lesson) => !route.includes(lesson)) : [];
+  if (![...route, ...extra].some(({ id }) => id === currentLesson)) currentLesson = target.value || route[0]?.id || '';
+  get('path-title').textContent = target.value ? 'Required route' : 'Packed lessons';
+  get('steps').innerHTML = route.map(pathButton).join('');
+  get('extras').hidden = !extra.length;
+  get('extra-label').textContent = `${extra.length} extra ${extra.length === 1 ? 'lesson' : 'lessons'} in this packet`;
+  get('optional').innerHTML = extra.map(pathButton).join('');
+  if (currentLesson) selectLesson(currentLesson);
+  else get('lesson-detail').innerHTML = '<h3 id="lesson-title">No lesson fits yet</h3><p>Raise the byte cap to add a lesson.</p>';
+  if (view === 1) renderPreview();
+  renderComparison();
+  savedPlans.set(curriculum.value, { goal: goal.value, target: target.value, limit });
+}
+
+function showView(index, focus = false) {
+  view = index;
+  tabs.forEach((tab, at) => {
+    tab.tabIndex = at === index ? 0 : -1;
+    tab.setAttribute('aria-selected', String(at === index));
+    get(tab.getAttribute('aria-controls')).hidden = at !== index;
+  });
+  if (index === 1) renderPreview();
+  if (focus) tabs[index].focus();
+}
+
+function showEditorLesson(restore = false) {
+  const at = solver.items.findIndex(({ id }) => id === editLesson.value);
+  const lesson = restore ? unit.lessons[at] : solver.items[at];
+  get('priority').value = lesson.value;
+  get('edit-deps').innerHTML = solver.items.slice(0, at).map(({ id, title }) =>
+    `<label><input type="checkbox" value="${id}"${lesson.prerequisites.includes(id) ? ' checked' : ''}> ${escapeHTML(title)}</label>`).join('') || '<p class="hint">This is the first lesson in the unit.</p>';
+}
+
+options(curriculum, Object.entries(curricula).map(([id, { title }]) => [id, title]));
+curriculum.addEventListener('change', loadUnit);
+goal.addEventListener('change', () => {
+  target.value = unit.targets[goal.value] ?? '';
+  currentLesson = target.value;
+  render();
+});
+target.addEventListener('change', () => { currentLesson = target.value; render(); });
+cap.addEventListener('change', () => {
+  const entered = cap.valueAsNumber;
+  if (Number.isFinite(entered)) limit = Math.max(1, Math.min(1000000, Math.round(entered)));
+  render();
+});
+range.addEventListener('input', () => { limit = range.valueAsNumber; render(); });
+fit.addEventListener('click', () => { limit = minimum.size; render(); cap.focus(); });
+get('path-panel').addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-lesson]');
+  if (button) selectLesson(button.dataset.lesson, true);
+});
+tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => showView(index));
+  tab.addEventListener('keydown', (event) => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    showView(event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1 - index, true);
+  });
+});
+get('preview-reset').addEventListener('click', () => renderPreview(true));
+get('compare').addEventListener('toggle', renderComparison);
+download.addEventListener('click', () => {
+  if (!html) return;
+  const file = new Blob([html], { type: 'text/html;charset=utf-8' });
+  if (file.size !== packet.size || bytes(html) > limit) {
+    get('download-status').textContent = 'The file could not be verified. Adjust the cap and try again.';
+    return;
+  }
   const link = document.createElement('a');
+  const url = URL.createObjectURL(file);
   link.href = url;
-  link.download = 'fieldpack-linear-relationships.html';
+  link.download = `fieldpack-${curriculum.value}.html`;
   document.body.append(link);
   link.click();
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  get('download-status').textContent = `Downloaded ${format(file.size)} · ${packet.selected.length} lessons.`;
+  get('download-status').textContent = `Downloaded ${fmt(file.size)} · ${packet.selected.length} lessons.`;
+});
+get('teacher').addEventListener('click', () => {
+  options(editLesson, solver.items.map(({ id, title }) => [id, title]));
+  editLesson.value = currentLesson || solver.items[0].id;
+  showEditorLesson();
+  editor.showModal();
+});
+editLesson.addEventListener('change', () => showEditorLesson());
+get('editor-close').addEventListener('click', () => editor.close());
+get('editor-reset').addEventListener('click', () => showEditorLesson(true));
+get('edit-form').addEventListener('submit', (event) => {
+  event.preventDefault();
+  const id = editLesson.value;
+  const value = get('priority').valueAsNumber;
+  const prerequisites = [...get('edit-deps').querySelectorAll(':checked')].map((input) => input.value);
+  const original = unit.lessons.find((lesson) => lesson.id === id);
+  overrides[curriculum.value] ??= {};
+  const entries = overrides[curriculum.value];
+  if (value === original.value && prerequisites.length === original.prerequisites.length && prerequisites.every((need) => original.prerequisites.includes(need))) delete entries[id];
+  else entries[id] = { value, prerequisites };
+  let persisted = true;
+  try { localStorage.setItem(storageKey, JSON.stringify(overrides)); }
+  catch { persisted = false; }
+  solver = createSolver(instructorLessons(), unit.title);
+  editor.close();
+  render();
+  get('download-status').textContent = persisted ? 'Lesson settings saved.' : 'Lesson settings applied for this session.';
 });
 
-render();
+loadUnit();
 </script>
 </head>
 <body>
   <a class="skip" href="#builder">Skip to packet builder</a>
-  <header class="masthead wrap">
-    <a class="brand" href="#"><span class="mark" aria-hidden="true">▰</span> fieldpack<span class="brand-period">.</span></a>
-    <nav aria-label="Page"><a href="#builder">Builder</a><a href="#method">Method</a></nav>
-    <span class="offline-tag"><span aria-hidden="true"></span> Offline-ready exports</span>
-  </header>
+  <header class="masthead"><div class="wrap top">
+    <a class="brand" href="#"><span class="mark" aria-hidden="true">≋</span> Fieldpack</a>
+    <nav aria-label="Page"><a href="#builder">Build</a><a href="#method">Method</a></nav>
+    <span class="edition">Offline study studio</span>
+  </div></header>
   <main class="wrap">
-    <section class="hero" aria-labelledby="headline">
-      <div class="hero-copy">
-        <p class="eyebrow">Algebra I / Offline learning</p>
-        <h1 id="headline">Pack a lesson.<br><em>Take it offline.</em></h1>
-        <p class="intro">Build a pocket-sized algebra unit with worked examples and self-checks. Pick a goal and a file-size limit, and Fieldpack keeps every prerequisite you’ll need.</p>
-        <a class="hero-link" href="#builder">Build your packet <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="envelope">
-          <div class="art-sheet sheet-back"></div>
-          <div class="art-sheet sheet-middle"></div>
-          <div class="art-sheet sheet-front">
-            <div class="sheet-heading">FIELD NOTES <span>ALG / 01</span></div>
-            <div class="graph"><span class="axis axis-x"></span><span class="axis axis-y"></span><span class="line line-a"></span><span class="line line-b"></span><span class="meet"></span></div>
-            <div class="sheet-caption">Linear relationships</div>
-          </div>
-          <div class="envelope-front"><span>FIELD<br>PACK</span><span class="stamp">↗</span></div>
-        </div>
-        <span class="art-label">01 / THE ALGEBRA PACKET</span>
-      </div>
+    <section class="intro">
+      <div><p class="eyebrow">Small files. Complete lessons.</p><h1>Take the lesson <em>with you.</em></h1>
+      <p>Build one file with the exercise you need and every lesson it depends on. Open it anywhere, even offline.</p></div>
+      <div class="fieldnote" aria-hidden="true"><span>CONNECTED</span><span class="note-line"></span><span>OFFLINE</span><div>Download once.<br>Study anywhere.</div></div>
     </section>
 
-    <section class="workspace" id="builder" aria-labelledby="builder-title">
-      <div class="section-head"><div><p class="eyebrow">Packet builder</p><h2 id="builder-title">Linear relationships</h2></div><span id="lesson-count">Algebra I</span></div>
-      <div class="workspace-grid">
-        <section class="panel settings" aria-labelledby="settings-title">
-          <h3 id="settings-title">Packing settings</h3>
-          <label for="goal">Learning goal</label>
-          <select id="goal"></select>
-          <label class="pin-choice"><input id="pin" type="checkbox" checked> Require the goal exercise</label>
-          <div class="budget-label"><label for="budget">File-size budget</label><span id="budget-display" aria-hidden="true"></span></div>
-          <input id="budget" type="range" aria-describedby="budget-help">
-          <div class="range-label" aria-hidden="true"><span id="min"></span><span id="max"></span></div>
-          <p class="hint" id="budget-help">The limit applies to the complete exported HTML file.</p>
-          <button type="button" id="fit-goal" class="fit-goal" hidden></button>
-          <button class="download" id="download" type="button" disabled>Download HTML <span aria-hidden="true">↓</span></button>
-          <p class="hint export-help">Open the downloaded file in a browser, even with Wi-Fi turned off.</p>
-          <p class="download-status" id="download-status" role="status"></p>
-        </section>
-        <section class="panel contents" aria-labelledby="contents-title">
-          <div class="panel-heading"><h3 id="contents-title">Inside your packet</h3><span id="size-badge"></span></div>
-          <div class="metrics" role="status" aria-atomic="true" id="summary"></div>
-          <div class="budget-meter" aria-hidden="true"><i id="budget-fill"></i></div>
-          <div class="goal-route" id="goal-route" hidden></div>
-          <div id="lessons"></div>
-          <details class="omitted"><summary id="omitted-title">Lessons left out</summary><ul id="omitted-list"></ul></details>
-        </section>
+    <section id="builder" class="studio" aria-labelledby="studio-title">
+      <header class="studio-head"><div><p class="eyebrow">Packet builder</p><h2 id="studio-title">Linear relationships</h2></div><span class="unit-count" id="unit-count"></span></header>
+      <div class="layout">
+        <aside class="controls" aria-label="Packet controls">
+          <label for="curriculum">Curriculum</label><select id="curriculum"></select>
+          <label for="goal">Learning objective</label><select id="goal"></select>
+          <label for="target">Required exercise</label><select id="target"></select>
+          <div class="budget-head"><label for="cap">File-size cap</label><div><input id="cap" type="number" min="1" max="1000000" step="1" aria-describedby="cap-help"><span aria-hidden="true">B</span></div></div>
+          <input id="budget" type="range" aria-label="Adjust file-size cap">
+          <p id="cap-help" class="hint">Enter an exact limit in bytes.</p>
+          <p id="mobile-fit" class="mobile-fit" aria-hidden="true"></p>
+          <button class="fit" id="fit" type="button" hidden></button>
+          <button class="download" id="download" type="button">Download packet <span aria-hidden="true">↓</span></button>
+          <p class="hint">One HTML file. No sign-in or connection needed to study.</p>
+          <button class="teacher-link" id="teacher" type="button">Customize curriculum <span aria-hidden="true">↗</span></button>
+          <p id="download-status" class="hint" role="status"></p>
+        </aside>
+
+        <div class="workbench">
+          <div class="readout">
+            <div class="readout-head"><div><span class="eyebrow" id="packet-label">Packed file</span><strong id="packet-bytes"></strong></div><span id="fit-label" class="fit-label"></span></div>
+            <div id="meter" class="meter" aria-hidden="true"><span id="essential-bar"></span><span id="extra-bar"></span></div>
+            <div id="summary" class="meter-key" role="status" aria-atomic="true"></div>
+          </div>
+          <div class="views" role="tablist" aria-label="Packet views">
+            <button id="path-tab" role="tab" aria-selected="true" aria-controls="path-panel">Learning path</button>
+            <button id="preview-tab" role="tab" aria-selected="false" aria-controls="preview-panel" tabindex="-1">Export preview</button>
+          </div>
+          <section id="path-panel" role="tabpanel" aria-labelledby="path-tab">
+            <div class="path-layout">
+              <div class="path-list"><h3 id="path-title">Your route</h3><ol id="steps" class="steps"></ol>
+              <details id="extras" hidden><summary id="extra-label"></summary><ul id="optional"></ul></details></div>
+              <article id="lesson-detail" class="lesson-detail" aria-labelledby="lesson-title"></article>
+            </div>
+          </section>
+          <section id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" hidden>
+            <div class="preview-meta"><span id="preview-note"></span><button id="preview-reset" class="quiet-button" type="button">Reset preview</button></div>
+            <iframe id="preview" title="Interactive preview of exported study packet" sandbox="allow-scripts"></iframe>
+          </section>
+        </div>
       </div>
     </section>
 
     <section class="method" id="method" aria-labelledby="method-title">
-      <div><p class="eyebrow">Under the hood</p><h2 id="method-title">Every lesson has a path in.</h2><p>Fieldpack keeps the required exercise and its earlier lessons together. It checks the exact HTML size of prerequisite-complete combinations and picks the highest-priority one that fits. Goal lessons get triple their normal priority.</p><p class="hint">Priority points describe curriculum coverage. They do not measure learning gains.</p><a href="https://github.com/luiscontrerasus-glitch/fieldpack/blob/main/submission/evaluation.md">Read the benchmark</a></div>
-      <div class="comparison panel"><h3>Same budget, four methods</h3><p class="hint">Each method uses the same goal and byte limit.</p><div id="comparison"></div></div>
+      <div><p class="eyebrow">How packing works</p><h2 id="method-title">Keep the path intact.</h2>
+      <p>Fieldpack counts the actual bytes in the export. It keeps the required exercise and every prerequisite, then uses any remaining room to maximize curriculum priority. Equal scores favor the smaller file.</p></div>
+      <details id="compare"><summary>Compare packing methods</summary><p class="hint">Every method gets the same priorities, prerequisites and byte cap.</p><div id="comparison"></div><a href="https://github.com/luiscontrerasus-glitch/fieldpack/blob/main/submission/evaluation.md">Read the benchmark</a></details>
     </section>
   </main>
-  <footer class="wrap foot"><span>Fieldpack · Ryze Hacks 2026</span><span>One file. No sign-in.</span></footer>
+  <footer class="wrap foot"><span>Fieldpack · Ryze Hacks 2026</span><a href="https://github.com/luiscontrerasus-glitch/fieldpack">Source and evaluation ↗</a></footer>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="edit-form">
+      <header><div><p class="eyebrow">Teacher tools</p><h2 id="editor-title">Customize curriculum</h2></div><button id="editor-close" class="quiet-button" type="button" aria-label="Close curriculum editor">×</button></header>
+      <p class="hint">Change lesson priorities and prerequisites. Your saved changes stay in this browser. The quiz content remains the same.</p>
+      <label for="edit-lesson">Lesson</label><select id="edit-lesson"></select>
+      <label for="priority">Priority points</label><input id="priority" type="number" min="1" max="99" step="1" required>
+      <fieldset><legend>Direct prerequisites</legend><p class="hint">Choose earlier lessons. Their own prerequisites are included automatically.</p><div id="edit-deps"></div></fieldset>
+      <div class="editor-actions"><button id="editor-reset" class="quiet-button" type="button">Restore lesson defaults</button><button class="primary" type="submit">Save lesson settings</button></div>
+    </form>
+  </dialog>
 </body>
 </html>

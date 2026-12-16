@@ -1,0 +1,9 @@
+# Fieldpack product review
+
+The previous design devoted most of the first mobile screen to a marketing illustration. On desktop, the studio was visually split into cards, and the same prerequisite information appeared in multiple text lists. More importantly, the builder offered one unit, and its preview was a separate view of the lesson text. A student could read the packet and reveal an answer, but an educator could not adjust a single dependency or see and practice the exact artifact the student would receive.
+
+The updated studio puts the curriculum and objective first, with a byte ledger next to a clickable prerequisite route. Selecting a lesson shows its worked example and links to the lessons it depends on or supports. Export preview runs the real file in an isolated frame. The two units offer 29 lessons and 11 self-checks with immediate feedback. Teachers can change a lesson's graph edges and priority, choose any required exercise, and enter an exact cap. Local settings suit one teacher on one browser. A managed curriculum import, shared authoring accounts, persistent student progress, and reviewed translations remain outside this release.
+
+The offline format avoids logins and external requests. It can be transferred as a small ordinary file, but delivery channels and low-connectivity schools were not field-tested. The browser checks exercise keyboard interaction, accessible control names, narrow widths, exact bytes, preview parity, offline answers, and a customized dependency. We did not conduct an assistive-technology user study.
+
+The strongest technical evidence is exact file accounting and prerequisite preservation across the benchmark, with a more efficient search state representation. The experiment also exposes the limits of the advantage over multi-start greedy. See the [evaluation](evaluation.md) for all conditions.

@@ -1,24 +1,34 @@
 import assert from 'node:assert/strict';
 import { writeFile } from 'node:fs/promises';
-import { goals, lessons, originalCount, scoreLesson, targets } from '../site/lessons.mjs';
+import { curricula, lessons, originalCount, scoreLesson } from '../site/lessons.mjs';
 import { bytes, packetHTML } from '../site/packet.mjs';
 import { createSolver } from '../site/solver.mjs';
 
 // Fixed budgets span short and near-complete packets, in 250-byte increments.
 const budgets = Array.from({ length: 35 }, (_, index) => 3500 + index * 250);
 const rows = [];
-for (const [name, curriculum] of [['original-14', lessons.slice(0, originalCount)], ['branched-19', lessons]]) {
-  const solver = createSolver(curriculum);
+const catalog = [
+  ['original-14', { ...curricula.algebra, lessons: lessons.slice(0, originalCount) }],
+  ['branched-19', curricula.algebra],
+  ['proportion-10', curricula.proportion],
+];
+
+function legalSubsets(curriculum) {
   const bits = new Map(curriculum.map(({ id }, index) => [id, 1 << index]));
   const checks = curriculum.map(({ id, prerequisites }) => [bits.get(id), prerequisites.map((item) => bits.get(item))]);
   const valid = [];
   // Independent oracle checks every subset against direct dependencies and serializes the whole file.
   for (let mask = 0; mask < 2 ** curriculum.length; mask += 1) {
     if (!checks.every(([bit, required]) => !(mask & bit) || required.every((need) => mask & need))) continue;
-    const selected = curriculum.filter(({ id }) => mask & bits.get(id));
-    valid.push({ mask, selected, size: bytes(packetHTML(selected)) });
+    valid.push(curriculum.filter(({ id }) => mask & bits.get(id)));
   }
-  assert.equal(bytes(packetHTML(curriculum)), solver.fullSize);
+  return valid;
+}
+
+for (const [name, { lessons: curriculum, title, goals, targets }] of catalog) {
+  const solver = createSolver(curriculum, title);
+  const valid = legalSubsets(curriculum).map((selected) => ({ selected, size: bytes(packetHTML(selected, title)) }));
+  assert.equal(bytes(packetHTML(curriculum, title)), solver.fullSize);
   console.log(`${name}: ${valid.length} legal subsets; full file ${solver.fullSize} bytes`);
 
   for (const multiplier of [3, 1]) {
@@ -26,7 +36,7 @@ for (const [name, curriculum] of [['original-14', lessons.slice(0, originalCount
     const cases = [...profiles.map((goal) => [goal, '']), ...Object.entries(targets).map(([goal, id]) => [multiplier === 3 ? goal : 'balanced', id])];
     for (const [goal, target] of cases) {
       const possible = curriculum.reduce((sum, lesson) => sum + scoreLesson(lesson, goal, multiplier), 0);
-      const oracle = valid.filter(({ mask }) => !target || (mask & bits.get(target))).map((result) => ({ ...result,
+      const oracle = valid.filter(({ selected }) => !target || selected.some(({ id }) => id === target)).map((result) => ({ ...result,
         score: result.selected.reduce((sum, lesson) => sum + scoreLesson(lesson, goal, multiplier), 0),
       })).sort((a, b) => b.score - a.score || a.size - b.size);
       const boundary = oracle.reduce((value, result) => Math.min(value, result.size), Infinity);
@@ -44,7 +54,7 @@ for (const [name, curriculum] of [['original-14', lessons.slice(0, originalCount
           const ids = new Set(result.selected.map(({ id }) => id));
           assert.ok(!target || ids.has(target));
           assert.ok(result.selected.every(({ prerequisites }) => prerequisites.every((id) => ids.has(id))));
-          assert.equal(bytes(packetHTML(result.selected)), result.size);
+          assert.equal(bytes(packetHTML(result.selected, title)), result.size);
           assert.ok(result.size <= budget && result.score <= exact.score);
         }
         assert.ok(!exact || alternatives[1].score >= alternatives[0].score);
@@ -57,7 +67,7 @@ for (const [name, curriculum] of [['original-14', lessons.slice(0, originalCount
 const header = 'curriculum,goal_multiplier,goal,required_lesson,budget_bytes,possible_points,export_bytes,lessons,exact_points,greedy_points,multistart_points,syllabus_points';
 if (process.argv.includes('--write')) await writeFile(new URL('../submission/evaluation.csv', import.meta.url), [header, ...rows.map((row) => row.join(','))].join('\n') + '\n');
 
-for (const name of ['original-14', 'branched-19']) {
+for (const [name] of catalog) {
   for (const multiplier of [3, 1]) {
     const group = rows.filter((row) => row[0] === name && row[1] === multiplier);
     const feasible = group.filter((row) => row[8] !== undefined);
@@ -70,3 +80,34 @@ for (const name of ['original-14', 'branched-19']) {
   }
 }
 console.log(`${rows.length} total benchmark scenarios.`);
+
+// Independently combine legal subsets of the two disconnected units.
+const scaleTitle = 'Combined curriculum';
+const algebra = legalSubsets(curricula.algebra.lessons);
+const proportion = legalSubsets(curricula.proportion.lessons);
+const combined = createSolver([...curricula.algebra.lessons, ...curricula.proportion.lessons], scaleTitle);
+const scaleBudgets = Array.from({ length: 23 }, (_, index) => 3000 + index * 1000);
+const scaleRows = [];
+for (const [goal, target] of [['balanced', ''], ['systems', 'plans'], ['applied', 'compare-sale']]) {
+  const reference = [];
+  for (const left of algebra) for (const right of proportion) {
+    const selected = [...left, ...right];
+    if (target && !selected.some(({ id }) => id === target)) continue;
+    reference.push({ size: bytes(packetHTML(selected, scaleTitle)),
+      score: selected.reduce((sum, item) => sum + scoreLesson(item, goal), 0) });
+  }
+  reference.sort((a, b) => b.score - a.score || a.size - b.size);
+  const { transitions, peakStates } = combined.searchStats(goal, target);
+  for (const budget of scaleBudgets) {
+    const expected = reference.find(({ size }) => size <= budget);
+    const actual = combined.optimize(budget, goal, target);
+    assert.equal(actual?.score, expected?.score);
+    assert.equal(actual?.size, expected?.size);
+    scaleRows.push([goal, target, budget, reference.length, transitions, peakStates, actual?.size, actual?.score]);
+  }
+  console.log([goal, reference.length + ' legal subsets', transitions + ' DP transitions', peakStates + ' peak retained states'].join(' · '));
+}
+if (process.argv.includes('--write')) {
+  const scaleHeader = 'goal,required_lesson,budget_bytes,legal_subsets,dp_transitions,dp_peak_retained_states,exact_bytes,exact_points';
+  await writeFile(new URL('../submission/scaling.csv', import.meta.url), [scaleHeader, ...scaleRows.map((row) => row.join(','))].join('\n') + '\n');
+}

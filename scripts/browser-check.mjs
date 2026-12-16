@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { setTimeout as pause } from 'node:timers/promises';
 import { minimumPacket } from '../site/solver.mjs';
+import { packetHTML } from '../site/packet.mjs';
 
 const edge = process.env.FIELDPACK_BROWSER ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const temporary = await mkdtemp(join(tmpdir(), 'fieldpack-test-'));
@@ -28,6 +29,8 @@ const origin = process.env.FIELDPACK_URL ?? (process.argv.includes('--local-file
   ? new URL('../submission/fieldpack-app.html', import.meta.url).href
   : `http://127.0.0.1:${server.address().port}/`);
 const verifyOnly = process.argv.includes('--verify-only');
+const captures = new URL('../submission/product/', import.meta.url);
+if (!verifyOnly) await mkdir(captures, { recursive: true });
 const browser = spawn(edge, ['--headless=new', '--disable-gpu', '--remote-debugging-port=0', '--no-first-run', '--no-proxy-server', `--user-data-dir=${join(temporary, 'profile')}`, origin], { windowsHide: true, stdio: 'ignore' });
 
 async function until(check) {
@@ -82,7 +85,7 @@ try {
   const screenshot = async (filename) => {
     if (verifyOnly) return;
     const { data } = await send('Page.captureScreenshot', { format: 'png' });
-    await writeFile(new URL(`../submission/${filename}.png`, import.meta.url), Buffer.from(data, 'base64'));
+    await writeFile(new URL(filename + '.png', captures), Buffer.from(data, 'base64'));
   };
   const key = async (key, code, windowsVirtualKeyCode) => {
     const event = { key, code, windowsVirtualKeyCode };
@@ -92,7 +95,7 @@ try {
   await send('Runtime.enable');
   await send('Network.enable');
   await send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloadDir, eventsEnabled: true });
-  await viewport(1280, 720);
+  await viewport(1360, 900);
   try {
     await until(() => evaluate("document.querySelector('#summary')?.textContent.includes('priority points')"));
   } catch (error) {
@@ -100,74 +103,89 @@ try {
     throw error;
   }
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
-  await screenshot('01-builder');
+  await screenshot('studio');
   await key('Tab', 'Tab', 9);
   assert.equal(await evaluate('document.activeElement.className'), 'skip');
   await key('Enter', 'Enter', 13);
   assert.equal(await evaluate('location.hash'), '#builder');
-  await screenshot('07-settings-before');
-
-  await evaluate("document.querySelector('#budget').focus()");
-  await key('Home', 'Home', 36);
-  assert.equal(await evaluate("document.querySelector('#budget').getAttribute('aria-valuetext')"), '3500 bytes');
-  assert.match(await evaluate("document.querySelector('#summary').textContent"), /7,262 B/);
+  const minimum = minimumPacket('plans', 'systems');
+  await evaluate("document.querySelector('#cap').value = '3500'; document.querySelector('#cap').dispatchEvent(new Event('change'))");
+  assert.match(await evaluate("document.querySelector('#summary').textContent"), /3,500 B/);
   assert.equal(await evaluate("document.querySelector('#download').disabled"), true);
   await evaluate("document.querySelector('#builder').scrollIntoView()");
-  await screenshot('02-tight-budget');
-  await evaluate("document.querySelector('#fit-goal').focus()");
+  await screenshot('budget');
+  await evaluate("document.querySelector('#fit').focus()");
   await key(' ', 'Space', 32);
-  assert.equal(await evaluate("document.querySelector('#budget').value"), '7300');
+  assert.equal(await evaluate("document.querySelector('#cap').valueAsNumber"), minimum.size);
   assert.equal(await evaluate("document.querySelector('#download').disabled"), false);
-  await evaluate("document.querySelector('#goal-route details').open = true; document.querySelector('#builder').scrollIntoView()");
-  await screenshot('08-settings-new-goal');
-  await evaluate("document.querySelector('#method').scrollIntoView()");
-  await screenshot('03-baselines');
-  await evaluate("document.querySelector('#preview-plans').open = true");
-  await evaluate("document.querySelector('#preview-plans').scrollIntoView({ block: 'center' })");
-  await screenshot('04-compare-plans');
+  await evaluate("document.querySelector('.edge-link[data-lesson=\"substitute\"]').focus()");
+  await key(' ', 'Space', 32);
+  assert.equal(await evaluate('document.activeElement.textContent'), 'Solve by substitution');
+  await evaluate("document.querySelector('#path-tab').focus()");
+  await key('ArrowRight', 'ArrowRight', 39);
+  assert.equal(await evaluate('document.activeElement.id'), 'preview-tab');
+  const preview = await evaluate("document.querySelector('#preview').srcdoc");
+  assert.equal(preview, packetHTML(minimum.selected));
+  await screenshot('preview');
   await evaluate("document.querySelector('#download').focus()");
   assert.equal(await evaluate('document.activeElement.id'), 'download');
   await key(' ', 'Space', 32);
-  assert.match(await evaluate("document.querySelector('#download-status').textContent"), /7,262 B/);
-  const downloaded = join(downloadDir, 'fieldpack-linear-relationships.html');
+  assert.match(await evaluate("document.querySelector('#download-status').textContent"), /Downloaded/);
+  const downloaded = join(downloadDir, 'fieldpack-algebra.html');
   const file = await until(async () => {
     try { return await readFile(downloaded); } catch { return null; }
   }).catch(async (error) => {
     console.error({ downloadStatus: await evaluate("document.querySelector('#download-status').textContent"), requests, errors });
     throw error;
   });
-  assert.equal(file.length, 7262);
-  const requiredIds = minimumPacket('plans', 'systems').selected.map(({ id }) => id);
+  assert.equal(file.length, minimum.size);
+  assert.equal(file.toString(), preview);
+  const requiredIds = minimum.selected.map(({ id }) => id);
   assert.deepEqual([...file.toString().matchAll(/<article id="([^"]+)"/g)].map((match) => match[1]), requiredIds);
   if (!verifyOnly) await writeFile(new URL('../submission/sample-offline-packet.html', import.meta.url), file);
 
+  await evaluate("document.querySelector('#curriculum').value = 'proportion'; document.querySelector('#curriculum').dispatchEvent(new Event('change')); document.querySelector('#path-tab').click(); document.querySelector('#teacher').click()");
+  assert.equal(await evaluate("document.querySelector('#edit-lesson').value"), 'discount');
+  const oldMin = await evaluate("document.querySelector('#summary').textContent");
+  await screenshot('teacher');
+  await evaluate("document.querySelector('#priority').value = '9'; document.querySelector('#edit-deps [value=\"unit-rate\"]').click(); document.querySelector('#edit-form').requestSubmit()");
+  assert.notEqual(await evaluate("document.querySelector('#summary').textContent"), oldMin);
+  await evaluate("document.querySelector('#curriculum').value = 'algebra'; document.querySelector('#curriculum').dispatchEvent(new Event('change')); document.querySelector('#curriculum').value = 'proportion'; document.querySelector('#curriculum').dispatchEvent(new Event('change'))");
+  assert.equal(await evaluate("document.querySelector('#steps').textContent.includes('Calculate a unit rate')"), true);
   await send('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
   const before = requests.length;
   await navigate(pathToFileURL(downloaded).href);
   await until(() => evaluate("document.querySelector('article h2')?.textContent === 'Signed numbers'"));
   assert.equal(await evaluate('navigator.onLine'), false);
   await evaluate("document.querySelector('nav details').open = true; document.querySelector('a[href=\"#plans\"]').focus()");
-  await screenshot('10-offline-index');
   await key('Enter', 'Enter', 13);
   assert.equal(await evaluate('location.hash'), '#plans');
   assert.equal(await evaluate("document.querySelector('#plans caption').textContent"), 'Cost of each plan in dollars');
-  await evaluate("document.querySelector('#plans').scrollIntoView({ block: 'start' }); document.querySelector('#plans summary').focus({ preventScroll: true })");
-  await screenshot('09-offline-question');
+  await evaluate("document.querySelector('#plans').scrollIntoView({ block: 'start' }); document.querySelector('#plans input').focus({preventScroll:true})");
+  await key(' ', 'Space', 32);
+  await evaluate("document.querySelector('#plans button').click()");
+  assert.match(await evaluate("document.querySelector('#plans output').textContent"), /Try again/);
+  await evaluate("document.querySelectorAll('#plans input')[1].focus({preventScroll:true})");
+  await key(' ', 'Space', 32);
+  await evaluate("document.querySelector('#plans button').focus({preventScroll:true})");
+  await key(' ', 'Space', 32);
+  assert.match(await evaluate("document.querySelector('#plans output').textContent"), /Correct/);
+  await evaluate("document.querySelector('#plans summary').focus({ preventScroll: true })");
   await key(' ', 'Space', 32);
   assert.equal(await evaluate("document.querySelector('#plans details').open"), true);
   assert.match(await evaluate("document.querySelector('#plans details p').textContent"), /both cost \$20/);
   assert.equal(requests.slice(before).some((url) => url.startsWith('http')), false);
-  await screenshot('05-working-offline');
+  await screenshot('offline');
 
   await viewport(390, 844, true);
   await navigate(pathToFileURL(fileURLToPath(new URL('../submission/fieldpack-app.html', import.meta.url))).href);
   await until(() => evaluate("document.querySelector('#summary')?.textContent.includes('priority points')"));
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   const { nodes } = await send('Accessibility.getFullAXTree');
-  for (const [role, name] of [['combobox', 'Learning goal'], ['slider', 'File-size budget'], ['button', 'Download HTML']]) {
+  for (const [role, name] of [['combobox', 'Learning objective'], ['slider', 'Adjust file-size cap'], ['button', 'Download packet']]) {
     assert.ok(nodes.some((node) => !node.ignored && node.role?.value === role && node.name?.value === name), `Missing ${role} ${name}`);
   }
-  await screenshot('06-mobile');
+  await screenshot('mobile');
   await viewport(320, 720, true);
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
   assert.deepEqual(errors, []);
