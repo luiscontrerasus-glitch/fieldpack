@@ -17,30 +17,31 @@ W, H = 1920, 1080
 FONT_DIR = Path("C:/Windows/Fonts")
 INK, DEEP, PAPER, WHITE = "#192e23", "#213b2d", "#f4f0e3", "#fffaf0"
 GOLD, MOSS, MUTED, CLAY = "#edbd76", "#dce7cd", "#526356", "#7d442a"
-CHAPTERS = [0, 14, 41, 68, 106, 131, 151, 164]
+CHAPTERS = [0, 20, 42, 72, 103, 121, 148, 168]
 CHAPTER_LABELS = ["Access", "Author", "Pack", "Study offline", "Algorithm", "Evidence", "Fieldpack"]
 BEATS = [
     (0, "opening", 0, "A lesson after the connection drops", ""),
-    (6, "home", 3, "One file for the whole lesson", "The studio builds a packet around a specific exercise."),
-    (14, "open-editor", 3, "Start with a shared curriculum", "Import the two-lesson mural starter as editable JSON."),
-    (20, "author", 7, "Write the final exercise", "Add an explanation, a worked example, and a practice question."),
-    (32, "choices", 3, "Build in a self-check", "Choose the correct answer and save the exercise with its prerequisite."),
-    (41, "map", 5, "See what comes first", "Area leads to paint coverage, then to deciding how many cans to buy."),
-    (50, "budget", 3, "Set a hard cap", "The limit applies to the complete HTML download."),
-    (55, "blocked", 0, "6,500 B cannot fit", "Fieldpack blocks export and shows the exact minimum for the full path."),
-    (60, "fit", 3, "Use the exact minimum", "7,293 B fits the exercise, both earlier lessons, and the reader."),
-    (65, "export", 2.5, "Download one HTML file", "The file contains the lesson, feedback, and progress controls."),
-    (68, "offline-open", 5, "Open the local file offline", "Network access is disabled in the browser used for this capture."),
-    (76, "try-question", 9, "Try the mural question", "Four cans leaves part of the wall uncovered. Five is enough."),
-    (88, "correct", 0, "Get feedback immediately", "The right answer marks the lesson complete in the local packet."),
+    (11, "home", 3, "One file for the whole lesson", "The studio builds a packet around a specific exercise."),
+    (20, "open-editor", 3, "Start with a shared curriculum", "Import the two-lesson mural starter as editable JSON."),
+    (26, "author", 6.5, "Write the final exercise", "Add an explanation, a worked example, and a practice question."),
+    (35, "choices", 3, "Build in a self-check", "Choose the correct answer and save the exercise with its prerequisite."),
+    (42, "map", 5, "See what comes first", "Area leads to paint coverage, then to deciding how many cans to buy."),
+    (57, "budget", 3, "Set a hard cap", "The limit applies to the complete HTML download."),
+    (61, "blocked", 0, "6,500 B cannot fit", "Fieldpack blocks export and shows the exact minimum for the full path."),
+    (67, "fit", 1.7, "Use the exact minimum", "7,293 B fits the exercise, both earlier lessons, and the reader."),
+    (69, "export", 2.5, "Download one HTML file", "The file contains the lesson, feedback, and progress controls."),
+    (72, "offline-open", 5, "Open the local file offline", "Network access is disabled in the browser used for this capture."),
+    (79, "try-question", 9, "Try the mural question", "Four cans leaves part of the wall uncovered. Five is enough."),
+    (90, "correct", 0, "Get feedback immediately", "The right answer marks the lesson complete in the local packet."),
     (94, "save-progress", 4, "Save a progress file", "Carry completion to another device without an account."),
-    (101, "restore-progress", 2, "Restore progress offline", "Open the same packet and load the file to resume."),
-    (106, "algorithm-path", 0, "Keep the required route", ""),
-    (118, "algorithm-prune", 0, "Compare only interchangeable futures", ""),
-    (131, "benchmark", 0, "Exact vs. three baselines", ""),
-    (151, "closing", 0, "Take the lesson with you", ""),
+    (99, "restore-progress", 2, "Restore progress offline", "Open the same packet and load the file to resume."),
+    (103, "algorithm-path", 0, "Keep the required route", ""),
+    (112, "algorithm-prune", 0, "Compare only interchangeable futures", ""),
+    (121, "benchmark", 0, "Exact vs. three baselines", ""),
+    (148, "credit", 0, "Development disclosure", ""),
+    (153, "closing", 0, "Take the lesson with you", ""),
 ]
-GRAPHICS = {"opening", "algorithm-path", "algorithm-prune", "benchmark", "closing"}
+GRAPHICS = {"opening", "algorithm-path", "algorithm-prune", "benchmark", "credit", "closing"}
 EDITOR = {"open-editor", "author", "choices"}
 OFFLINE = {"offline-open", "try-question", "correct", "save-progress", "restore-progress"}
 
@@ -169,6 +170,11 @@ def render_graphic(beat, chapter, captures, cover=False):
         else:
             text(d,(80,839),"Accessible Education  /  Fieldpack",29,WHITE,"bold")
         footer(d,chapter,"A teacher builds it. A student takes it offline.")
+    elif key=="credit":
+        text(d,(77,269),"Development disclosure",85,WHITE,"serif")
+        text(d,(82,427),"Built with substantial assistance from OpenAI Codex.",43,GOLD,"bold")
+        text(d,(84,524),"The application and exported packets run without an AI model.",31,MOSS)
+        footer(d,chapter,"Fieldpack  /  Ryze Hacks 2026")
     elif key=="algorithm-path":
         text(d,(74,169),"The required path comes first.",76,WHITE,"serif")
         text(d,(79,277),"Count the real file, including the reader and the exercises.",32,MOSS)
@@ -224,7 +230,8 @@ def captions():
     assert len(sections)==len(CHAPTERS)-1
     entries=[]
     for index,section in enumerate(sections):
-        words=section.strip().split("\n")[-1].split()
+        body=[line for line in section.strip().splitlines()[1:] if line.strip() and not line.startswith("[")]
+        words=" ".join(body).split()
         start,end=CHAPTERS[index:index+2]
         for offset in range(0,len(words),11):
             stop=min(offset+11,len(words))
@@ -304,7 +311,7 @@ def main():
                         "-crf","19","-movflags","+faststart",str(SUB/"fieldpack-demo.mp4")],check=True)
     thumbnail(captures)
     captions()
-    print("Rendered 2:44 at 1920×1080, with silent picture, recording cues, benchmark graphic and custom cover.")
+    print("Rendered 2:48 at 1920×1080, with silent picture, recording cues, benchmark graphic and custom cover.")
 
 
 if __name__=="__main__":

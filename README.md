@@ -4,7 +4,7 @@ Fieldpack creates a prerequisite-complete study packet under an exact file-size 
 
 [Open the studio](https://luiscontrerasus-glitch.github.io/fieldpack/) · [Educator guide and methodology](https://luiscontrerasus-glitch.github.io/fieldpack/method.html) · [Devpost copy](submission/devpost.md) · [Screenshots](submission/product)
 
-[Final demo picture cut](submission/fieldpack-demo.mp4) · [Narration with time cues](submission/narration.md) · [Demo thumbnail](submission/demo-thumbnail.png). The 2:44 picture cut is silent for recording.
+[Final demo picture cut](submission/fieldpack-demo.mp4) · [Narration with time cues](submission/narration.md) · [Demo thumbnail](submission/demo-thumbnail.png). The 2:48 picture cut is silent for recording.
 
 ## Educator workflow
 

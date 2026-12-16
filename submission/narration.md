@@ -1,45 +1,75 @@
 # Fieldpack final narration
 
-Target 2:44 at about 133 words per minute. The timestamps match the silent picture cut. Bracketed text is an editing cue.
+Target 2:48 at about 135 words per minute. Bracketed text is a picture cue.
 
-## 0:00–0:14 · The lost lesson
+## 0:00–0:20 · The lost lesson
 
-[Start on the title, then show the studio.]
+[Title and studio.]
 
-A student gets an assignment before leaving school. At home their connection drops, and the worked example and answer check are still behind links. Fieldpack puts the whole lesson in one file.
+Imagine receiving an assignment at school, only to get home and realize that the explanations, examples, and answer checks all require an internet connection.
 
-## 0:14–0:41 · Make the lesson
+That's why I created Fieldpack, a platform that allows educators to build complete, interactive learning packets that students can access entirely offline.
 
-[Import the two-lesson mural starter, write the final exercise, enter the answer choices, and save.]
+## 0:20–0:42 · Make the lesson
 
-I’m making a packet for a classroom mural. I’ll import a colleague’s two starter lessons on area and paint coverage. Then I’ll write the last exercise myself, add a worked example, and set up three answer choices. I can share the editable curriculum with another teacher. My students will get the finished HTML file.
+[Import the mural starter, author and save the final exercise.]
 
-## 0:41–1:08 · Follow the path and find the minimum
+To demonstrate, I'm creating a lesson about painting a classroom mural.
 
-[Follow the dependency links, enter 6,500 bytes, then use the exact minimum and download.]
+I'll import two existing lessons on area and paint coverage, then create my own exercise with a worked example, answer choices, and explanations.
 
-How many cans do we need? Students have to find the area, then convert it to liters, before they can round up to whole cans. The map makes that path visible. At sixty-five hundred bytes, the full path won’t fit, so Fieldpack blocks the download and shows the exact minimum. I’ll use seven thousand two hundred ninety-three bytes and download.
+Teachers can share their editable curriculum with other educators, while students receive a single HTML file.
 
-## 1:08–1:46 · Study with the browser offline
+## 0:42–1:12 · Fit the whole path
 
-[Open the downloaded file with networking disabled, check four and five cans, then save and restore progress.]
+[Follow the dependency links, enter a 6,500-byte cap, apply the minimum, and download.]
 
-Now the browser is offline. I’m opening the downloaded file and jumping to the exercise. Twenty-two square meters at five square meters per liter is four point four liters. Four cans gets a retry. Five gets immediate confirmation and marks the lesson complete. I can save a small progress file and load it back into the same packet. That’s how a student can carry their progress to a different device.
+But what happens when we have limited space?
 
-## 1:46–2:11 · How packing works
+To calculate how many cans of paint we need, students must first understand area and paint coverage. Fieldpack visualizes these dependencies and ensures that the required lessons are included.
 
-[Show the required lesson path and the illustration of two partial packets with the same future options.]
+At sixty-five hundred bytes, the complete learning path cannot fit. Instead of removing an essential lesson, Fieldpack calculates the minimum required file size.
 
-Fieldpack counts the actual bytes of the reader and each lesson. It includes the required path, then uses the remaining space for the highest-priority combination. When two partial packets leave the same choices later, we can drop one that takes more bytes for the same score. We independently checked the best score and smallest file size by enumerating legal packets.
+I'll apply that minimum and download the packet.
 
-## 2:11–2:31 · What we measured
+## 1:12–1:43 · Study with the browser offline
 
-[Show the labeled benchmark table and the multi-start tie count.]
+[Open the local file offline, check both answers, then save and restore progress.]
 
-We tested more than a thousand settings. Across the eight hundred thirty-four that could fit, a strong greedy method tied exact packing eight hundred twenty-four times. Exact search gives us a verifiable best fit. The scores measure curriculum coverage, and we haven’t measured student learning gains yet.
+Now, with the browser completely offline, I can navigate the lessons, review worked examples, and complete interactive exercises.
 
-## 2:31–2:44 · Close on the student
+Twenty-two square meters at five square meters per liter gives us four point four liters.
 
-[Hold on the Fieldpack name and live URL.]
+Selecting four cans provides corrective feedback, while selecting five confirms the answer and marks the lesson complete.
 
-A teacher can build the lesson once. A student can take the example, the practice, and the feedback with them, even after the connection drops.
+Students can also export their progress and restore it on another device, without needing an account or internet connection.
+
+## 1:43–2:01 · How packing works
+
+[Show the prerequisite chain, exact bytes, and the comparison of partial packets.]
+
+Behind Fieldpack is an exact optimization algorithm that accounts for the actual file size of every lesson and its prerequisites.
+
+Once the required lessons are included, the algorithm determines which additional material provides the highest curriculum coverage within the remaining space.
+
+## 2:01–2:28 · What we measured
+
+[Show the independent checks, benchmark comparisons, and the limitations.]
+
+I evaluated this approach across more than a thousand scenarios and independently verified its results.
+
+A strong greedy algorithm matched our optimal solution in most cases. Fieldpack's advantage is that it can verify whether the solution is optimal rather than simply estimating it.
+
+These experiments measure curriculum coverage, not student learning outcomes, which remain an important area for future testing.
+
+## 2:28–2:48 · Credits and close
+
+[Show the AI-assistance credit and hold on the Fieldpack name and live URL.]
+
+I developed Fieldpack with substantial assistance from OpenAI Codex.
+
+Ultimately, access to education shouldn't depend on having a reliable internet connection.
+
+With Fieldpack, teachers can create a lesson once, and students can take the explanations, practice, and feedback wherever they go.
+
+Thank you for watching.
