@@ -83,7 +83,7 @@ function drawConnections() {
   for (const { from, to, active, upstream } of edges) {
     const mid = from.bottom + (to.top - from.bottom) / 2;
     const skipsRow = to.level - from.level > 1;
-    context.strokeStyle = active ? '#843f2c' : upstream ? '#8d7461' : '#b7ad9c';
+    context.strokeStyle = active ? '#285b3f' : upstream ? '#72977a' : '#b8c7ba';
     context.lineWidth = active ? 2 : 1.25;
     context.lineJoin = 'round';
     context.setLineDash(skipsRow && !active ? [2, 3] : []);
