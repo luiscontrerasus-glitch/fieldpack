@@ -13,11 +13,11 @@ const edge = process.env.FIELDPACK_BROWSER ?? 'C:/Program Files (x86)/Microsoft/
 const temporary = await mkdtemp(join(tmpdir(), 'fieldpack-test-'));
 const downloadDir = join(temporary, 'downloads');
 await mkdir(downloadDir);
-const type = { html: 'text/html', mjs: 'text/javascript', css: 'text/css', ttf: 'font/ttf' };
+const type = { html: 'text/html', mjs: 'text/javascript', css: 'text/css', ttf: 'font/ttf', svg: 'image/svg+xml' };
 const server = createServer(async (request, response) => {
   const pathname = new URL(request.url, 'http://localhost').pathname;
   const filename = pathname === '/' ? 'index.html' : pathname.slice(1);
-  if (!/^[a-zA-Z]+\.(?:html|mjs|css|ttf)$/.test(filename)) return response.writeHead(404).end();
+  if (!/^[a-zA-Z]+\.(?:html|mjs|css|ttf|svg)$/.test(filename)) return response.writeHead(404).end();
   try {
     const source = await readFile(new URL(`../site/${filename}`, import.meta.url));
     response.writeHead(200, { 'Content-Type': `${type[filename.split('.').at(-1)]}; charset=utf-8` }).end(source);
@@ -28,10 +28,10 @@ const server = createServer(async (request, response) => {
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
 const origin = process.env.FIELDPACK_URL ?? (process.argv.includes('--local-file')
   ? new URL('../redesign/fieldpack-app.html', import.meta.url).href
-  : `http://127.0.0.1:${server.address().port}/`);
+  : `http://127.0.0.1:${server.address().port}/studio.html`);
 const verifyOnly = process.argv.includes('--verify-only');
 const captures = new URL('../redesign/', import.meta.url);
-const captureNames = new Set(['studio', 'studio-practice', 'wrong-answer', 'number-line', 'fraction-model', 'written-feedback', 'budget', 'preview', 'author', 'offline', 'mobile', 'mobile-lesson', 'mobile-practice', 'mobile-feedback', 'mobile-footer']);
+const captureNames = new Set(['studio', 'studio-practice', 'wrong-answer', 'number-line', 'fraction-model', 'written-feedback', 'budget', 'preview', 'author', 'offline', 'mobile', 'mobile-lesson', 'mobile-practice', 'mobile-feedback', 'mobile-footer', 'home-desktop', 'library-desktop', 'learn-desktop', 'home-mobile', 'learn-mobile', 'research-desktop']);
 if (!verifyOnly) await mkdir(captures, { recursive: true });
 const browser = spawn(edge, ['--headless=new', '--disable-gpu', '--remote-debugging-port=0', '--no-first-run', '--no-proxy-server', `--user-data-dir=${join(temporary, 'profile')}`, origin], { windowsHide: true, stdio: 'ignore' });
 
@@ -137,6 +137,7 @@ try {
   assert.equal(await evaluate("document.querySelector('.step[data-lesson=\"integers\"]').classList.contains('done')"), true);
   await evaluate("document.querySelector('.step[data-lesson=\"plans\"]').click()");
   const minimum = minimumPacket('plans', 'systems');
+  await evaluate("document.querySelector('#prepare-packet').click()");
   await evaluate("document.querySelector('#cap').value = '3500'; document.querySelector('#cap').dispatchEvent(new Event('change'))");
   assert.match(await evaluate("document.querySelector('#summary').textContent"), /3,500 B/);
   assert.equal(await evaluate("document.querySelector('#download').disabled"), true);
@@ -269,12 +270,46 @@ try {
   await evaluate("document.querySelector('#back-to-route').click()");
   assert.equal(await evaluate('document.activeElement.dataset.lesson'), 'rate');
   await evaluate("document.querySelector('#settings').open = true");
+  await evaluate("document.querySelector('#prepare-packet').click()");
   const { nodes } = await send('Accessibility.getFullAXTree');
   for (const [role, name] of [['combobox', 'Learning objective'], ['slider', 'Adjust file-size cap'], ['button', 'Download HTML']]) {
     assert.ok(nodes.some((node) => !node.ignored && node.role?.value === role && node.name?.value === name), `Missing ${role} ${name}`);
   }
   await viewport(320, 720, true);
   assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+  if (!process.argv.includes('--local-file')) {
+    await send('Network.emulateNetworkConditions', { offline: false, latency: 0, downloadThroughput: -1, uploadThroughput: -1 });
+    const pageURL = (path) => new URL(path, origin).href;
+    await viewport(1440, 900);
+    await navigate(pageURL('index.html'));
+    await until(() => evaluate("document.querySelector('#hero-title')?.textContent.includes('whole lesson')"));
+    assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+    await screenshot('home-desktop');
+    await navigate(pageURL('library.html'));
+    await until(() => evaluate("document.querySelector('.library-row h3')?.textContent === 'Linear relationships'"));
+    await screenshot('library-desktop');
+    await navigate(pageURL('learn.html?curriculum=algebra&lesson=plans'));
+    await until(() => evaluate("document.querySelector('#lesson-title')?.textContent === 'Find the break-even point'"));
+    assert.equal(await evaluate("document.querySelector('#cap')"), null);
+    await evaluate("document.querySelectorAll('input[name=answer]')[0].click();document.querySelector('[data-action=check]').click()");
+    assert.match(await evaluate("document.querySelector('#answer-feedback').textContent"), /Not quite/);
+    await evaluate("document.querySelectorAll('input[name=answer]')[1].click();document.querySelector('[data-action=check]').click()");
+    assert.match(await evaluate("document.querySelector('#answer-feedback').textContent"), /Correct/);
+    assert.match(await evaluate("document.querySelector('#progress-label').textContent"), /1 of 19/);
+    await screenshot('learn-desktop');
+    await navigate(pageURL('method.html'));
+    await until(() => evaluate("document.querySelector('#results')?.textContent === 'Benchmark results'"));
+    await screenshot('research-desktop');
+    await viewport(390, 844, true);
+    await navigate(pageURL('index.html'));
+    await until(() => evaluate("document.querySelector('#hero-title')?.textContent.includes('whole lesson')"));
+    assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+    await screenshot('home-mobile');
+    await navigate(pageURL('learn.html?curriculum=algebra&lesson=plans'));
+    await until(() => evaluate("document.querySelector('#lesson-title')?.textContent === 'Find the break-even point'"));
+    assert.equal(await evaluate('document.documentElement.scrollWidth <= innerWidth'), true);
+    await screenshot('learn-mobile');
+  }
   assert.deepEqual(errors, []);
   console.log('Edge passed: direct practice, interactive math visuals, mobile lesson navigation, exact preview/export, authoring, offline feedback, and portable progress.');
 } finally {

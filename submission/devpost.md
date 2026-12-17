@@ -1,6 +1,6 @@
 # Fieldpack
 
-**Tagline:** Author a complete study packet that fits your byte cap and works offline.
+**Tagline:** Interactive lessons students can take home in one offline file.
 
 **Category:** Accessible Education.
 
@@ -10,9 +10,9 @@ An assignment can reach a student while its explanations and answer checks remai
 
 ## What it does
 
-Start a new curriculum, make an editable copy, or import a shared Fieldpack JSON file. Write the explanation, worked example, practice question, and answer explanation. Add an optional three-choice exercise and connect earlier lessons as prerequisites. Teachers share the editable source as JSON and give students one HTML file.
+Fieldpack has a curriculum library and a dedicated learning environment where students can explore lessons, try interactive math examples, get immediate answer feedback, and track progress. Teachers work separately in a studio: start a new curriculum, make an editable copy, or import a shared Fieldpack JSON file. Write explanations, worked examples, practice questions, and answer explanations; add optional three-choice exercises and connect earlier lessons as prerequisites. Teachers share the editable source as JSON and give students one HTML file.
 
-Require any exercise and set an exact byte limit. A clickable dependency map shows its direct prerequisites and dependents. The studio shows the smallest complete path and uses spare bytes for extra practice. The live preview runs the actual export. In the downloaded file, students can check answers, mark lessons complete, and save a separate progress file to resume with the same packet on another device.
+When ready to distribute a packet, require any exercise and set an exact byte limit. A clickable dependency map shows its direct prerequisites and dependents. The studio shows the smallest complete path and uses spare bytes for extra practice. The live preview runs the actual export. In the downloaded file, students can check answers, mark lessons complete, and save a separate progress file to resume with the same packet on another device.
 
 Try the classroom mural example in the educator guide. The three-lesson path teaches area, paint coverage, and rounding up to whole cans. The complete packet is 7,112 bytes.
 
@@ -32,6 +32,8 @@ HTML, CSS, JavaScript, browser APIs, and GitHub Pages. Node and Microsoft Edge s
 
 ## Try it
 
-- Live studio: https://luiscontrerasus-glitch.github.io/fieldpack/
+- Homepage: https://luiscontrerasus-glitch.github.io/fieldpack/
+- Student learning: https://luiscontrerasus-glitch.github.io/fieldpack/learn.html
+- Teacher studio: https://luiscontrerasus-glitch.github.io/fieldpack/studio.html
 - Educator guide and results: https://luiscontrerasus-glitch.github.io/fieldpack/method.html
 - Source: https://github.com/luiscontrerasus-glitch/fieldpack

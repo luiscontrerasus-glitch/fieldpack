@@ -1,21 +1,21 @@
 # Fieldpack
 
-Fieldpack creates a prerequisite-complete study packet under an exact file-size cap. Teachers can author their own materials, share editable curricula, and distribute an interactive HTML file to students. The studio previews the exact file it downloads.
+Fieldpack is an educational platform for learning online and taking lessons home in a single interactive offline file. Students explore courses, examples, questions, feedback, and progress in a dedicated learning environment. Teachers author curricula, check prerequisite routes, preview the exact packet, and export within a verified byte cap.
 
-[Open the studio](https://luiscontrerasus-glitch.github.io/fieldpack/) · [Educator guide and methodology](https://luiscontrerasus-glitch.github.io/fieldpack/method.html) · [Devpost copy](submission/devpost.md) · [Current screenshots](redesign)
+[Homepage](https://luiscontrerasus-glitch.github.io/fieldpack/) · [Curriculum library](https://luiscontrerasus-glitch.github.io/fieldpack/library.html) · [Student learning](https://luiscontrerasus-glitch.github.io/fieldpack/learn.html) · [Teacher studio](https://luiscontrerasus-glitch.github.io/fieldpack/studio.html) · [Research](https://luiscontrerasus-glitch.github.io/fieldpack/method.html) · [Devpost copy](submission/devpost.md)
 
 [Previous demo picture cut](submission/fieldpack-demo.mp4) · [Narration with time cues](submission/narration.md) · [Demo thumbnail](submission/demo-thumbnail.png). These presentation assets show the pre-redesign release.
 
 ## Educator workflow
 
-1. Open **Edit curriculum**. Start a new curriculum, make an editable copy of a starter unit, or import the [classroom mural example](site/mural.json).
+1. Open the **Curriculum library** to browse existing courses, then choose **Adapt lessons**. In the **Teacher studio**, open **Edit curriculum**. Start a new curriculum, make an editable copy of a starter unit, or import the [classroom mural example](site/mural.json).
 2. Write the explanation, worked example, practice question, and answer explanation. Add three choices for immediate feedback. Set priorities and link earlier lessons as prerequisites.
-3. Require a lesson and enter the cap. Select a lesson in the numbered route to see its worked example, practice question, prerequisites, and dependents. On phones, use the lesson selector and previous/next controls. Open **Full map** when you want to inspect the complete dependency graph. If the required path does not fit, apply its exact minimum.
-4. Try the packet in **Preview**, then download the HTML for students. Share **Export JSON** with teachers who need the editable source. A curriculum import validates lesson IDs, answer choices, and prerequisite order before opening it.
+3. Select a lesson in the numbered route to see its worked example, practice question, prerequisites, and dependents. On phones, use the lesson selector and previous/next controls. Open **Full map** when you want to inspect the complete dependency graph.
+4. Choose **Prepare packet** to set a required exercise and file-size cap. If the required path does not fit, apply its exact minimum. Try the packet in **Packet preview**, then download its HTML for students. Share **Export JSON** with teachers who need the editable source. A curriculum import validates lesson IDs, answer choices, and prerequisite order before opening it.
 
 The mural example and **Compare plans** both show the exact minimum file size for the current reader. The two built-in units contain 29 lessons between them. [Sample offline packet](redesign/sample-offline-packet.html) · [Standalone workspace](redesign/fieldpack-app.html) · [Redesign screenshots](redesign)
 
-The studio now lets learners practice without leaving the lesson. A visible **Practice this lesson** action jumps to the question. Multiple-choice questions give immediate feedback and a relevant hint after a wrong answer; written answers can be compared with a worked answer and self-assessed. Completion marks last for the current studio session. The plan-cost graph, signed-number line, and fraction model respond to learner input. Mobile lessons have a compact selector and navigation at the end of each lesson. The downloaded packet retains its own offline practice and portable progress workflow.
+The student learning page lets learners practice without packet-building controls. Multiple-choice questions give immediate feedback and a relevant hint after a wrong answer; written answers can be compared with a worked answer and self-assessed. Completion marks are saved in browser storage when available, with a portable progress file as an alternative. The plan-cost graph, signed-number line, and fraction model respond to learner input. Mobile students open a compact learning-path menu. The downloaded packet retains its own offline practice and portable progress workflow.
 
 ## Student progress
 
@@ -29,7 +29,7 @@ An independent oracle checked 1,023 fixed-budget scenarios across three graphs. 
 
 ## Reproducibility
 
-Run `python -m http.server 8000 --directory site` for the studio. Node 24 runs `node scripts/evaluate.mjs --write` for the benchmark. Run `node scripts/portable.mjs` and `node scripts/browser-check.mjs` for the browser verification and product captures. Set `FIELDPACK_BROWSER` to use another Chromium executable.
+Run `python -m http.server 8000 --directory site` for the website. Node 24 runs `node scripts/evaluate.mjs --write` for the benchmark. Run `node scripts/portable.mjs` and `node scripts/browser-check.mjs` for browser verification and product captures. Set `FIELDPACK_BROWSER` to use another Chromium executable.
 
 ## Credits
 
