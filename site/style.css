@@ -561,6 +561,9 @@ dialog .content-fields { background:var(--paper) }
 .visual-control output { flex-basis:100%; color:#365441; font-weight:650 }
 .visual-control button { background:#fffefa; border:1px solid #aec4aa; color:#315c42 }
 .visual-control button:hover { background:#e1ecd8 }
+.jump-practice { margin-top:10px; padding:5px 0; color:var(--accent); font-size:.82rem; font-weight:750; text-decoration:underline; text-underline-offset:.23em }
+.jump-practice:hover { color:#203d2c }
+.lesson-footer-nav { display:none }
 @media(max-width:760px) {
  .path-list { max-height:none; overflow:visible }
  .mobile-lesson-nav { display:grid; grid-template-columns:38px minmax(0,1fr) 38px; gap:7px; margin-top:12px }
@@ -571,4 +574,7 @@ dialog .content-fields { background:var(--paper) }
  .path-list .steps,.path-list .extras { display:none }
  .path-list .route-map { margin-top:11px }
  .lesson-detail { margin-top:0 }
+ .lesson-footer-nav { display:flex; gap:9px; justify-content:space-between; margin-top:19px; padding-top:14px; border-top:1px solid var(--line) }
+ .lesson-footer-nav button { min-height:40px; padding:7px 10px; border:1px solid var(--edge); border-radius:8px; background:#fffefa; color:var(--accent); font-size:.77rem; font-weight:700 }
+ .lesson-footer-nav button:disabled { opacity:.4; cursor:default }
 }

@@ -15,7 +15,7 @@ Fieldpack creates a prerequisite-complete study packet under an exact file-size 
 
 The mural example and **Compare plans** both show the exact minimum file size for the current reader. The two built-in units contain 29 lessons between them. [Sample offline packet](redesign/sample-offline-packet.html) · [Standalone workspace](redesign/fieldpack-app.html) · [Redesign screenshots](redesign)
 
-The studio now lets learners practice without leaving the lesson: multiple-choice questions give immediate feedback, while written answers can be compared with a worked answer and self-assessed. Completion marks last for the current studio session. The plan-cost graph and signed-number line respond to learner input. The downloaded packet retains its own offline practice and portable progress workflow.
+The studio now lets learners practice without leaving the lesson. A visible **Practice this lesson** action jumps to the question. Multiple-choice questions give immediate feedback and a relevant hint after a wrong answer; written answers can be compared with a worked answer and self-assessed. Completion marks last for the current studio session. The plan-cost graph, signed-number line, and fraction model respond to learner input. Mobile lessons have a compact selector and navigation at the end of each lesson. The downloaded packet retains its own offline practice and portable progress workflow.
 
 ## Student progress
 

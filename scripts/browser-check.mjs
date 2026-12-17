@@ -15,7 +15,8 @@ const downloadDir = join(temporary, 'downloads');
 await mkdir(downloadDir);
 const type = { html: 'text/html', mjs: 'text/javascript', css: 'text/css', ttf: 'font/ttf' };
 const server = createServer(async (request, response) => {
-  const filename = request.url === '/' ? 'index.html' : request.url.slice(1);
+  const pathname = new URL(request.url, 'http://localhost').pathname;
+  const filename = pathname === '/' ? 'index.html' : pathname.slice(1);
   if (!/^[a-zA-Z]+\.(?:html|mjs|css|ttf)$/.test(filename)) return response.writeHead(404).end();
   try {
     const source = await readFile(new URL(`../site/${filename}`, import.meta.url));
@@ -30,7 +31,7 @@ const origin = process.env.FIELDPACK_URL ?? (process.argv.includes('--local-file
   : `http://127.0.0.1:${server.address().port}/`);
 const verifyOnly = process.argv.includes('--verify-only');
 const captures = new URL('../redesign/', import.meta.url);
-const captureNames = new Set(['studio', 'studio-practice', 'number-line', 'written-feedback', 'budget', 'preview', 'author', 'offline', 'mobile', 'mobile-lesson', 'mobile-practice', 'mobile-feedback']);
+const captureNames = new Set(['studio', 'studio-practice', 'wrong-answer', 'number-line', 'fraction-model', 'written-feedback', 'budget', 'preview', 'author', 'offline', 'mobile', 'mobile-lesson', 'mobile-practice', 'mobile-feedback', 'mobile-footer']);
 if (!verifyOnly) await mkdir(captures, { recursive: true });
 const browser = spawn(edge, ['--headless=new', '--disable-gpu', '--remote-debugging-port=0', '--no-first-run', '--no-proxy-server', `--user-data-dir=${join(temporary, 'profile')}`, origin], { windowsHide: true, stdio: 'ignore' });
 
@@ -114,8 +115,11 @@ try {
   assert.equal(await evaluate('document.activeElement.className'), 'skip');
   await key('Enter', 'Enter', 13);
   assert.equal(await evaluate('location.hash'), '#builder');
+  await evaluate("document.querySelector('.jump-practice').click()");
+  assert.equal(await evaluate('document.activeElement.name'), 'studio-answer');
   await evaluate("document.querySelector('.practice-choice input[value=\"0\"]').click();document.querySelector('.practice-action').click()");
-  assert.match(await evaluate("document.querySelector('.practice-feedback').textContent"), /Not quite/);
+  assert.match(await evaluate("document.querySelector('.practice-feedback').textContent"), /At 3 lessons, A costs \$18 and B costs \$16/);
+  await screenshot('wrong-answer');
   await evaluate("document.querySelector('.practice-choice input[value=\"1\"]').click();document.querySelector('.practice-action').click()");
   assert.match(await evaluate("document.querySelector('.practice-feedback').textContent"), /Correct/);
   assert.equal(await evaluate("document.querySelector('.step[data-lesson=\"plans\"]').classList.contains('done')"), true);
@@ -170,7 +174,11 @@ try {
   assert.deepEqual([...file.toString().matchAll(/<article id="([^"]+)"/g)].map((match) => match[1]), requiredIds);
   if (!verifyOnly) await writeFile(new URL('sample-offline-packet.html', captures), file);
 
-  await evaluate("document.querySelector('#curriculum').value = 'proportion'; document.querySelector('#curriculum').dispatchEvent(new Event('change')); document.querySelector('#path-tab').click(); document.querySelector('#teacher').click()");
+  await evaluate("document.querySelector('#curriculum').value = 'proportion'; document.querySelector('#curriculum').dispatchEvent(new Event('change')); document.querySelector('#path-tab').click(); document.querySelector('.step[data-lesson=\"fractions\"]').click();document.querySelector('[data-fraction-toggle]').click()");
+  assert.match(await evaluate("document.querySelector('[data-fraction-output]').textContent"), /2\/3 = 8\/12/);
+  assert.equal(await evaluate("document.querySelector('.fraction-illustration').getAttribute('viewBox')"), '0 0 340 112');
+  await screenshot('fraction-model');
+  await evaluate("document.querySelector('.step[data-lesson=\"discount\"]').click();document.querySelector('#teacher').click()");
   assert.equal(await evaluate("document.querySelector('#edit-lesson').value"), 'discount');
   const oldMin = await evaluate("document.querySelector('#summary').textContent");
   await screenshot('teacher');
@@ -245,6 +253,12 @@ try {
   assert.equal(await evaluate("document.querySelector('#mobile-lesson').value"), 'plans');
   await evaluate("document.querySelector('.practice-choice input[value=\"1\"]').click();document.querySelector('.practice-action').click();document.querySelector('.practice-prompt').scrollIntoView({block:'center'})");
   await screenshot('mobile-feedback');
+  await evaluate("document.querySelector('.lesson-footer-nav').scrollIntoView({block:'end'})");
+  await screenshot('mobile-footer');
+  await evaluate("document.querySelector('[data-step-lesson=\"-1\"]').click()");
+  assert.equal(await evaluate("document.querySelector('#mobile-lesson').value"), 'substitute');
+  await evaluate("document.querySelector('[data-step-lesson=\"1\"]').click()");
+  assert.equal(await evaluate("document.querySelector('#mobile-lesson').value"), 'plans');
   await evaluate("document.querySelector('#lesson-detail').scrollIntoView({block:'start'})");
   await screenshot('mobile-lesson');
   await evaluate("document.querySelector('.practice-prompt').scrollIntoView({block:'center'})");

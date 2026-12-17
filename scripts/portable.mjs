@@ -9,8 +9,8 @@ const inlineCSS = css.replace('url("./PlusJakartaSans.ttf")', `url("data:font/tt
 const javascript = modules.map((source) => source.replace(/^import .*;\r?\n/gm, '').replace(/^export /gm, '')).join('\n');
 // The packet generator needs literal HTML. Keep script end tags escaped in the host HTML parser.
 const portable = html
-  .replace('<link rel="stylesheet" href="./style.css">', () => `<style>${inlineCSS}</style>`)
-  .replace('<script type="module" src="./app.mjs"></script>', () => `<script type="module">${javascript.replace(/<\/script/gi, '<\\/script')}</script>`)
+  .replace(/<link rel="stylesheet" href="\.\/style\.css(?:\?[^\"]*)?">/, () => `<style>${inlineCSS}</style>`)
+  .replace(/<script type="module" src="\.\/app\.mjs(?:\?[^\"]*)?"><\/script>/, () => `<script type="module">${javascript.replace(/<\/script/gi, '<\\/script')}</script>`)
   .replaceAll('href="./method.html"', 'href="https://luiscontrerasus-glitch.github.io/fieldpack/method.html"')
   .replace('class="brand" href="./"', 'class="brand" href="#"');
 const release = new URL('../redesign/', import.meta.url);
