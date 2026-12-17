@@ -446,7 +446,8 @@ function toggleChoices() {
   for (const id of choiceFields) get(id).required = show;
 }
 
-refreshCurricula();
+const requestedCurriculum = new URLSearchParams(location.search).get('curriculum');
+refreshCurricula(catalog[requestedCurriculum] ? requestedCurriculum : undefined);
 curriculum.addEventListener('change', loadUnit);
 goal.addEventListener('change', () => {
   target.value = unit.targets[goal.value] ?? '';
@@ -572,6 +573,11 @@ download.addEventListener('click', () => {
   get('download-status').textContent = `Downloaded ${fmt(file.size)} · ${lessonCount(packet.selected.length)}.`;
 });
 get('curriculum-nav').addEventListener('click', () => get('teacher').click());
+get('prepare-packet').addEventListener('click', () => {
+  const open = document.body.classList.toggle('packet-open');
+  get('prepare-packet').setAttribute('aria-expanded', String(open));
+  if (open) get('packet-controls').scrollIntoView({ block: 'nearest' });
+});
 get('teacher').addEventListener('click', () => {
   get('editor-message').textContent = '';
   editOptions();

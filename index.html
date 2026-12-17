@@ -2,119 +2,40 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Plan a lesson route, check an exact byte cap, and export one interactive file for offline study.">
-  <meta name="theme-color" content="#f8f9f5">
-  <title>Fieldpack — Packet workspace</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Fieldpack lets teachers create interactive lessons and send them home in one offline file.">
+  <meta name="theme-color" content="#fbfaf6">
+  <title>Fieldpack · Lessons that travel</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="stylesheet" href="./style.css?v=20261216c">
-  <script type="module" src="./app.mjs?v=20261216c"></script>
+  <link rel="stylesheet" href="./platform.css?v=20261216d">
 </head>
-<body class="workspace-page">
-  <a class="skip" href="#builder">Skip to packet builder</a>
-  <header class="masthead"><div class="wrap top">
-    <a class="brand" href="./"><svg class="brand-symbol" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="12" fill="#d8ecb5"/><path d="M16 15v-3a4 4 0 0 1 8 0v3" fill="none" stroke="#315c42" stroke-width="2.3" stroke-linecap="round"/><rect x="9" y="13" width="22" height="22" rx="6" fill="#fffefa" stroke="#315c42" stroke-width="2.3"/><path d="M14 20h12" stroke="#315c42" stroke-width="2" stroke-linecap="round"/><rect x="14" y="25" width="12" height="6" rx="2.5" fill="#efcdb6" stroke="#315c42" stroke-width="1.7"/></svg> Fieldpack</a>
-    <nav class="main-nav" aria-label="Main navigation"><div class="views" role="tablist" aria-label="Workspace views"><button id="path-tab" role="tab" aria-selected="true" aria-controls="path-panel">Build</button><button id="preview-tab" role="tab" aria-selected="false" aria-controls="preview-panel" tabindex="-1">Preview</button></div><button id="curriculum-nav" type="button">Curriculum</button><a href="./method.html">About</a></nav>
+<body class="home-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"><div class="site-wrap header-inner">
+    <a class="site-brand" href="./"><img src="./favicon.svg" width="34" height="34" alt="">Fieldpack</a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="./library.html">Library</a><a href="./learn.html">Learn</a><a href="./studio.html">Teacher studio</a><a href="./method.html">Research</a></nav>
   </div></header>
-  <main id="builder" class="studio" aria-labelledby="studio-title" tabindex="-1">
-    <header class="studio-head">
-      <div class="document-title"><h1 id="studio-title">Linear relationships</h1><span id="unit-count"></span></div>
-    </header>
-    <div class="layout">
-      <aside class="controls" aria-label="Packet controls">
-        <div class="packet-heading"><h2>Export packet</h2></div>
-        <details id="settings" class="settings" open>
-          <summary>Lesson options</summary>
-          <div class="settings-fields">
-            <label for="curriculum">Curriculum</label><select id="curriculum"></select>
-            <label for="goal">Learning objective</label><select id="goal"></select>
-            <label for="target">Required exercise</label><select id="target"></select>
-            <button class="teacher-link" id="teacher" type="button">Edit curriculum <span aria-hidden="true">↗</span></button>
-          </div>
-        </details>
-        <section class="export-tools" aria-labelledby="export-title">
-          <h3 id="export-title">Packet size</h3>
-          <div class="budget-head"><label for="cap">File-size cap</label><div><input id="cap" type="number" min="1" max="1000000" step="1" aria-describedby="cap-help"><span id="cap-help">bytes</span></div></div>
-          <input id="budget" type="range" aria-label="Adjust file-size cap">
-          <div class="readout">
-            <div class="readout-head"><div><span class="eyebrow" id="packet-label">Packed file</span><strong id="packet-bytes"></strong></div><span id="fit-label" class="fit-label"></span></div>
-            <div id="meter" class="meter" aria-hidden="true"><span id="essential-bar"></span><span id="extra-bar"></span></div>
-            <div id="summary" class="meter-key" role="status" aria-atomic="true"></div>
-          </div>
-          <button class="fit" id="fit" type="button" hidden></button>
-          <button class="download" id="download" type="button">Download HTML <span aria-hidden="true">↓</span></button>
-          <p id="download-status" class="hint" role="status"></p>
-        </section>
-      </aside>
-      <div class="workbench">
-        <section id="path-panel" role="tabpanel" aria-labelledby="path-tab" tabindex="0">
-          <div class="path-layout">
-            <section class="path-list" aria-labelledby="path-title">
-              <header class="canvas-head"><div><h2 id="path-title">Lessons</h2><p id="route-count" class="hint"></p></div>
-                <div class="view-switch" role="group" aria-label="Learning path display">
-                  <button id="list-mode" type="button" aria-pressed="true">Lessons</button>
-                  <button id="map-mode" type="button" aria-pressed="false">Full map</button>
-                </div>
-              </header>
-              <div id="mobile-lesson-nav" class="mobile-lesson-nav" aria-label="Browse lessons">
-                <button id="lesson-prev" type="button" aria-label="Previous lesson">←</button>
-                <label class="sr-only" for="mobile-lesson">Choose a lesson</label><select id="mobile-lesson" aria-label="Choose a lesson"></select>
-                <button id="lesson-next" type="button" aria-label="Next lesson">→</button>
-              </div>
-              <div id="route-map" class="route-map" aria-label="Dependency map">
-                <canvas id="connections" aria-hidden="true"></canvas>
-                <div id="map-nodes"></div>
-              </div>
-              <ol id="steps" class="steps" hidden></ol>
-              <details id="extras" class="extras" hidden><summary id="extra-label"></summary><ul id="optional"></ul></details>
-            </section>
-            <article id="lesson-detail" class="lesson-detail" aria-labelledby="lesson-title"></article>
-          </div>
-        </section>
-        <section id="preview-panel" role="tabpanel" aria-labelledby="preview-tab" hidden tabindex="0">
-          <div class="preview-meta"><div><h2>Student packet</h2><span id="preview-note"></span></div><button id="preview-reset" class="quiet-button" type="button">Reset preview</button></div>
-          <iframe id="preview" title="Interactive preview of exported study packet" sandbox="allow-scripts allow-downloads"></iframe>
-        </section>
+  <main id="main">
+    <section class="home-hero site-wrap" aria-labelledby="hero-title">
+      <div class="hero-copy"><p class="kicker">Lessons that travel</p><h1 id="hero-title">A whole lesson, ready to go home.</h1>
+        <p class="hero-description">Teach, practice, and check answers in one place. Then send students a single interactive file that works without internet.</p>
+        <div class="hero-actions"><a class="button button-primary" href="./library.html">Explore the library <span aria-hidden="true">→</span></a><a class="button button-quiet" href="./studio.html">Create a lesson</a></div>
+        <p class="hero-footnote">No account needed · Built for low-bandwidth classrooms</p>
       </div>
-    </div>
+      <figure class="hero-figure"><img src="./hero.svg" width="600" height="430" alt="A plan-comparison lesson moving from a teacher notebook into one interactive offline file"><figcaption>One learning path. A file students can take anywhere.</figcaption></figure>
+    </section>
+    <section class="home-library" aria-labelledby="home-library-title"><div class="site-wrap">
+      <div class="section-heading"><div><p class="kicker">Start with a lesson</p><h2 id="home-library-title">Pick up a learning path.</h2></div><a class="text-arrow" href="./library.html">See all curricula →</a></div>
+      <div class="home-course-list">
+        <a class="home-course" href="./learn.html?curriculum=algebra"><span class="course-symbol graph-symbol" aria-hidden="true"><svg viewBox="0 0 112 80"><path d="M11 67V11M11 67h91"/><path class="line-one" d="M14 51 97 22"/><path class="line-two" d="M14 62 97 16"/><circle cx="62" cy="34" r="4"/></svg></span><span><small>Algebra I · 19 lessons</small><strong>Linear relationships</strong><span>Equations, graphs, and comparing plans</span></span><span class="course-arrow" aria-hidden="true">→</span></a>
+        <a class="home-course" href="./learn.html?curriculum=proportion"><span class="course-symbol ratio-symbol" aria-hidden="true"><svg viewBox="0 0 112 80"><rect x="9" y="13" width="26" height="23" rx="4"/><rect x="39" y="13" width="26" height="23" rx="4"/><rect class="empty" x="69" y="13" width="26" height="23" rx="4"/><path d="M9 52h86"/><path d="M9 62h86"/></svg></span><span><small>Pre-algebra · 10 lessons</small><strong>Ratios and percents</strong><span>Fractions, unit rates, and everyday prices</span></span><span class="course-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div></section>
+    <section class="home-story site-wrap" aria-labelledby="home-story-title"><div class="story-heading"><p class="kicker">Made for the whole journey</p><h2 id="home-story-title">From your classroom to their kitchen table.</h2></div>
+      <div class="story-steps"><div><span>01</span><h3>Write the lesson</h3><p>Add the explanation, a worked example, and a question students can try.</p></div><div><span>02</span><h3>Build the route</h3><p>Choose what students need to know first. Fieldpack keeps those lessons together.</p></div><div><span>03</span><h3>Send it home</h3><p>Download one HTML file with practice, feedback, and portable progress.</p></div></div>
+      <a class="text-arrow" href="./studio.html">Open the teacher studio →</a>
+    </section>
   </main>
-  <footer class="workspace-footer">
-    <details id="compare"><summary>Advanced comparison</summary><div id="comparison"></div><a class="research-link" href="./method.html">How packet selection works</a></details>
-    <a href="https://github.com/luiscontrerasus-glitch/fieldpack">Source code ↗</a>
-  </footer>
-  <dialog id="editor" aria-labelledby="editor-title">
-    <form id="edit-form">
-      <header><div><h2 id="editor-title">Curriculum editor</h2></div><button id="editor-close" class="quiet-button" type="button" aria-label="Close curriculum editor">×</button></header>
-      <div class="editor-sheet"><aside class="editor-rail" aria-label="Curriculum tools"><div class="library-tools" aria-label="Curriculum files">
-        <button id="new-unit" class="quiet-button" type="button">New curriculum</button>
-        <button id="copy-unit" class="quiet-button" type="button">Make editable copy</button>
-        <button id="save-unit" class="quiet-button" type="button">Export JSON</button>
-        <label class="quiet-button import-control" for="open-unit">Import JSON<input id="open-unit" type="file" accept=".json,application/json"></label>
-      </div>
-      <p id="editor-help" class="hint">Changes are saved in this browser. Export JSON to share the editable curriculum.</p>
-      <div class="lesson-picker"><label for="edit-lesson">Lesson</label><select id="edit-lesson"></select></div></aside>
-      <div class="editor-document"><p id="editor-message" class="hint" role="status"></p>
-      <div class="editor-body"><section class="content-fields" aria-label="Lesson content">
-      <div id="preset-context" class="preset-context" hidden></div>
-      <div id="author" hidden>
-        <label for="author-unit">Curriculum title</label><input id="author-unit" maxlength="90">
-        <div class="author-pair"><div><label for="author-title">Lesson title</label><input id="author-title" maxlength="90"></div><div><label for="author-group">Section</label><input id="author-group" maxlength="48"></div></div>
-        <label for="author-concept">Explanation</label><textarea id="author-concept" rows="2" maxlength="1200"></textarea>
-        <label for="author-example">Worked example</label><textarea id="author-example" rows="2" maxlength="2000"></textarea>
-        <label for="author-question">Practice question</label><textarea id="author-question" rows="2" maxlength="900"></textarea>
-        <label for="author-answer">Answer explanation</label><textarea id="author-answer" rows="2" maxlength="1400"></textarea>
-        <label class="inline-check"><input id="author-check" type="checkbox"> Add interactive answer choices</label>
-        <fieldset id="author-choices" hidden><legend>Answer choices</legend><div class="choices">
-          <div><label for="choice-a">Choice A</label><input id="choice-a" maxlength="160"></div>
-          <div><label for="choice-b">Choice B</label><input id="choice-b" maxlength="160"></div>
-          <div><label for="choice-c">Choice C</label><input id="choice-c" maxlength="160"></div>
-          <div><label for="correct">Correct choice</label><select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option></select></div>
-        </div></fieldset>
-      </div>
-      </section><aside class="lesson-settings" aria-label="Lesson settings"><label for="priority">Priority points</label><input id="priority" type="number" min="1" max="99" step="1" required>
-      <fieldset><legend>Direct prerequisites</legend><p class="hint">Only earlier lessons can be prerequisites.</p><div id="edit-deps"></div></fieldset>
-      </aside></div></div></div><div class="editor-actions"><button id="editor-reset" class="quiet-button" type="button">Restore lesson defaults</button><button class="primary" type="submit">Save lesson settings</button></div>
-    </form>
-  </dialog>
+  <footer class="site-footer"><div class="site-wrap"><span>Fieldpack · Learning beyond the connection</span><nav aria-label="Footer"><a href="./method.html">Research & limitations</a><a href="https://github.com/luiscontrerasus-glitch/fieldpack">Source code</a></nav></div></footer>
 </body>
 </html>
