@@ -48,6 +48,7 @@ let canvasRequest;
 let mobileRoute = [];
 let planValue = 6;
 let numberSteps = 0;
+let fractionExpanded = false;
 const practiceStates = new Map();
 
 function practiceStateFor(id) {
@@ -227,8 +228,9 @@ function lessonIllustration(id) {
     <path d="M25 56H315" stroke="#98aa9a" stroke-width="2"/>${Array.from({ length: 8 }, (_, n) => `<path d="M${37 + n * 38} 50v12" stroke="#98aa9a"/><text x="${32 + n * 38}" y="83">${n - 4}</text>`).join('')}
     <path d="M75 44Q170 -10 265 44" fill="none" stroke="#315c42" stroke-width="3" stroke-linecap="round"/><path d="M258 36l7 8-11 4" fill="none" stroke="#315c42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="75" cy="56" r="5" fill="#9b718b"/><circle data-number-marker cx="75" cy="56" r="6" fill="#fffefa" stroke="#315c42" stroke-width="3"/><text x="148" y="21">+5 steps</text></svg>
     <div class="visual-control"><button type="button" data-number-step>Move one step right</button><output data-number-output aria-live="polite"></output></div></div>`;
-  if (curriculum.value === 'proportion' && id === 'fractions') return `<svg class="lesson-illustration fraction-illustration" viewBox="0 0 340 112" role="img" aria-label="Two thirds and eight twelfths cover the same portion">
-    <text x="10" y="36">2/3</text><text x="10" y="87">8/12</text>${Array.from({ length: 3 }, (_, n) => `<rect x="${60 + n * 86}" y="12" width="80" height="34" rx="5" fill="${n < 2 ? '#cce4bc' : '#fffefa'}" stroke="#83a28a"/>`).join('')}${Array.from({ length: 12 }, (_, n) => `<rect x="${60 + n * 21.5}" y="63" width="18.5" height="34" rx="3" fill="${n < 8 ? '#cce4bc' : '#fffefa'}" stroke="#83a28a"/>`).join('')}</svg>`;
+  if (curriculum.value === 'proportion' && id === 'fractions') return `<div class="fraction-playground"><svg class="lesson-illustration fraction-illustration" viewBox="0 0 340 112" role="img" aria-label="Two thirds and eight twelfths cover the same portion">
+    <text x="10" y="36">2/3</text>${Array.from({ length: 3 }, (_, n) => `<rect x="${60 + n * 86}" y="12" width="80" height="34" rx="5" fill="${n < 2 ? '#cce4bc' : '#fffefa'}" stroke="#83a28a"/>`).join('')}<g data-fraction-detail><text x="10" y="87">8/12</text>${Array.from({ length: 12 }, (_, n) => `<rect x="${60 + n * 21.5}" y="63" width="18.5" height="34" rx="3" fill="${n < 8 ? '#cce4bc' : '#fffefa'}" stroke="#83a28a"/>`).join('')}</g></svg>
+    <div class="visual-control"><button type="button" data-fraction-toggle></button><output data-fraction-output aria-live="polite"></output></div></div>`;
   return '';
 }
 
@@ -256,6 +258,22 @@ function updateVisual() {
       ? `−3 + ${numberSteps} = ${numberSteps - 3}` : 'Start at −3.';
     get('lesson-detail').querySelector('[data-number-step]').textContent = numberSteps === 5 ? 'Start again' : 'Move one step right';
   }
+  const fraction = get('lesson-detail').querySelector('.fraction-playground');
+  if (fraction) {
+    fraction.querySelector('svg').setAttribute('viewBox', fractionExpanded ? '0 0 340 112' : '0 0 340 55');
+    fraction.querySelector('[data-fraction-detail]').style.display = fractionExpanded ? '' : 'none';
+    fraction.querySelector('[data-fraction-toggle]').textContent = fractionExpanded ? 'Show thirds only' : 'Split into twelfths';
+    fraction.querySelector('[data-fraction-output]').textContent = fractionExpanded
+      ? '2/3 = 8/12. Each third becomes four smaller pieces.' : 'Two of three equal parts are shaded.';
+  }
+}
+
+function practiceHint(lesson, choice) {
+  if (curriculum.value === 'algebra' && lesson.id === 'plans') {
+    const count = Number.parseInt(lesson.quiz.choices[choice], 10);
+    if (Number.isFinite(count)) return `At ${count} lessons, A costs $${12 + 2 * count} and B costs $${4 + 4 * count}. Look for equal costs.`;
+  }
+  return `Try this idea: ${lesson.concept}`;
 }
 
 function practiceMarkup(lesson) {
@@ -264,7 +282,7 @@ function practiceMarkup(lesson) {
   if (lesson.quiz) return `<form class="practice-form" data-practice="choice"><fieldset><legend class="sr-only">Choose an answer</legend>${lesson.quiz.choices.map((choice, index) =>
     `<label class="practice-choice${state.choice === index ? ' selected' : ''}"><input type="radio" name="studio-answer" value="${index}"${state.choice === index ? ' checked' : ''}><span>${escapeHTML(choice)}</span></label>`).join('')}</fieldset>
     <div class="practice-actions"><button class="practice-action" type="submit">Check answer</button>${state.status === 'retry' ? '<button class="practice-secondary" type="button" data-reveal>Show explanation</button>' : ''}</div>
-    <output class="practice-feedback ${state.status}" tabindex="-1" aria-live="polite">${state.status === 'correct' ? `Correct! ${explanation}` : state.status === 'retry' ? 'Not quite. Try another answer.' : state.status === 'empty' ? 'Choose an answer first.' : ''}</output>${state.revealed && state.status !== 'correct' ? `<p class="practice-answer">${explanation}</p>` : ''}</form>`;
+    <output class="practice-feedback ${state.status}" tabindex="-1" aria-live="polite">${state.status === 'correct' ? `Correct! ${explanation}` : state.status === 'retry' ? `Not quite. ${escapeHTML(practiceHint(lesson, state.choice))}` : state.status === 'empty' ? 'Choose an answer first.' : ''}</output>${state.revealed && state.status !== 'correct' ? `<p class="practice-answer">${explanation}</p>` : ''}</form>`;
   return `<form class="practice-form" data-practice="written"><label class="answer-label" for="written-answer">Your answer</label><input id="written-answer" type="text" autocomplete="off" required value="${escapeHTML(state.typed)}" placeholder="Work it out here"><button class="practice-action" type="submit">Compare answer</button>
     ${state.revealed ? `<div class="practice-answer"><strong>Worked answer</strong><p>${explanation}</p><div class="practice-actions"><button class="practice-secondary" type="button" data-self="done">I got it</button><button class="practice-secondary" type="button" data-self="retry">Try again</button></div></div>` : ''}<output class="practice-feedback ${state.done ? 'correct' : ''}" tabindex="-1" aria-live="polite">${state.done ? 'Nice work. Practice complete.' : state.revealed ? 'Compare your answer with the worked answer.' : ''}</output></form>`;
 }
@@ -289,11 +307,12 @@ function selectLesson(id, focusDetail = false) {
   const next = solver.items.filter((item) => item.prerequisites.includes(id));
   const packed = packet?.selected.includes(lesson);
   get('lesson-detail').innerHTML = `<button id="back-to-route" class="back-to-route" type="button">↑ Back to route</button><div class="inspector-meta"><span>${lesson.id === target.value ? 'Required exercise' : escapeHTML(lesson.unit)}${packet && !packed ? ' · outside packet' : ''}</span><span>${fmt(lesson.size)}</span></div>
-    <h2 id="lesson-title" tabindex="-1">${escapeHTML(lesson.title)}</h2><div class="lesson-sheet"><div><p>${escapeHTML(lesson.concept)}</p>
+    <h2 id="lesson-title" tabindex="-1">${escapeHTML(lesson.title)}</h2><div class="lesson-sheet"><div><p>${escapeHTML(lesson.concept)}</p><button class="jump-practice" type="button">Practice this lesson ↓</button>
     <div class="worked-example"><h3>See it worked out</h3><p>${escapeHTML(lesson.example)}</p>${lessonIllustration(lesson.id)}</div></div>
     <div class="lesson-context"><div class="practice-prompt"><h3>Try one yourself</h3><p>${escapeHTML(lesson.question)}</p>${practiceMarkup(lesson)}</div>
     <dl class="dependency-map"><div><dt>Requires</dt><dd>${predecessors.length ? predecessors.map(edgeLink).join('') : 'No prerequisites'}</dd></div>
-    <div><dt>Used by</dt><dd>${next.length ? next.map(edgeLink).join('') : 'No direct dependents'}</dd></div></dl></div></div>`;
+    <div><dt>Used by</dt><dd>${next.length ? next.map(edgeLink).join('') : 'No direct dependents'}</dd></div></dl></div></div>
+    <div class="lesson-footer-nav"><button type="button" data-step-lesson="-1"${at <= 0 ? ' disabled' : ''}>← Previous lesson</button><button type="button" data-step-lesson="1"${at < 0 || at >= mobileRoute.length - 1 ? ' disabled' : ''}>Next lesson →</button></div>`;
   updateVisual();
   if (focusDetail) {
     if (matchMedia('(max-width: 760px)').matches) get('lesson-detail').scrollIntoView({ block: 'start' });
@@ -494,6 +513,18 @@ get('lesson-detail').addEventListener('submit', (event) => {
   get('lesson-detail').querySelector('.practice-feedback').focus({ preventScroll: true });
 });
 get('lesson-detail').addEventListener('click', (event) => {
+  if (event.target.closest('.jump-practice')) {
+    get('lesson-detail').querySelector('.practice-prompt').scrollIntoView({ block: 'center' });
+    get('lesson-detail').querySelector('.practice-form input')?.focus({ preventScroll: true });
+    return;
+  }
+  const stepButton = event.target.closest('[data-step-lesson]');
+  if (stepButton) {
+    const at = mobileRoute.findIndex((lesson) => lesson.id === currentLesson) + Number(stepButton.dataset.stepLesson);
+    if (mobileRoute[at]) selectLesson(mobileRoute[at].id, true);
+    return;
+  }
+  if (event.target.closest('[data-fraction-toggle]')) { fractionExpanded = !fractionExpanded; updateVisual(); return; }
   if (event.target.matches('[data-number-step]')) {
     numberSteps = numberSteps === 5 ? 0 : numberSteps + 1;
     updateVisual();
