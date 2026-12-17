@@ -1,4 +1,4 @@
-import { curricula, scoreLesson } from './lessons.mjs';
+import { curricula, scoreLesson } from './lessons.mjs?v=20261216e';
 import { curriculumDocument, maxLessons, readCurriculum } from './curriculum.mjs';
 import { bytes, escapeHTML, packetHTML } from './packet.mjs';
 import { createSolver, SearchLimitError } from './solver.mjs';

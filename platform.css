@@ -16,3 +16,13 @@ h1,h2,h3{line-height:1.18;letter-spacing:-.038em}h1{font-size:clamp(2.1rem,4.6vw
 .learn-example tbody tr:last-child td{border-bottom:0}
 .learn-example tbody tr:nth-child(2){background:#e4f0df;font-weight:750}
 @media(max-width:700px){.learn-example table{font-size:.75rem}.learn-example th,.learn-example td{padding:7px 6px}}
+.library-art.geometry{background:#e7f0e7}.library-art.data{background:#e9f2e9}.library-art.chance{background:#f1edf8}
+.learn-before{margin-top:15px;color:#617064;font-size:.78rem}
+.learn-before button{padding:0;border:0;background:none;color:#315c42;text-decoration:underline;text-underline-offset:3px;font-size:inherit;font-weight:700}
+.math-formula{display:inline-block;margin:0 0 12px!important;padding:6px 10px;border-radius:7px;background:#fffefa;color:#274e37;font-size:.9rem!important;font-weight:730;letter-spacing:.005em}
+.learn-practice .next-action{display:block;margin-top:14px;background:#315c42}
+.learn-practice .next-action:hover{background:#254a35}
+.progress-track span{transition:width .25s ease}
+.learn-nav-bottom button:hover:not(:disabled){background:#edf4e9}
+@media(max-width:700px){.learn-before{line-height:1.7}.learn-visual svg{width:min(340px,100%)}.learn-practice .next-action{width:100%}.learn-sidebar{margin-bottom:12px}.learn-progress-tools{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.progress-track span{transition:none}}
