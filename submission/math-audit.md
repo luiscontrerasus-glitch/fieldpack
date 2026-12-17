@@ -38,3 +38,25 @@ Reviewed the worked example, question, solution, and selected quiz option where 
 | Example curriculum · whole-liter cans | Ceiling of 3.2 is 4. Ceiling of 22/5 is 5. Choice B. |
 
 Teacher-authored material is validated for file structure and graph consistency. Teachers review the mathematical content and answer choices they write.
+
+## Final library additions
+
+The three new five-lesson units were checked against their worked arithmetic and choice keys. They were not part of the published optimization benchmark.
+
+| Lesson | Verified calculation and correct choice |
+| --- | --- |
+| Rectangle perimeter | 2(4 + 3) = 14 m; 2(6 + 2) = 16 m. Choice C. |
+| Rectangle area | 4 × 3 = 12 m²; 7 × 5 = 35 m². Choice C. |
+| Rectangular cut-out | 6 × 4 − 2 × 1 = 22 m²; 8 × 5 − 3 × 2 = 34 m². Choice A. |
+| Triangle area | 8 × 5 ÷ 2 = 20 cm²; 10 × 6 ÷ 2 = 30 cm². Choice B. |
+| Scale drawing | At 1 cm = 2 m, 4 × 3 cm maps to 8 × 6 m, area 48 m²; 3.5 cm maps to 7 m. Choice C. |
+| Frequency table | 2 + 5 + 3 = 10 responses; dogs are 5/10. Choice B. |
+| Mean | (4 + 6 + 8)/3 = 6; (3 + 7 + 8)/3 = 6. Choice B. |
+| Median | Sorted 2, 4, 9 has median 4; (5 + 7)/2 = 6 for 3, 5, 7, 11. Choice B. |
+| Range | 8 − 4 = 4; 12 − 2 = 10. Choice B. |
+| Compare data sets | Both 4, 6, 8 and 1, 6, 11 have mean 6; ranges are 4 and 10. Choice B. |
+| Outcome list | Two ordered coin flips yield HH, HT, TH, TT: four outcomes. Choice C. |
+| Simple probability | One of four spinner sections is blue; three of six die faces are even, or 1/2. Choice C. |
+| Complement | Two of five counters are not red; five of six die faces are not six. Choice B. |
+| Two flips | HH and HT each occur in one of four equally likely ordered outcomes. Choice A. |
+| Expected frequency | 80 × 1/4 = 20; 60 × 1/2 = 30. Choice B. |

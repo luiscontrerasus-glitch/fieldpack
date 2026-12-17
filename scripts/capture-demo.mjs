@@ -17,10 +17,11 @@ const finalLesson = example.lessons.pop();
 const starter = join(work, 'mural-starter.json');
 await writeFile(starter, JSON.stringify(example));
 
-const types = { html: 'text/html', css: 'text/css', mjs: 'text/javascript' };
+const types = { html: 'text/html', css: 'text/css', mjs: 'text/javascript', svg: 'image/svg+xml', ttf: 'font/ttf' };
 const server = createServer(async (request, response) => {
-  const file = request.url === '/' ? 'index.html' : request.url.slice(1);
-  if (!/^[a-z]+\.(html|css|mjs)$/.test(file)) return response.writeHead(404).end();
+  const pathname = new URL(request.url, 'http://localhost').pathname;
+  const file = pathname === '/' ? 'index.html' : pathname.slice(1);
+  if (!/^[a-zA-Z]+\.(html|css|mjs|svg|ttf)$/.test(file)) return response.writeHead(404).end();
   try {
     const body = await readFile(new URL('../site/' + file, import.meta.url));
     response.writeHead(200, { 'Content-Type': types[file.split('.').at(-1)] + '; charset=utf-8' }).end(body);
@@ -29,7 +30,7 @@ const server = createServer(async (request, response) => {
   }
 });
 await new Promise((ready) => server.listen(0, '127.0.0.1', ready));
-const origin = process.env.FIELDPACK_URL ?? 'http://127.0.0.1:' + server.address().port + '/';
+const origin = process.env.FIELDPACK_URL ?? 'http://127.0.0.1:' + server.address().port + '/studio.html';
 const edge = process.env.FIELDPACK_BROWSER ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const profile = join(work, 'profile');
 const browser = spawn(edge, ['--headless=new', '--disable-gpu', '--remote-debugging-port=0', '--no-first-run',
@@ -125,10 +126,18 @@ try {
   await send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloads });
   await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
   await until(() => js("document.querySelector('#summary')?.textContent.includes('priority points')"), 'packet builder');
+  await send('Page.navigate',{url:new URL('index.html',origin).href});
+  await until(() => js("document.querySelector('#hero-title')?.textContent.includes('whole lesson')"), 'homepage');
   await start('home');
-  await scroll(0, 290);
+  await scroll(0, 310);
+  await send('Page.navigate',{url:new URL('library.html',origin).href});
+  await until(() => js("document.querySelector('#library-count')?.textContent.includes('5 learning')"), 'curriculum library');
+  await idle(3);
+  await send('Page.navigate',{url:origin});
+  await until(() => js("document.querySelector('#summary')?.textContent.includes('priority points')"), 'teacher studio');
+  await idle(3);
   await start('open-editor');
-  await click('#teacher');
+  await click('#curriculum-nav');
   await setFile('#open-unit', starter);
   await until(() => js("document.querySelector('#editor-message').textContent.includes('Imported 2 lessons')"), 'starter import');
   await idle(4);
@@ -155,15 +164,16 @@ try {
   await click('#editor-close');
   const finalLessonId = await js("document.querySelector('#target').value");
   await click('.edge-link[data-lesson=coverage]');
-  await click('.edge-link[data-lesson=' + finalLessonId + ']');
+  await click('.step[data-lesson=' + finalLessonId + ']');
   const byteLabel = await js("document.querySelector('#packet-bytes').textContent");
   const exact = Number(byteLabel.replace(/\D/g,''));
   assert.ok(exact > 6500);
+  await click('#prepare-packet');
   await start('budget');
   await click('#cap');
   await js("document.querySelector('#cap').select()");
   await send('Input.insertText', { text: '6500' });
-  await click('.studio-head h2');
+  await click('#studio-title');
   assert.equal(await js("document.querySelector('#download').disabled"), true);
   await shot('blocked');
   await start('fit');

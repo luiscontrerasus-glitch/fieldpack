@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Fieldpack workflow, exact prerequisite packing, benchmark, and offline progress.">
   <title>Method and educator guide · Fieldpack</title>
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261216e">
   <link rel="stylesheet" href="./style.css?v=20261216c">
-  <link rel="stylesheet" href="./platform.css?v=20261216d">
+  <link rel="stylesheet" href="./platform.css?v=20261216e">
 </head>
 <body>
   <a class="skip" href="#main">Skip to guide</a>
@@ -38,6 +38,7 @@
     <section aria-labelledby="results">
       <h2 id="results">Benchmark results</h2>
       <p>We ran 1,023 scenarios at fixed caps of 4,000–19,000 bytes, with 834 feasible results. Every method used the same bytes, authored priorities, and prerequisite rules. One-pass greedy added the highest-priority-per-byte bundle repeatedly. Multi-start greedy tried every feasible single-lesson seed. Syllabus order followed the authored sequence.</p>
+      <p>The benchmark uses the original Algebra I and ratio curricula, plus a 14-lesson algebra subset. Geometry, statistics, and probability were added later and are not included in these 1,023 scenarios.</p>
       <p>The table shows the expanded Algebra I graph with goal weighting. Multi-start greedy tied exact in 824 of 834 feasible scenarios across all three graphs.</p>
       <p>The benchmark below used the original reader. The redesigned reader changes only the fixed HTML shell. The reproduction script translates every cap by that same byte difference and recovers the published results. The studio displays actual export bytes.</p>
       <div class="research-table-wrap" tabindex="0" role="region" aria-label="Benchmark comparison"><table class="research-table">

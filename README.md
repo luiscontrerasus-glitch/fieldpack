@@ -4,7 +4,7 @@ Fieldpack is an educational platform for learning online and taking lessons home
 
 [Homepage](https://luiscontrerasus-glitch.github.io/fieldpack/) · [Curriculum library](https://luiscontrerasus-glitch.github.io/fieldpack/library.html) · [Student learning](https://luiscontrerasus-glitch.github.io/fieldpack/learn.html) · [Teacher studio](https://luiscontrerasus-glitch.github.io/fieldpack/studio.html) · [Research](https://luiscontrerasus-glitch.github.io/fieldpack/method.html) · [Devpost copy](submission/devpost.md)
 
-[Previous demo picture cut](submission/fieldpack-demo.mp4) · [Narration with time cues](submission/narration.md) · [Demo thumbnail](submission/demo-thumbnail.png). These presentation assets show the pre-redesign release.
+[Final demo picture cut](submission/fieldpack-demo.mp4) · [Narration with time cues](submission/narration.md) · [Demo thumbnail](submission/demo-thumbnail.png) · [Final screenshots](submission/final-screenshots).
 
 ## Educator workflow
 
@@ -13,9 +13,9 @@ Fieldpack is an educational platform for learning online and taking lessons home
 3. Select a lesson in the numbered route to see its worked example, practice question, prerequisites, and dependents. On phones, use the lesson selector and previous/next controls. Open **Full map** when you want to inspect the complete dependency graph.
 4. Choose **Prepare packet** to set a required exercise and file-size cap. If the required path does not fit, apply its exact minimum. Try the packet in **Packet preview**, then download its HTML for students. Share **Export JSON** with teachers who need the editable source. A curriculum import validates lesson IDs, answer choices, and prerequisite order before opening it.
 
-The mural example and **Compare plans** both show the exact minimum file size for the current reader. The two built-in units contain 29 lessons between them. [Sample offline packet](redesign/sample-offline-packet.html) · [Standalone workspace](redesign/fieldpack-app.html) · [Redesign screenshots](redesign)
+The mural example and **Compare plans** both show the exact minimum file size for the current reader. The five built-in units contain 44 lessons: Algebra I (19), ratios and percents (10), geometry (5), statistics (5), and probability (5). The last three units were added after the published optimization benchmark and are not included in its 1,023 scenarios. [Sample offline packet](redesign/sample-offline-packet.html) · [Standalone workspace](redesign/fieldpack-app.html) · [Product captures](redesign)
 
-The student learning page lets learners practice without packet-building controls. Multiple-choice questions give immediate feedback and a relevant hint after a wrong answer; written answers can be compared with a worked answer and self-assessed. Completion marks are saved in browser storage when available, with a portable progress file as an alternative. The plan-cost graph, signed-number line, and fraction model respond to learner input. Mobile students open a compact learning-path menu. The downloaded packet retains its own offline practice and portable progress workflow.
+The student learning page lets learners practice without packet-building controls. Multiple-choice questions give immediate feedback and a relevant hint after a wrong answer; written answers can be compared with a worked answer and self-assessed. Completion marks are saved in browser storage when available, with a portable progress file as an alternative. Interactive examples cover plan costs, signed numbers, equivalent fractions, rectangular area, the mean, and coin-flip outcomes. Mobile students open a compact learning-path menu. The downloaded packet retains its own offline practice and portable progress workflow.
 
 ## Student progress
 

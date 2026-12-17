@@ -1,190 +1,176 @@
 1
-00:00:00,000 --> 00:00:04,783
-Imagine receiving an assignment at school, only
-to get home and
+00:00:00,000 --> 00:00:05,116
+Imagine opening a homework assignment at home,
+then discovering that every
 
 2
-00:00:04,783 --> 00:00:09,565
-realize that the explanations, examples, and
-answer checks all require an
+00:00:05,116 --> 00:00:10,233
+explanation and answer check needs the
+internet. Fieldpack is built for
 
 3
-00:00:09,565 --> 00:00:14,348
-internet connection. That's why I created
-Fieldpack, a platform that allows
+00:00:10,233 --> 00:00:15,349
+that moment. Students can learn on the website,
+while teachers can
 
 4
-00:00:14,348 --> 00:00:19,130
-educators to build complete, interactive
-learning packets that students can access
+00:00:15,349 --> 00:00:20,000
+send an entire interactive learning path home
+in one file.
 
 5
-00:00:19,130 --> 00:00:20,000
-entirely offline.
+00:00:20,000 --> 00:00:25,378
+The library has five math paths, from algebra
+to probability. A
 
 6
-00:00:20,000 --> 00:00:24,840
-To demonstrate, I'm creating a lesson about
-painting a classroom mural.
+00:00:25,378 --> 00:00:30,756
+student can explore examples, move a diagram,
+and check an answer
 
 7
-00:00:24,840 --> 00:00:29,680
-I'll import two existing lessons on area and
-paint coverage, then
+00:00:30,756 --> 00:00:36,133
+without seeing any file-size settings. For
+teachers, a separate studio keeps
 
 8
-00:00:29,680 --> 00:00:34,520
-create my own exercise with a worked example,
-answer choices, and
+00:00:36,133 --> 00:00:41,511
+authoring and distribution tools together.
+Here, I'll build a classroom mural
 
 9
-00:00:34,520 --> 00:00:39,360
-explanations. Teachers can share their editable
-curriculum with other educators, while
+00:00:41,511 --> 00:00:42,000
+activity.
 
 10
-00:00:39,360 --> 00:00:42,000
-students receive a single HTML file.
+00:00:42,000 --> 00:00:47,690
+I import two lessons on area and paint
+coverage, then add
 
 11
-00:00:42,000 --> 00:00:46,853
-But what happens when we have limited space? To
-calculate how
+00:00:47,690 --> 00:00:53,379
+my own exercise: a wall is twenty-two square
+meters, and each
 
 12
-00:00:46,853 --> 00:00:51,706
-many cans of paint we need, students must first
-understand area
+00:00:53,379 --> 00:00:59,069
+liter covers five. Students need to divide,
+then round up to
 
 13
-00:00:51,706 --> 00:00:56,559
-and paint coverage. Fieldpack visualizes these
-dependencies and ensures that the
+00:00:59,069 --> 00:01:04,759
+whole cans. I add answer choices, feedback, and
+a worked explanation.
 
 14
-00:00:56,559 --> 00:01:01,412
-required lessons are included. At sixty-five
-hundred bytes, the complete learning
+00:01:04,759 --> 00:01:10,448
+Fieldpack links the exercise to its earlier
+lessons, so the learning
 
 15
-00:01:01,412 --> 00:01:06,265
-path cannot fit. Instead of removing an
-essential lesson, Fieldpack calculates
+00:01:10,448 --> 00:01:12,000
+route stays intact.
 
 16
-00:01:06,265 --> 00:01:11,118
-the minimum required file size. I'll apply that
-minimum and download
+00:01:12,000 --> 00:01:16,942
+I set a six-thousand-five-hundred-byte cap. The
+required path cannot fit, so
 
 17
-00:01:11,118 --> 00:01:12,000
-the packet.
+00:01:16,942 --> 00:01:21,884
+Fieldpack blocks export and shows the exact
+minimum: eight thousand four
 
 18
-00:01:12,000 --> 00:01:16,942
-Now, with the browser completely offline, I can
-navigate the lessons,
+00:01:21,884 --> 00:01:26,826
+hundred sixty-one bytes. I apply it and
+download one HTML file.
 
 19
-00:01:16,942 --> 00:01:21,884
-review worked examples, and complete
-interactive exercises. Twenty-two square meters
-at
+00:01:26,826 --> 00:01:31,768
+With the browser offline, I open the packet and
+try the
 
 20
-00:01:21,884 --> 00:01:26,826
-five square meters per liter gives us four
-point four liters.
+00:01:31,768 --> 00:01:36,710
+exercise. Four cans gets corrective feedback;
+five is correct and marks
 
 21
-00:01:26,826 --> 00:01:31,768
-Selecting four cans provides corrective
-feedback, while selecting five confirms the
+00:01:36,710 --> 00:01:41,652
+progress. I save that progress as a file and
+restore it
 
 22
-00:01:31,768 --> 00:01:36,710
-answer and marks the lesson complete. Students
-can also export their
+00:01:41,652 --> 00:01:43,000
+without an account.
 
 23
-00:01:36,710 --> 00:01:41,652
-progress and restore it on another device,
-without needing an account
+00:01:43,000 --> 00:01:47,605
+The optimizer counts the actual bytes of the
+reader, every lesson,
 
 24
-00:01:41,652 --> 00:01:43,000
-or internet connection.
+00:01:47,605 --> 00:01:52,209
+and its prerequisites. It first preserves the
+required path, then chooses
 
 25
-00:01:43,000 --> 00:01:47,829
-Behind Fieldpack is an exact optimization
-algorithm that accounts for the
+00:01:52,209 --> 00:01:56,814
+extra material that gives the most curriculum
+coverage within the remaining
 
 26
-00:01:47,829 --> 00:01:52,659
-actual file size of every lesson and its
-prerequisites. Once the
+00:01:56,814 --> 00:02:01,000
+space. If it cannot verify an optimum, it says
+so.
 
 27
-00:01:52,659 --> 00:01:57,488
-required lessons are included, the algorithm
-determines which additional material provides
+00:02:01,000 --> 00:02:05,790
+We checked 1,023 scenarios from the original
+algebra and ratio curricula
 
 28
-00:01:57,488 --> 00:02:01,000
-the highest curriculum coverage within the
-remaining space.
+00:02:05,790 --> 00:02:10,581
+using an independent enumerator. A strong
+multi-start greedy method tied the
 
 29
-00:02:01,000 --> 00:02:05,950
-I evaluated this approach across more than a
-thousand scenarios and
+00:02:10,581 --> 00:02:15,371
+exact answer in 824 of 834 feasible cases;
+exact improved on
 
 30
-00:02:05,950 --> 00:02:10,900
-independently verified its results. A strong
-greedy algorithm matched our optimal
+00:02:15,371 --> 00:02:20,161
+it in ten. A separate 29-lesson fixture matched
+the reference on
 
 31
-00:02:10,900 --> 00:02:15,850
-solution in most cases. Fieldpack's advantage
-is that it can verify
+00:02:20,161 --> 00:02:24,952
+all 81 checks. The new units weren't in this
+benchmark. These
 
 32
-00:02:15,850 --> 00:02:20,800
-whether the solution is optimal rather than
-simply estimating it. These
+00:02:24,952 --> 00:02:28,000
+scores measure curriculum coverage, not student
+learning.
 
 33
-00:02:20,800 --> 00:02:25,750
-experiments measure curriculum coverage, not
-student learning outcomes, which remain an
+00:02:28,000 --> 00:02:33,000
+I built Fieldpack with substantial assistance
+from OpenAI Codex. The app
 
 34
-00:02:25,750 --> 00:02:28,000
-important area for future testing.
+00:02:33,000 --> 00:02:38,000
+and offline packets use no AI model at runtime.
+I hope
 
 35
-00:02:28,000 --> 00:02:32,889
-I developed Fieldpack with substantial
-assistance from OpenAI Codex. Ultimately,
-access
+00:02:38,000 --> 00:02:43,000
+a student can take a useful lesson home even
+when the
 
 36
-00:02:32,889 --> 00:02:37,778
-to education shouldn't depend on having a
-reliable internet connection. With
-
-37
-00:02:37,778 --> 00:02:42,667
-Fieldpack, teachers can create a lesson once,
-and students can take
-
-38
-00:02:42,667 --> 00:02:47,556
-the explanations, practice, and feedback
-wherever they go. Thank you for
-
-39
-00:02:47,556 --> 00:02:48,000
-watching.
+00:02:43,000 --> 00:02:48,000
+connection can't follow. That's the idea behind
+Fieldpack. Thanks for watching.

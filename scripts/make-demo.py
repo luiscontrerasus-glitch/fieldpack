@@ -2,7 +2,6 @@
 from functools import lru_cache
 import argparse
 import json
-from math import pi, sin
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -14,14 +13,15 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 ROOT = Path(__file__).resolve().parents[1]
 SUB = ROOT / "submission"
 W, H = 1920, 1080
-FONT_DIR = Path("C:/Windows/Fonts")
-INK, DEEP, PAPER, WHITE = "#192e23", "#213b2d", "#f4f0e3", "#fffaf0"
-GOLD, MOSS, MUTED, CLAY = "#edbd76", "#dce7cd", "#526356", "#7d442a"
+FONT_FILE = ROOT / "site" / "PlusJakartaSans.ttf"
+INK, DEEP, PAPER, WHITE = "#26352b", "#315c42", "#fbfaf6", "#fffefa"
+GOLD, MOSS, MUTED, CLAY = "#efcdb6", "#d8ecb5", "#607064", "#754833"
+DEMO_EXACT = 0
 CHAPTERS = [0, 20, 42, 72, 103, 121, 148, 168]
 CHAPTER_LABELS = ["Access", "Author", "Pack", "Study offline", "Algorithm", "Evidence", "Fieldpack"]
 BEATS = [
     (0, "opening", 0, "A lesson after the connection drops", ""),
-    (11, "home", 3, "One file for the whole lesson", "The studio builds a packet around a specific exercise."),
+    (11, "home", 4, "Learn first. Prepare later.", "Students study in the library; teachers build the packet in a separate studio."),
     (20, "open-editor", 3, "Start with a shared curriculum", "Import the two-lesson mural starter as editable JSON."),
     (26, "author", 6.5, "Write the final exercise", "Add an explanation, a worked example, and a practice question."),
     (35, "choices", 3, "Build in a self-check", "Choose the correct answer and save the exercise with its prerequisite."),
@@ -48,9 +48,9 @@ OFFLINE = {"offline-open", "try-question", "correct", "save-progress", "restore-
 
 @lru_cache(maxsize=90)
 def font(size, style="regular"):
-    filenames = {"regular":"segoeui.ttf", "bold":"segoeuib.ttf", "serif":"georgia.ttf",
-                 "ital":"georgiai.ttf", "mono":"consola.ttf"}
-    return ImageFont.truetype(str(FONT_DIR / filenames[style]), size)
+    face=ImageFont.truetype(str(FONT_FILE), size)
+    face.set_variation_by_name("Bold" if style in {"bold","ital"} else "SemiBold" if style in {"serif","mono"} else "Regular")
+    return face
 
 
 def text(draw, xy, value, size=25, color=INK, style="regular", anchor=None):
@@ -86,9 +86,12 @@ def pill(draw, xy, value, fill=MOSS, color=INK):
 
 def branded(canvas, chapter):
     d=ImageDraw.Draw(canvas)
-    d.rounded_rectangle((70,45,116,91),radius=7,fill=GOLD)
-    for baseline in (60, 67, 74):
-        d.line([(82+x, baseline+2.6*sin(x*pi/9)) for x in range(23)], fill=INK, width=2)
+    d.rounded_rectangle((70,45,116,91),radius=11,fill=MOSS)
+    d.rounded_rectangle((82,54,105,83),radius=3,fill=WHITE,outline=DEEP,width=2)
+    d.line((87,66,99,66),fill=DEEP,width=2)
+    d.ellipse((87,71,91,75),fill=DEEP)
+    d.ellipse((97,71,101,75),fill=DEEP)
+    d.line((91,73,97,73),fill=DEEP,width=2)
     text(d,(132,66),"Fieldpack",31,WHITE,"bold","lm")
     text(d,(1838,66),f"{chapter+1:02} / {CHAPTER_LABELS[chapter].upper()}",21,MOSS,"mono","rm")
     d.line((70,100,1850,100),fill="#637e68",width=1)
@@ -106,7 +109,7 @@ def footer(draw, chapter, note):
 def browser_frame(frame, beat, chapter, captures):
     _, key, _, title, subtitle = beat
     source=Image.open(captures/frame["name"]).convert("RGB")
-    crop=(360,0,1080,900) if key in EDITOR else ((290,0,1150,900) if key in OFFLINE else (0,0,1440,900))
+    crop=(450,0,1430,900) if key in EDITOR else ((290,0,1150,900) if key in OFFLINE else (0,0,1440,900))
     page=ImageOps.contain(source.crop(crop),(1420,857),Image.Resampling.LANCZOS)
     canvas=Image.new("RGB",(W,H),INK)
     d=branded(canvas,chapter)
@@ -124,12 +127,12 @@ def browser_frame(frame, beat, chapter, captures):
                 d.ellipse((cx-18,cy-18,cx+18,cy+18),outline="#a04a24",width=4)
             p=[(cx,cy),(cx+6,cy+27),(cx+11,cy+17),(cx+21,cy+17)]
             d.polygon(p,fill=INK,outline=WHITE,width=2)
-    marker = "LOCAL FILE  /  OFFLINE" if key in OFFLINE else ("TEACHER STUDIO" if chapter<=1 else "EXACT BYTE BUDGET")
+    marker = "LOCAL FILE  /  OFFLINE" if key in OFFLINE else ("LEARNING PLATFORM" if key=="home" else "TEACHER STUDIO" if chapter<=1 else "EXACT BYTE BUDGET")
     text(d,(1530,171),marker,19,GOLD,"mono")
     y=wrapped(d,(1528,219),title,312,43,WHITE,"serif",54)
     y=wrapped(d,(1530,y+20),subtitle,295,25,MOSS,"regular",36)
     if key=="blocked":
-        pill(d,(1530,y+24),"793 B over cap",GOLD)
+        pill(d,(1530,y+24),f"{DEMO_EXACT-6500:,} B over cap",GOLD)
     elif key=="fit":
         pill(d,(1530,y+24),"Exact fit",MOSS)
     elif key in {"correct","restore-progress"}:
@@ -147,7 +150,7 @@ def render_graphic(beat, chapter, captures, cover=False):
     c=Image.new("RGB",(W,H),INK)
     d=branded(c,chapter)
     if key in {"opening","closing"}:
-        text(d,(78,177),"OFFLINE STUDY STUDIO   /   RYZE HACKS 2026",24,GOLD,"mono")
+        text(d,(78,177),"FIELDPACK   /   RYZE HACKS 2026",24,GOLD,"mono")
         if key=="opening":
             text(d,(75,267),"The assignment arrives.",88,WHITE,"serif")
             text(d,(75,383),"The connection drops.",93,GOLD,"ital")
@@ -157,13 +160,13 @@ def render_graphic(beat, chapter, captures, cover=False):
             text(d,(75,400),"with you.",120,GOLD,"ital")
             text(d,(82,571),"luiscontrerasus-glitch.github.io/fieldpack",32,MOSS,"mono")
         soft_card(d,(1087,170,1830,913),PAPER)
-        shot_name="map-030.jpg" if key=="opening" else "correct-000.jpg"
+        shot_name="home-000.jpg" if key=="opening" else "correct-000.jpg"
         source=Image.open(captures/shot_name)
-        crop=(316,120,1310,645) if key=="opening" else (377,287,1072,889)
+        crop=(0,0,1440,900) if key=="opening" else (377,287,1072,889)
         fitted=ImageOps.contain(source.crop(crop),(685,578),Image.Resampling.LANCZOS)
         c.paste(fitted,(1087+(743-fitted.width)//2,217))
         d=ImageDraw.Draw(c)
-        label = "Teacher-authored path" if key=="opening" else "Actual offline exercise"
+        label = "A learning platform, then an offline file" if key=="opening" else "Actual offline exercise"
         text(d,(1120,838),label,30,INK,"bold")
         if key=="opening":
             text(d,(80,839),"One HTML file, ready to open offline.",31,WHITE,"bold")
@@ -246,27 +249,29 @@ def thumbnail(captures):
     c = Image.new("RGB",(1280,720),INK)
     d=ImageDraw.Draw(c)
     text(d,(64,54),"FIELDPACK  /  RYZE HACKS 2026",23,GOLD,"mono")
-    text(d,(59,119),"When the internet",60,WHITE,"serif")
-    text(d,(59,192),"drops, keep learning.",61,GOLD,"ital")
+    text(d,(59,119),"Lessons that",64,WHITE,"serif")
+    text(d,(59,200),"travel offline.",66,GOLD,"bold")
     text(d,(65,306),"Author it. Set the cap. Take it offline.",27,MOSS,"regular")
     screenshot=Image.open(captures/"correct-000.jpg")
-    crop=screenshot.crop((397,325,1044,888))
+    crop=screenshot.crop((500,460,1140,900))
     fitted=ImageOps.contain(crop,(541,434),Image.Resampling.LANCZOS)
     d.rounded_rectangle((662,226,1234,685),radius=12,fill=PAPER)
     c.paste(fitted,(662+(572-fitted.width)//2,237))
     d=ImageDraw.Draw(c)
-    text(d,(64,574),"7,293 B",75,WHITE,"serif")
+    text(d,(64,574),f"{DEMO_EXACT:,} B",75,WHITE,"serif")
     text(d,(67,669),"One interactive offline packet",23,GOLD,"bold")
     c.save(SUB/"demo-thumbnail.png",optimize=True)
 
 
 def main():
+    global DEMO_EXACT
     parser=argparse.ArgumentParser()
     parser.add_argument("capture",type=Path)
     args=parser.parse_args()
     captures=args.capture.resolve()
     data=json.loads((captures/"capture.json").read_text(encoding="utf-8"))
-    assert data["exact"]==7293 and data["cap"]==6500,"Update the narration and graphics if the capture's byte counts change."
+    assert data["exact"]>data["cap"]==6500,"Capture must demonstrate the blocked 6,500-byte budget."
+    DEMO_EXACT=data["exact"]
     ffmpeg=imageio_ffmpeg.get_ffmpeg_exe()
     with TemporaryDirectory(prefix=".demo-render-",dir=ROOT) as folder:
         work=Path(folder)

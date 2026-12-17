@@ -6,19 +6,19 @@
   <meta name="description" content="Plan a lesson route, check an exact byte cap, and export one interactive file for offline study.">
   <meta name="theme-color" content="#f8f9f5">
   <title>Teacher studio · Fieldpack</title>
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261216e">
   <link rel="stylesheet" href="./style.css?v=20261216c">
-  <link rel="stylesheet" href="./platform.css?v=20261216d">
-  <link rel="stylesheet" href="./studio.css?v=20261216d">
-  <script type="module" src="./app.mjs?v=20261216d"></script>
+  <link rel="stylesheet" href="./platform.css?v=20261216e">
+  <link rel="stylesheet" href="./studio.css?v=20261216e">
+  <script type="module" src="./app.mjs?v=20261216e"></script>
 </head>
 <body class="workspace-page studio-page">
   <a class="skip" href="#builder">Skip to teacher studio</a>
   <header class="site-header"><div class="site-wrap header-inner"><a class="site-brand" href="./"><img src="./favicon.svg" width="34" height="34" alt="">Fieldpack</a><nav class="site-nav" aria-label="Main navigation"><a href="./library.html">Library</a><a href="./learn.html">Learn</a><a href="./studio.html" aria-current="page">Teacher studio</a><a href="./method.html">Research</a></nav></div></header>
   <main id="builder" class="studio" aria-labelledby="studio-title" tabindex="-1">
     <header class="studio-head">
-      <div class="document-title"><p class="kicker">Teacher studio</p><h1 id="studio-title">Linear relationships</h1><span id="unit-count"></span></div>
-      <div class="studio-actions"><button id="curriculum-nav" type="button">Edit curriculum</button><button id="prepare-packet" type="button" aria-expanded="false" aria-controls="packet-controls">Prepare packet</button></div>
+      <div class="document-title"><p class="kicker">Teacher studio</p><h1 id="studio-title">Linear relationships</h1><span id="unit-count"></span><p class="studio-intro">Explore the lessons, then make them your own or prepare a packet for students.</p></div>
+      <div class="studio-tools"><label for="curriculum">Curriculum</label><select id="curriculum"></select><div class="studio-actions"><button id="curriculum-nav" type="button">Edit curriculum</button><button id="prepare-packet" type="button" aria-expanded="false" aria-controls="packet-controls">Prepare packet</button></div></div>
     </header>
     <div class="studio-subnav views" role="tablist" aria-label="Studio views"><button id="path-tab" role="tab" aria-selected="true" aria-controls="path-panel">Lessons</button><button id="preview-tab" role="tab" aria-selected="false" aria-controls="preview-panel" tabindex="-1">Packet preview</button></div>
     <div class="layout">
@@ -27,7 +27,6 @@
         <details id="settings" class="settings" open>
           <summary>Lesson options</summary>
           <div class="settings-fields">
-            <label for="curriculum">Curriculum</label><select id="curriculum"></select>
             <label for="goal">Learning objective</label><select id="goal"></select>
             <label for="target">Required exercise</label><select id="target"></select>
             <button class="teacher-link" id="teacher" type="button">Edit curriculum <span aria-hidden="true">↗</span></button>

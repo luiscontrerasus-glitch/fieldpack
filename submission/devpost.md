@@ -10,11 +10,11 @@ An assignment can reach a student while its explanations and answer checks remai
 
 ## What it does
 
-Fieldpack has a curriculum library and a dedicated learning environment where students can explore lessons, try interactive math examples, get immediate answer feedback, and track progress. Teachers work separately in a studio: start a new curriculum, make an editable copy, or import a shared Fieldpack JSON file. Write explanations, worked examples, practice questions, and answer explanations; add optional three-choice exercises and connect earlier lessons as prerequisites. Teachers share the editable source as JSON and give students one HTML file.
+Fieldpack has a five-unit, 44-lesson curriculum library and a dedicated learning environment where students can explore lessons, try interactive math examples, get immediate answer feedback, and track progress. The units cover algebra, ratios, geometry, statistics, and probability. Teachers work separately in a studio: start a new curriculum, make an editable copy, or import a shared Fieldpack JSON file. Write explanations, worked examples, practice questions, and answer explanations; add optional three-choice exercises and connect earlier lessons as prerequisites. Teachers share the editable source as JSON and give students one HTML file.
 
 When ready to distribute a packet, require any exercise and set an exact byte limit. A clickable dependency map shows its direct prerequisites and dependents. The studio shows the smallest complete path and uses spare bytes for extra practice. The live preview runs the actual export. In the downloaded file, students can check answers, mark lessons complete, and save a separate progress file to resume with the same packet on another device.
 
-Try the classroom mural example in the educator guide. The three-lesson path teaches area, paint coverage, and rounding up to whole cans. The complete packet is 7,112 bytes.
+Try the classroom mural example in the educator guide. The three-lesson path teaches area, paint coverage, and rounding up to whole cans. Importing the complete shared JSON and exporting all three lessons produces an 8,280-byte packet with the current reader. The recorded demo authors the third lesson from a two-lesson starter; that packet is 8,461 bytes. Both figures are measured from the generated HTML.
 
 ## How we built it
 
@@ -22,7 +22,7 @@ The dynamic program groups partial packets by future prerequisite options and pr
 
 ## Results
 
-An independent oracle checked 1,023 fixed-budget scenarios across three graphs. In 185 feasible goal-weighted cases for the 19-lesson Algebra I graph, exact won 129 times against syllabus order, 39 against one-pass greedy, and 7 against multi-start greedy. The rest tied. Across all 834 feasible comparisons, multi-start tied exact 824 times. These are author-assigned coverage scores. Learner outcomes have not been measured.
+An independent oracle checked 1,023 fixed-budget scenarios across three graphs built from the original algebra and ratio units. In 185 feasible goal-weighted cases for the 19-lesson Algebra I graph, exact won 129 times against syllabus order, 39 against one-pass greedy, and 7 against multi-start greedy. The rest tied. Across all 834 feasible comparisons, multi-start tied exact 824 times. The three newer units are available in the product but were not added to this benchmark. These are author-assigned coverage scores. Learner outcomes have not been measured.
 
 The exact solver also matched the independent reference at all 81 goal-and-cap checks in a 29-lesson fixture. The balanced run had 24,660 legal complete packets and retained at most 681 partial states after a lesson. These counts describe search size. They do not establish a speed-up. Browser testing verified teacher authoring, JSON re-import, identical preview and download, and progress restoration with the browser offline.
 
@@ -37,3 +37,9 @@ HTML, CSS, JavaScript, browser APIs, and GitHub Pages. Node and Microsoft Edge s
 - Teacher studio: https://luiscontrerasus-glitch.github.io/fieldpack/studio.html
 - Educator guide and results: https://luiscontrerasus-glitch.github.io/fieldpack/method.html
 - Source: https://github.com/luiscontrerasus-glitch/fieldpack
+
+## Submission media
+
+- Final screenshots: `submission/final-screenshots/` in the repository
+- Demo thumbnail: `submission/demo-thumbnail.png`
+- Silent 2:48 demo picture cut: `submission/fieldpack-demo.mp4` (add the creator's voice recording before final submission)

@@ -36,7 +36,7 @@ export const lessons = syllabus.map(([id, unit, title, prerequisites, value, con
   id, unit, title, prerequisites, value, concept, example, question, answer,
 }));
 
-const priority = { equations: 'Equations', graphs: 'Graphs', systems: 'Systems', rates: 'Rates', percent: 'Percents', applied: 'Applications' };
+const priority = { equations: 'Equations', graphs: 'Graphs', systems: 'Systems', rates: 'Rates', percent: 'Percents', applied: 'Applications', area: 'Area', apply: 'Apply', summarize: 'Summarize', compare: 'Compare', predict: 'Predict' };
 export const scoreLesson = (lesson, goal, multiplier = 3) => lesson.value * (lesson.unit === priority[goal] ? multiplier : 1);
 export const targets = { equations: 'multistep', graphs: 'line', systems: 'plans' };
 
@@ -66,9 +66,39 @@ Object.assign(lessons.find(({ id }) => id === 'plans'), {
   table: rateTable,
 });
 
+const geometryLessons = [
+  ['perimeter', 'Measure', 'Walk around a rectangle', [], 3, 'Perimeter is the distance around a shape. Add all four side lengths, or double the sum of length and width.', 'A 4 m by 3 m garden has perimeter 4 + 3 + 4 + 3 = 14 m.', 'What is the perimeter of a 6 m by 2 m rectangle?', '16 m. Add 6 + 2 + 6 + 2.', ['8 m', '12 m', '16 m'], 2],
+  ['rect-area', 'Area', 'Cover a rectangle', ['perimeter'], 5, 'Area counts square units inside a shape. Multiply the rectangle’s length by its width.', 'A 4 m by 3 m garden covers 4 × 3 = 12 square meters. Perimeter and area measure different things.', 'What is the area of a 7 m by 5 m rectangle?', '35 square meters. Multiply 7 by 5.', ['12 square meters', '24 square meters', '35 square meters'], 2],
+  ['cutout', 'Area', 'Subtract a cut-out', ['rect-area'], 6, 'For a rectangular region with a rectangular cut-out, subtract the missing area from the full rectangle.', 'A 6 m by 4 m floor is 24 square meters. A 2 m by 1 m cut-out removes 2, leaving 22 square meters.', 'An 8 m by 5 m floor has a 3 m by 2 m cut-out. What area remains?', '34 square meters. Compute 8 × 5 − 3 × 2 = 40 − 6.', ['34 square meters', '37 square meters', '46 square meters'], 0],
+  ['triangle', 'Area', 'Find a triangle’s area', ['rect-area'], 5, 'A triangle’s area is half its base times its perpendicular height.', 'A triangle with base 8 cm and height 5 cm has area (8 × 5) ÷ 2 = 20 square centimeters.', 'What is the area when the base is 10 cm and the perpendicular height is 6 cm?', '30 square centimeters. Half of 10 × 6 is 30.', ['16 square centimeters', '30 square centimeters', '60 square centimeters'], 1],
+  ['scale-plan', 'Apply', 'Read a scale drawing', ['rect-area'], 7, 'A scale tells you how much real distance one drawing unit represents. Multiply before finding real area.', 'At 1 cm = 2 m, a drawn 4 cm by 3 cm room is really 8 m by 6 m, so its floor area is 48 square meters.', 'At 1 cm = 2 m, how long is a wall drawn 3.5 cm long?', '7 m. Multiply 3.5 by 2.', ['1.75 m', '5.5 m', '7 m'], 2],
+].map(([id, unit, title, prerequisites, value, concept, example, question, answer, choices, correct]) => ({ id, unit, title, prerequisites, value, concept, example, question, answer, quiz: { choices, correct } }));
+
+const dataLessons = [
+  ['frequency', 'Collect', 'Read a frequency table', [], 3, 'A frequency tells how many times a value or category appears. Add the frequencies to find the total.', 'A class records 2 cats, 5 dogs, and 3 fish. There are 10 responses in all.', 'What fraction of those 10 responses are dogs?', '5/10, or 1/2. Five of the ten responses are dogs.', ['2/10', '5/10', '7/10'], 1],
+  ['mean', 'Summarize', 'Find the mean', ['frequency'], 5, 'The mean is the total of the values divided by the number of values.', 'For 4, 6, and 8, the total is 18. Divide by 3 to get a mean of 6.', 'What is the mean of 3, 7, and 8?', '6. The total is 18, and there are three values.', ['5', '6', '8'], 1],
+  ['median', 'Summarize', 'Find the middle value', ['frequency'], 5, 'Order the values first. The median is the middle value, or the mean of the two middle values when there is an even count.', 'The ordered values 2, 4, 9 have median 4. For 2, 4, 8, 10, the median is (4 + 8) ÷ 2 = 6.', 'What is the median of 3, 5, 7, and 11?', '6. Average the two middle values: (5 + 7) ÷ 2.', ['5', '6', '7'], 1],
+  ['range', 'Compare', 'Measure the spread', ['frequency'], 4, 'The range is the largest value minus the smallest value.', 'For 4, 6, and 8, the range is 8 − 4 = 4.', 'What is the range of 2, 9, and 12?', '10. Subtract the smallest value, 2, from the largest, 12.', ['7', '10', '14'], 1],
+  ['two-sets', 'Compare', 'Compare two data sets', ['mean', 'median', 'range'], 7, 'Two sets can share a mean but differ in spread. Compare both the center and the range.', 'Set A is 4, 6, 8; set B is 1, 6, 11. Both have mean 6, but B has range 10 instead of 4.', 'Which set is more spread out: 4, 6, 8 or 1, 6, 11?', 'The set 1, 6, 11. Its range is 10, compared with 4.', ['4, 6, 8', '1, 6, 11', 'They have equal ranges'], 1],
+].map(([id, unit, title, prerequisites, value, concept, example, question, answer, choices, correct]) => ({ id, unit, title, prerequisites, value, concept, example, question, answer, quiz: { choices, correct } }));
+
+const chanceLessons = [
+  ['outcomes', 'Explore', 'List possible outcomes', [], 3, 'A sample space lists every possible outcome. Count each distinct result once.', 'One coin flip has two outcomes: heads and tails. Two flips have HH, HT, TH, and TT.', 'How many possible ordered outcomes are there for two coin flips?', 'Four: HH, HT, TH, and TT.', ['2', '3', '4'], 2],
+  ['simple-prob', 'Predict', 'Chance of an event', ['outcomes'], 5, 'For equally likely outcomes, probability is favorable outcomes divided by all outcomes.', 'A fair spinner with four equal sections and one blue section lands on blue with probability 1/4.', 'What is the probability of an even number on a fair six-sided die?', '1/2. Three of the six faces are even: 2, 4, and 6.', ['1/6', '1/3', '1/2'], 2],
+  ['not-event', 'Predict', 'Chance of not happening', ['simple-prob'], 4, 'The chance that an event does not happen is one minus its chance of happening.', 'A bag has 3 red and 2 blue counters. The probability of not red is 2/5.', 'What is the probability of not rolling a six on a fair die?', '5/6. Five of the six faces are not six.', ['1/6', '5/6', '6/5'], 1],
+  ['two-flips', 'Predict', 'Combine two coin flips', ['outcomes', 'simple-prob'], 6, 'For independent fair flips, each of the four ordered two-flip outcomes is equally likely.', 'The outcomes are HH, HT, TH, and TT. Only HH gives two heads, so its probability is 1/4.', 'What is the probability of heads then tails?', '1/4. HT is one of four equally likely ordered outcomes.', ['1/4', '1/2', '3/4'], 0],
+  ['expected', 'Apply', 'Predict a frequency', ['simple-prob'], 6, 'Expected frequency is probability times the number of trials. Actual results may vary.', 'A spinner lands blue with probability 1/4. In 80 spins, the expected blue count is 80 × 1/4 = 20.', 'About how many even results would you expect in 60 fair die rolls?', '30. The probability of even is 1/2, and 60 × 1/2 = 30.', ['10', '30', '60'], 1],
+].map(([id, unit, title, prerequisites, value, concept, example, question, answer, choices, correct]) => ({ id, unit, title, prerequisites, value, concept, example, question, answer, quiz: { choices, correct } }));
+
 export const curricula = {
   algebra: { title: 'Linear relationships', label: 'Algebra I', lessons, defaultGoal: 'systems', goals, targets },
   proportion: { title: 'Ratios and percents', label: 'Pre-algebra', lessons: proportionLessons, defaultGoal: 'percent',
     goals: { balanced: 'Whole unit', rates: 'Compare unit prices', percent: 'Calculate a sale price', applied: 'Find the better deal' },
     targets: { rates: 'best-buy', percent: 'discount', applied: 'compare-sale' } },
+  geometry: { title: 'Shapes and space', label: 'Geometry', lessons: geometryLessons, defaultGoal: 'apply',
+    goals: { balanced: 'Whole unit', area: 'Find area', apply: 'Use a scale drawing' }, targets: { area: 'cutout', apply: 'scale-plan' } },
+  data: { title: 'Data detectives', label: 'Statistics', lessons: dataLessons, defaultGoal: 'compare',
+    goals: { balanced: 'Whole unit', summarize: 'Summarize data', compare: 'Compare data sets' }, targets: { summarize: 'mean', compare: 'two-sets' } },
+  chance: { title: 'Chance and probability', label: 'Probability', lessons: chanceLessons, defaultGoal: 'predict',
+    goals: { balanced: 'Whole unit', predict: 'Predict an event', apply: 'Expected frequency' }, targets: { predict: 'two-flips', apply: 'expected' } },
 };
